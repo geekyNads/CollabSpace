@@ -29,8 +29,13 @@ export async function runGithubOAuth(intent: GithubOAuthIntent): Promise<OAuthMe
 
   return new Promise<OAuthMessage>((resolve, reject) => {
     const timeout = window.setTimeout(() => finish(new Error("GitHub sign-in timed out. Try again.")), 5 * 60 * 1000);
+    let closedGrace: number | undefined;
     const closed = window.setInterval(() => {
-      if (popup.closed) finish(new Error("GitHub sign-in was closed before it finished."));
+      // The callback posts the result and then closes itself; allow the queued
+      // postMessage event to arrive before treating the popup as cancelled.
+      if (popup.closed && closedGrace === undefined) {
+        closedGrace = window.setTimeout(() => finish(new Error("GitHub sign-in was closed before it finished.")), 1500);
+      }
     }, 400);
     const origin = expectedOrigin();
 
@@ -41,6 +46,7 @@ export async function runGithubOAuth(intent: GithubOAuthIntent): Promise<OAuthMe
     };
     const finish = (error?: Error, value?: OAuthMessage) => {
       window.clearTimeout(timeout);
+      if (closedGrace !== undefined) window.clearTimeout(closedGrace);
       window.clearInterval(closed);
       window.removeEventListener("message", onMessage);
       if (!popup.closed) popup.close();

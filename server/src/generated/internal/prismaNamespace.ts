@@ -454,7 +454,10 @@ export const ModelName = {
   github_activity_events: 'github_activity_events',
   github_user_contributor_profiles: 'github_user_contributor_profiles',
   github_saved_issues: 'github_saved_issues',
-  github_issue_feedback: 'github_issue_feedback'
+  github_issue_feedback: 'github_issue_feedback',
+  repo_atlas_snapshots: 'repo_atlas_snapshots',
+  repo_atlas_task_links: 'repo_atlas_task_links',
+  repo_atlas_jobs: 'repo_atlas_jobs'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -470,7 +473,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "projects" | "tasks" | "task_status_history" | "users" | "idempotency_records" | "workspace_members" | "outcomes" | "goals" | "milestones" | "task_dependencies" | "delivery_contracts" | "execution_plans" | "execution_plan_tasks" | "execution_plan_edges" | "workspace_event_counters" | "workspaces" | "refresh_tokens" | "invitations" | "audit_log" | "github_integrations" | "github_webhook_deliveries" | "execution_events" | "task_evidence" | "task_truth" | "ai_proposals" | "execution_history_snapshots" | "execution_scenarios" | "execution_scenario_runs" | "recovery_plans" | "agent_runs" | "agent_run_steps" | "knowledge_documents" | "knowledge_chunks" | "external_integrations" | "integration_events" | "integration_resource_links" | "recovery_jobs" | "ai_evaluations" | "integration_oauth_states" | "integration_sync_jobs" | "github_accounts" | "github_oauth_states" | "github_app_installations" | "github_repositories" | "github_repository_members" | "github_issue_claims" | "github_notifications" | "github_repository_invite_codes" | "github_contributors" | "github_repository_contributors" | "github_issues" | "github_issue_comments" | "github_pull_requests" | "github_pull_request_reviews" | "github_activity_events" | "github_user_contributor_profiles" | "github_saved_issues" | "github_issue_feedback"
+    modelProps: "projects" | "tasks" | "task_status_history" | "users" | "idempotency_records" | "workspace_members" | "outcomes" | "goals" | "milestones" | "task_dependencies" | "delivery_contracts" | "execution_plans" | "execution_plan_tasks" | "execution_plan_edges" | "workspace_event_counters" | "workspaces" | "refresh_tokens" | "invitations" | "audit_log" | "github_integrations" | "github_webhook_deliveries" | "execution_events" | "task_evidence" | "task_truth" | "ai_proposals" | "execution_history_snapshots" | "execution_scenarios" | "execution_scenario_runs" | "recovery_plans" | "agent_runs" | "agent_run_steps" | "knowledge_documents" | "knowledge_chunks" | "external_integrations" | "integration_events" | "integration_resource_links" | "recovery_jobs" | "ai_evaluations" | "integration_oauth_states" | "integration_sync_jobs" | "github_accounts" | "github_oauth_states" | "github_app_installations" | "github_repositories" | "github_repository_members" | "github_issue_claims" | "github_notifications" | "github_repository_invite_codes" | "github_contributors" | "github_repository_contributors" | "github_issues" | "github_issue_comments" | "github_pull_requests" | "github_pull_request_reviews" | "github_activity_events" | "github_user_contributor_profiles" | "github_saved_issues" | "github_issue_feedback" | "repo_atlas_snapshots" | "repo_atlas_task_links" | "repo_atlas_jobs"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4766,6 +4769,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    repo_atlas_snapshots: {
+      payload: Prisma.$repo_atlas_snapshotsPayload<ExtArgs>
+      fields: Prisma.repo_atlas_snapshotsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.repo_atlas_snapshotsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.repo_atlas_snapshotsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload>
+        }
+        findFirst: {
+          args: Prisma.repo_atlas_snapshotsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.repo_atlas_snapshotsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload>
+        }
+        findMany: {
+          args: Prisma.repo_atlas_snapshotsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload>[]
+        }
+        create: {
+          args: Prisma.repo_atlas_snapshotsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload>
+        }
+        createMany: {
+          args: Prisma.repo_atlas_snapshotsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.repo_atlas_snapshotsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload>[]
+        }
+        delete: {
+          args: Prisma.repo_atlas_snapshotsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload>
+        }
+        update: {
+          args: Prisma.repo_atlas_snapshotsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload>
+        }
+        deleteMany: {
+          args: Prisma.repo_atlas_snapshotsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.repo_atlas_snapshotsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.repo_atlas_snapshotsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload>[]
+        }
+        upsert: {
+          args: Prisma.repo_atlas_snapshotsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_snapshotsPayload>
+        }
+        aggregate: {
+          args: Prisma.Repo_atlas_snapshotsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRepo_atlas_snapshots>
+        }
+        groupBy: {
+          args: Prisma.repo_atlas_snapshotsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Repo_atlas_snapshotsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.repo_atlas_snapshotsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Repo_atlas_snapshotsCountAggregateOutputType> | number
+        }
+      }
+    }
+    repo_atlas_task_links: {
+      payload: Prisma.$repo_atlas_task_linksPayload<ExtArgs>
+      fields: Prisma.repo_atlas_task_linksFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.repo_atlas_task_linksFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.repo_atlas_task_linksFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload>
+        }
+        findFirst: {
+          args: Prisma.repo_atlas_task_linksFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.repo_atlas_task_linksFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload>
+        }
+        findMany: {
+          args: Prisma.repo_atlas_task_linksFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload>[]
+        }
+        create: {
+          args: Prisma.repo_atlas_task_linksCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload>
+        }
+        createMany: {
+          args: Prisma.repo_atlas_task_linksCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.repo_atlas_task_linksCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload>[]
+        }
+        delete: {
+          args: Prisma.repo_atlas_task_linksDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload>
+        }
+        update: {
+          args: Prisma.repo_atlas_task_linksUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload>
+        }
+        deleteMany: {
+          args: Prisma.repo_atlas_task_linksDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.repo_atlas_task_linksUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.repo_atlas_task_linksUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload>[]
+        }
+        upsert: {
+          args: Prisma.repo_atlas_task_linksUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_task_linksPayload>
+        }
+        aggregate: {
+          args: Prisma.Repo_atlas_task_linksAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRepo_atlas_task_links>
+        }
+        groupBy: {
+          args: Prisma.repo_atlas_task_linksGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Repo_atlas_task_linksGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.repo_atlas_task_linksCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Repo_atlas_task_linksCountAggregateOutputType> | number
+        }
+      }
+    }
+    repo_atlas_jobs: {
+      payload: Prisma.$repo_atlas_jobsPayload<ExtArgs>
+      fields: Prisma.repo_atlas_jobsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.repo_atlas_jobsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.repo_atlas_jobsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload>
+        }
+        findFirst: {
+          args: Prisma.repo_atlas_jobsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.repo_atlas_jobsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload>
+        }
+        findMany: {
+          args: Prisma.repo_atlas_jobsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload>[]
+        }
+        create: {
+          args: Prisma.repo_atlas_jobsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload>
+        }
+        createMany: {
+          args: Prisma.repo_atlas_jobsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.repo_atlas_jobsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload>[]
+        }
+        delete: {
+          args: Prisma.repo_atlas_jobsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload>
+        }
+        update: {
+          args: Prisma.repo_atlas_jobsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload>
+        }
+        deleteMany: {
+          args: Prisma.repo_atlas_jobsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.repo_atlas_jobsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.repo_atlas_jobsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload>[]
+        }
+        upsert: {
+          args: Prisma.repo_atlas_jobsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$repo_atlas_jobsPayload>
+        }
+        aggregate: {
+          args: Prisma.Repo_atlas_jobsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRepo_atlas_jobs>
+        }
+        groupBy: {
+          args: Prisma.repo_atlas_jobsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Repo_atlas_jobsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.repo_atlas_jobsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Repo_atlas_jobsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5723,6 +5948,56 @@ export const Github_issue_feedbackScalarFieldEnum = {
 export type Github_issue_feedbackScalarFieldEnum = (typeof Github_issue_feedbackScalarFieldEnum)[keyof typeof Github_issue_feedbackScalarFieldEnum]
 
 
+export const Repo_atlas_snapshotsScalarFieldEnum = {
+  id: 'id',
+  repository_id: 'repository_id',
+  workspace_id: 'workspace_id',
+  owner_login: 'owner_login',
+  repository_name: 'repository_name',
+  commit_sha: 'commit_sha',
+  graph: 'graph',
+  analysis_mode: 'analysis_mode',
+  warnings: 'warnings',
+  created_at: 'created_at'
+} as const
+
+export type Repo_atlas_snapshotsScalarFieldEnum = (typeof Repo_atlas_snapshotsScalarFieldEnum)[keyof typeof Repo_atlas_snapshotsScalarFieldEnum]
+
+
+export const Repo_atlas_task_linksScalarFieldEnum = {
+  id: 'id',
+  issue_id: 'issue_id',
+  created_by: 'created_by',
+  module_id: 'module_id',
+  file_path: 'file_path',
+  created_at: 'created_at'
+} as const
+
+export type Repo_atlas_task_linksScalarFieldEnum = (typeof Repo_atlas_task_linksScalarFieldEnum)[keyof typeof Repo_atlas_task_linksScalarFieldEnum]
+
+
+export const Repo_atlas_jobsScalarFieldEnum = {
+  id: 'id',
+  active_key: 'active_key',
+  rerun_requested: 'rerun_requested',
+  repository_id: 'repository_id',
+  workspace_id: 'workspace_id',
+  requested_by: 'requested_by',
+  owner_login: 'owner_login',
+  repository_name: 'repository_name',
+  commit_sha: 'commit_sha',
+  status: 'status',
+  stage: 'stage',
+  error_message: 'error_message',
+  snapshot_id: 'snapshot_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+  finished_at: 'finished_at'
+} as const
+
+export type Repo_atlas_jobsScalarFieldEnum = (typeof Repo_atlas_jobsScalarFieldEnum)[keyof typeof Repo_atlas_jobsScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -6076,6 +6351,9 @@ export type GlobalOmitConfig = {
   github_user_contributor_profiles?: Prisma.github_user_contributor_profilesOmit
   github_saved_issues?: Prisma.github_saved_issuesOmit
   github_issue_feedback?: Prisma.github_issue_feedbackOmit
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsOmit
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksOmit
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsOmit
 }
 
 /* Types for Logging */

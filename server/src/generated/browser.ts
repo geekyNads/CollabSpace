@@ -307,3 +307,18 @@ export type github_saved_issues = Prisma.github_saved_issuesModel
  * 
  */
 export type github_issue_feedback = Prisma.github_issue_feedbackModel
+/**
+ * Model repo_atlas_snapshots
+ * 
+ */
+export type repo_atlas_snapshots = Prisma.repo_atlas_snapshotsModel
+/**
+ * Model repo_atlas_task_links
+ * 
+ */
+export type repo_atlas_task_links = Prisma.repo_atlas_task_linksModel
+/**
+ * Model repo_atlas_jobs
+ * 
+ */
+export type repo_atlas_jobs = Prisma.repo_atlas_jobsModel

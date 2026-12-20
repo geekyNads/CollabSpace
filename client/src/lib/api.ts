@@ -15,13 +15,15 @@ export class ApiError extends Error {
   public status: number;
   public data: unknown;
   public requestId?: string;
+  public retryAfterMs?: number;
 
-  constructor(message: string, status: number, data?: unknown, requestId?: string) {
+  constructor(message: string, status: number, data?: unknown, requestId?: string, retryAfterMs?: number) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.data = data;
     this.requestId = requestId;
+    this.retryAfterMs = retryAfterMs;
   }
 }
 
@@ -43,7 +45,7 @@ function getSanitizedErrorMessage(status: number, serverMessage?: string): strin
     return serverMessage || "A conflict occurred with an existing record.";
   }
   if (status === 429) {
-    return "Too many requests. Please wait a moment and try again.";
+    return serverMessage || "Too many requests. Please wait a moment and try again.";
   }
   if (status === 503) {
     return serverMessage || "This service is temporarily unavailable. Please try again shortly.";
@@ -52,6 +54,15 @@ function getSanitizedErrorMessage(status: number, serverMessage?: string): strin
     return "An unexpected server error occurred. Please try again later.";
   }
   return serverMessage || "An unexpected error occurred.";
+}
+
+function retryDelay(response: Response): number | undefined {
+  const value = response.headers.get("Retry-After");
+  if (!value) return undefined;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds) && seconds >= 0) return seconds * 1000;
+  const date = Date.parse(value);
+  return Number.isFinite(date) ? Math.max(0, date - Date.now()) : undefined;
 }
 
 export async function apiFetch<T>(
@@ -150,7 +161,7 @@ export async function apiFetch<T>(
       );
     }
 
-    throw new ApiError(userMessage, response.status, data, requestId);
+    throw new ApiError(userMessage, response.status, data, requestId, response.status === 429 ? retryDelay(response) : undefined);
   }
 
   return data as T;

@@ -1,4 +1,4 @@
-# Live execution graph (Days 57–60)
+# Live execution graph
 
 ## Trust boundary
 
@@ -16,4 +16,4 @@ The client tracks a visible live/reconnecting state. If the socket is unavailabl
 
 ## Operational boundary
 
-This first version uses Socket.IO's in-memory room adapter and one application process. Horizontal multi-instance delivery requires a shared adapter (for example Redis) and belongs to the next roadmap phase; PostgreSQL remains the durable sequence source either way.
+Socket.IO uses the Redis adapter when `REDIS_URL` is configured and reachable, allowing events to reach clients connected to different API instances. If Redis is unavailable, the API falls back to single-instance delivery. Workspace event sequences remain in PostgreSQL; Redis presence is ephemeral.

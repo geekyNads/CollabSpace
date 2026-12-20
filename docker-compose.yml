@@ -110,6 +110,23 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  repo-atlas-worker:
+    profiles: [app]
+    build: ./server
+    command: ["npm", "run", "worker:repo-atlas"]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://collabspace:${POSTGRES_PASSWORD:-collabspace-local-dev}@postgres:5432/collabspace
+      REDIS_URL: redis://redis:6379
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    depends_on:
+      server:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
   recovery-worker:
     profiles: [app]
     build: ./server

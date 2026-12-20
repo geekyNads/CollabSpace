@@ -176,16 +176,6 @@ export type GithubOverview = {
   activity: GithubActivity[];
 };
 
-export type GithubRepositoryOverview = {
-  repository: { id: string; fullName: string; owner: string; name: string; description: string | null; defaultBranch: string | null; htmlUrl: string; syncState: string; lastSyncedAt: string | null; role: "MAINTAINER" | "CONTRIBUTOR"; canCreateIssues: boolean; canManageSettings: boolean };
-  metrics: { openIssues: number; closedIssues: number; unassignedIssues: number; goodFirstIssues: number; openPullRequests: number; draftPullRequests: number; awaitingReview: number; mergedPullRequests: number; contributors: number };
-  health: { staleIssues: number; pullRequestsWaitingForReview: number; requestedChanges: number; pendingClaims: number; syncState: string };
-  pipeline: { availableTasks: number; assignedTasks: number; openPullRequests: number; awaitingReview: number; changesRequested: number; mergedPullRequests: number };
-  attention: { unassigned: Array<{ id: string; number: number; title: string; state: string; updated_at: string; html_url: string }>; staleIssues: Array<{ id: string; number: number; title: string; state: string; updated_at: string; html_url: string }>; awaitingReview: Array<{ id: string; number: number; title: string; state: string; review_status: string; updated_at: string; html_url: string }>; pendingClaims: Array<{ id: string; created_at: string; issues: { id: string; number: number; title: string }; requester: { id: string; name: string; github_username: string | null; github_avatar_url: string | null } }> };
-  activity: GithubActivity[];
-  contributors: Array<{ contribution_count: number; issues_opened: number; prs_opened: number; prs_merged: number; reviews_submitted: number; last_contributed_at: string | null; contributors: GithubActor & { id: string } }>;
-};
-
 const root = (workspaceId: string) => `/api/workspaces/${encodeURIComponent(workspaceId)}/github`;
 const queryString = (input: Record<string, string | number | boolean | undefined>) => {
   const params = new URLSearchParams();
@@ -195,7 +185,6 @@ const queryString = (input: Record<string, string | number | boolean | undefined
 };
 
 export const getGithubOverview = (workspaceId: string) => apiFetch<GithubOverview>(`${root(workspaceId)}/overview`);
-export const getGithubRepositoryOverview = (workspaceId: string, repositoryId: string) => apiFetch<GithubRepositoryOverview>(`${root(workspaceId)}/repositories/${encodeURIComponent(repositoryId)}/overview`);
 export const getConnectedGithubRepositories = (workspaceId: string) => apiFetch<{ repositories: GithubRepository[] }>(`${root(workspaceId)}/repositories`).then((result) => result.repositories);
 export const getAvailableGithubRepositories = (workspaceId: string, query?: string) => apiFetch<{ repositories: GithubAvailableRepository[] }>(`${root(workspaceId)}/repositories/available${queryString({ query })}`).then((result) => result.repositories);
 export const connectGithubRepository = (workspaceId: string, githubId: string) => apiFetch<{ repository: GithubRepository }>(`${root(workspaceId)}/repositories`, { method: "POST", body: JSON.stringify({ githubId }) });

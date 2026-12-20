@@ -15,6 +15,7 @@
     "worker:github": "tsx src/workers/github-events.worker.ts",
     "worker:recovery": "tsx src/workers/recovery.worker.ts",
     "worker:integrations": "tsx src/workers/integration-sync.worker.ts",
+    "worker:repo-atlas": "tsx src/workers/repo-atlas.worker.ts",
     "db:generate": "prisma generate",
     "db:migrate:deploy": "prisma migrate deploy",
     "jobs:dead-letters": "node scripts/list-dead-letters.mjs",
@@ -22,6 +23,7 @@
     "postinstall": "prisma skills sync || exit 0"
   },
   "dependencies": {
+    "@babel/parser": "7.29.7",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
     "@socket.io/redis-adapter": "^8.3.0",
@@ -29,12 +31,15 @@
     "bullmq": "^6.4.2",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
+    "es-module-lexer": "^3.0.5",
+    "esbuild": "0.28.2",
     "express": "^5.2.1",
     "ioredis": "^6.0.0",
     "jsonwebtoken": "^9.0.3",
     "nodemailer": "^10.2.1",
     "pg": "^8.23.0",
     "socket.io": "^4.8.4",
+    "tar": "^8.1.10",
     "zod": "^4.4.3"
   },
   "devDependencies": {

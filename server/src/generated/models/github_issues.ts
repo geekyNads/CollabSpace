@@ -328,6 +328,7 @@ export type github_issuesWhereInput = {
   author?: Prisma.XOR<Prisma.Github_contributorsNullableScalarRelationFilter, Prisma.github_contributorsWhereInput> | null
   comments?: Prisma.Github_issue_commentsListRelationFilter
   claims?: Prisma.Github_issue_claimsListRelationFilter
+  code_links?: Prisma.Repo_atlas_task_linksListRelationFilter
 }
 
 export type github_issuesOrderByWithRelationInput = {
@@ -354,6 +355,7 @@ export type github_issuesOrderByWithRelationInput = {
   author?: Prisma.github_contributorsOrderByWithRelationInput
   comments?: Prisma.github_issue_commentsOrderByRelationAggregateInput
   claims?: Prisma.github_issue_claimsOrderByRelationAggregateInput
+  code_links?: Prisma.repo_atlas_task_linksOrderByRelationAggregateInput
 }
 
 export type github_issuesWhereUniqueInput = Prisma.AtLeast<{
@@ -385,6 +387,7 @@ export type github_issuesWhereUniqueInput = Prisma.AtLeast<{
   author?: Prisma.XOR<Prisma.Github_contributorsNullableScalarRelationFilter, Prisma.github_contributorsWhereInput> | null
   comments?: Prisma.Github_issue_commentsListRelationFilter
   claims?: Prisma.Github_issue_claimsListRelationFilter
+  code_links?: Prisma.Repo_atlas_task_linksListRelationFilter
 }, "id" | "repository_id_github_id" | "repository_id_number">
 
 export type github_issuesOrderByWithAggregationInput = {
@@ -461,6 +464,7 @@ export type github_issuesCreateInput = {
   author?: Prisma.github_contributorsCreateNestedOneWithoutAuthored_issuesInput
   comments?: Prisma.github_issue_commentsCreateNestedManyWithoutIssuesInput
   claims?: Prisma.github_issue_claimsCreateNestedManyWithoutIssuesInput
+  code_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutIssuesInput
 }
 
 export type github_issuesUncheckedCreateInput = {
@@ -485,6 +489,7 @@ export type github_issuesUncheckedCreateInput = {
   html_url: string
   comments?: Prisma.github_issue_commentsUncheckedCreateNestedManyWithoutIssuesInput
   claims?: Prisma.github_issue_claimsUncheckedCreateNestedManyWithoutIssuesInput
+  code_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutIssuesInput
 }
 
 export type github_issuesUpdateInput = {
@@ -509,6 +514,7 @@ export type github_issuesUpdateInput = {
   author?: Prisma.github_contributorsUpdateOneWithoutAuthored_issuesNestedInput
   comments?: Prisma.github_issue_commentsUpdateManyWithoutIssuesNestedInput
   claims?: Prisma.github_issue_claimsUpdateManyWithoutIssuesNestedInput
+  code_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutIssuesNestedInput
 }
 
 export type github_issuesUncheckedUpdateInput = {
@@ -533,6 +539,7 @@ export type github_issuesUncheckedUpdateInput = {
   html_url?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.github_issue_commentsUncheckedUpdateManyWithoutIssuesNestedInput
   claims?: Prisma.github_issue_claimsUncheckedUpdateManyWithoutIssuesNestedInput
+  code_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutIssuesNestedInput
 }
 
 export type github_issuesCreateManyInput = {
@@ -808,6 +815,20 @@ export type github_issuesUpdateOneRequiredWithoutCommentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.github_issuesUpdateToOneWithWhereWithoutCommentsInput, Prisma.github_issuesUpdateWithoutCommentsInput>, Prisma.github_issuesUncheckedUpdateWithoutCommentsInput>
 }
 
+export type github_issuesCreateNestedOneWithoutCode_linksInput = {
+  create?: Prisma.XOR<Prisma.github_issuesCreateWithoutCode_linksInput, Prisma.github_issuesUncheckedCreateWithoutCode_linksInput>
+  connectOrCreate?: Prisma.github_issuesCreateOrConnectWithoutCode_linksInput
+  connect?: Prisma.github_issuesWhereUniqueInput
+}
+
+export type github_issuesUpdateOneRequiredWithoutCode_linksNestedInput = {
+  create?: Prisma.XOR<Prisma.github_issuesCreateWithoutCode_linksInput, Prisma.github_issuesUncheckedCreateWithoutCode_linksInput>
+  connectOrCreate?: Prisma.github_issuesCreateOrConnectWithoutCode_linksInput
+  upsert?: Prisma.github_issuesUpsertWithoutCode_linksInput
+  connect?: Prisma.github_issuesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.github_issuesUpdateToOneWithWhereWithoutCode_linksInput, Prisma.github_issuesUpdateWithoutCode_linksInput>, Prisma.github_issuesUncheckedUpdateWithoutCode_linksInput>
+}
+
 export type github_issuesCreateWithoutRepositoriesInput = {
   id?: string
   github_id: bigint | number
@@ -829,6 +850,7 @@ export type github_issuesCreateWithoutRepositoriesInput = {
   author?: Prisma.github_contributorsCreateNestedOneWithoutAuthored_issuesInput
   comments?: Prisma.github_issue_commentsCreateNestedManyWithoutIssuesInput
   claims?: Prisma.github_issue_claimsCreateNestedManyWithoutIssuesInput
+  code_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutIssuesInput
 }
 
 export type github_issuesUncheckedCreateWithoutRepositoriesInput = {
@@ -852,6 +874,7 @@ export type github_issuesUncheckedCreateWithoutRepositoriesInput = {
   html_url: string
   comments?: Prisma.github_issue_commentsUncheckedCreateNestedManyWithoutIssuesInput
   claims?: Prisma.github_issue_claimsUncheckedCreateNestedManyWithoutIssuesInput
+  code_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutIssuesInput
 }
 
 export type github_issuesCreateOrConnectWithoutRepositoriesInput = {
@@ -926,6 +949,7 @@ export type github_issuesCreateWithoutClaimsInput = {
   repositories: Prisma.github_repositoriesCreateNestedOneWithoutIssuesInput
   author?: Prisma.github_contributorsCreateNestedOneWithoutAuthored_issuesInput
   comments?: Prisma.github_issue_commentsCreateNestedManyWithoutIssuesInput
+  code_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutIssuesInput
 }
 
 export type github_issuesUncheckedCreateWithoutClaimsInput = {
@@ -949,6 +973,7 @@ export type github_issuesUncheckedCreateWithoutClaimsInput = {
   closed_at?: Date | string | null
   html_url: string
   comments?: Prisma.github_issue_commentsUncheckedCreateNestedManyWithoutIssuesInput
+  code_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutIssuesInput
 }
 
 export type github_issuesCreateOrConnectWithoutClaimsInput = {
@@ -988,6 +1013,7 @@ export type github_issuesUpdateWithoutClaimsInput = {
   repositories?: Prisma.github_repositoriesUpdateOneRequiredWithoutIssuesNestedInput
   author?: Prisma.github_contributorsUpdateOneWithoutAuthored_issuesNestedInput
   comments?: Prisma.github_issue_commentsUpdateManyWithoutIssuesNestedInput
+  code_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutIssuesNestedInput
 }
 
 export type github_issuesUncheckedUpdateWithoutClaimsInput = {
@@ -1011,6 +1037,7 @@ export type github_issuesUncheckedUpdateWithoutClaimsInput = {
   closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   html_url?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.github_issue_commentsUncheckedUpdateManyWithoutIssuesNestedInput
+  code_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutIssuesNestedInput
 }
 
 export type github_issuesCreateWithoutAuthorInput = {
@@ -1034,6 +1061,7 @@ export type github_issuesCreateWithoutAuthorInput = {
   repositories: Prisma.github_repositoriesCreateNestedOneWithoutIssuesInput
   comments?: Prisma.github_issue_commentsCreateNestedManyWithoutIssuesInput
   claims?: Prisma.github_issue_claimsCreateNestedManyWithoutIssuesInput
+  code_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutIssuesInput
 }
 
 export type github_issuesUncheckedCreateWithoutAuthorInput = {
@@ -1057,6 +1085,7 @@ export type github_issuesUncheckedCreateWithoutAuthorInput = {
   html_url: string
   comments?: Prisma.github_issue_commentsUncheckedCreateNestedManyWithoutIssuesInput
   claims?: Prisma.github_issue_claimsUncheckedCreateNestedManyWithoutIssuesInput
+  code_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutIssuesInput
 }
 
 export type github_issuesCreateOrConnectWithoutAuthorInput = {
@@ -1106,6 +1135,7 @@ export type github_issuesCreateWithoutCommentsInput = {
   repositories: Prisma.github_repositoriesCreateNestedOneWithoutIssuesInput
   author?: Prisma.github_contributorsCreateNestedOneWithoutAuthored_issuesInput
   claims?: Prisma.github_issue_claimsCreateNestedManyWithoutIssuesInput
+  code_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutIssuesInput
 }
 
 export type github_issuesUncheckedCreateWithoutCommentsInput = {
@@ -1129,6 +1159,7 @@ export type github_issuesUncheckedCreateWithoutCommentsInput = {
   closed_at?: Date | string | null
   html_url: string
   claims?: Prisma.github_issue_claimsUncheckedCreateNestedManyWithoutIssuesInput
+  code_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutIssuesInput
 }
 
 export type github_issuesCreateOrConnectWithoutCommentsInput = {
@@ -1168,6 +1199,7 @@ export type github_issuesUpdateWithoutCommentsInput = {
   repositories?: Prisma.github_repositoriesUpdateOneRequiredWithoutIssuesNestedInput
   author?: Prisma.github_contributorsUpdateOneWithoutAuthored_issuesNestedInput
   claims?: Prisma.github_issue_claimsUpdateManyWithoutIssuesNestedInput
+  code_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutIssuesNestedInput
 }
 
 export type github_issuesUncheckedUpdateWithoutCommentsInput = {
@@ -1190,6 +1222,119 @@ export type github_issuesUncheckedUpdateWithoutCommentsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   html_url?: Prisma.StringFieldUpdateOperationsInput | string
+  claims?: Prisma.github_issue_claimsUncheckedUpdateManyWithoutIssuesNestedInput
+  code_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutIssuesNestedInput
+}
+
+export type github_issuesCreateWithoutCode_linksInput = {
+  id?: string
+  github_id: bigint | number
+  number: number
+  title: string
+  body?: string | null
+  author_login?: string | null
+  author_avatar_url?: string | null
+  author_profile_url?: string | null
+  assignees?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  labels?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  milestone_title?: string | null
+  priority?: string | null
+  state: string
+  created_at: Date | string
+  updated_at: Date | string
+  closed_at?: Date | string | null
+  html_url: string
+  repositories: Prisma.github_repositoriesCreateNestedOneWithoutIssuesInput
+  author?: Prisma.github_contributorsCreateNestedOneWithoutAuthored_issuesInput
+  comments?: Prisma.github_issue_commentsCreateNestedManyWithoutIssuesInput
+  claims?: Prisma.github_issue_claimsCreateNestedManyWithoutIssuesInput
+}
+
+export type github_issuesUncheckedCreateWithoutCode_linksInput = {
+  id?: string
+  repository_id: string
+  github_id: bigint | number
+  number: number
+  title: string
+  body?: string | null
+  author_contributor_id?: string | null
+  author_login?: string | null
+  author_avatar_url?: string | null
+  author_profile_url?: string | null
+  assignees?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  labels?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  milestone_title?: string | null
+  priority?: string | null
+  state: string
+  created_at: Date | string
+  updated_at: Date | string
+  closed_at?: Date | string | null
+  html_url: string
+  comments?: Prisma.github_issue_commentsUncheckedCreateNestedManyWithoutIssuesInput
+  claims?: Prisma.github_issue_claimsUncheckedCreateNestedManyWithoutIssuesInput
+}
+
+export type github_issuesCreateOrConnectWithoutCode_linksInput = {
+  where: Prisma.github_issuesWhereUniqueInput
+  create: Prisma.XOR<Prisma.github_issuesCreateWithoutCode_linksInput, Prisma.github_issuesUncheckedCreateWithoutCode_linksInput>
+}
+
+export type github_issuesUpsertWithoutCode_linksInput = {
+  update: Prisma.XOR<Prisma.github_issuesUpdateWithoutCode_linksInput, Prisma.github_issuesUncheckedUpdateWithoutCode_linksInput>
+  create: Prisma.XOR<Prisma.github_issuesCreateWithoutCode_linksInput, Prisma.github_issuesUncheckedCreateWithoutCode_linksInput>
+  where?: Prisma.github_issuesWhereInput
+}
+
+export type github_issuesUpdateToOneWithWhereWithoutCode_linksInput = {
+  where?: Prisma.github_issuesWhereInput
+  data: Prisma.XOR<Prisma.github_issuesUpdateWithoutCode_linksInput, Prisma.github_issuesUncheckedUpdateWithoutCode_linksInput>
+}
+
+export type github_issuesUpdateWithoutCode_linksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  github_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author_login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author_avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author_profile_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignees?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  labels?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  milestone_title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  html_url?: Prisma.StringFieldUpdateOperationsInput | string
+  repositories?: Prisma.github_repositoriesUpdateOneRequiredWithoutIssuesNestedInput
+  author?: Prisma.github_contributorsUpdateOneWithoutAuthored_issuesNestedInput
+  comments?: Prisma.github_issue_commentsUpdateManyWithoutIssuesNestedInput
+  claims?: Prisma.github_issue_claimsUpdateManyWithoutIssuesNestedInput
+}
+
+export type github_issuesUncheckedUpdateWithoutCode_linksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  repository_id?: Prisma.StringFieldUpdateOperationsInput | string
+  github_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  number?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author_contributor_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author_login?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author_avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  author_profile_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignees?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  labels?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  milestone_title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  html_url?: Prisma.StringFieldUpdateOperationsInput | string
+  comments?: Prisma.github_issue_commentsUncheckedUpdateManyWithoutIssuesNestedInput
   claims?: Prisma.github_issue_claimsUncheckedUpdateManyWithoutIssuesNestedInput
 }
 
@@ -1235,6 +1380,7 @@ export type github_issuesUpdateWithoutRepositoriesInput = {
   author?: Prisma.github_contributorsUpdateOneWithoutAuthored_issuesNestedInput
   comments?: Prisma.github_issue_commentsUpdateManyWithoutIssuesNestedInput
   claims?: Prisma.github_issue_claimsUpdateManyWithoutIssuesNestedInput
+  code_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutIssuesNestedInput
 }
 
 export type github_issuesUncheckedUpdateWithoutRepositoriesInput = {
@@ -1258,6 +1404,7 @@ export type github_issuesUncheckedUpdateWithoutRepositoriesInput = {
   html_url?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.github_issue_commentsUncheckedUpdateManyWithoutIssuesNestedInput
   claims?: Prisma.github_issue_claimsUncheckedUpdateManyWithoutIssuesNestedInput
+  code_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutIssuesNestedInput
 }
 
 export type github_issuesUncheckedUpdateManyWithoutRepositoriesInput = {
@@ -1323,6 +1470,7 @@ export type github_issuesUpdateWithoutAuthorInput = {
   repositories?: Prisma.github_repositoriesUpdateOneRequiredWithoutIssuesNestedInput
   comments?: Prisma.github_issue_commentsUpdateManyWithoutIssuesNestedInput
   claims?: Prisma.github_issue_claimsUpdateManyWithoutIssuesNestedInput
+  code_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutIssuesNestedInput
 }
 
 export type github_issuesUncheckedUpdateWithoutAuthorInput = {
@@ -1346,6 +1494,7 @@ export type github_issuesUncheckedUpdateWithoutAuthorInput = {
   html_url?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.github_issue_commentsUncheckedUpdateManyWithoutIssuesNestedInput
   claims?: Prisma.github_issue_claimsUncheckedUpdateManyWithoutIssuesNestedInput
+  code_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutIssuesNestedInput
 }
 
 export type github_issuesUncheckedUpdateManyWithoutAuthorInput = {
@@ -1377,11 +1526,13 @@ export type github_issuesUncheckedUpdateManyWithoutAuthorInput = {
 export type Github_issuesCountOutputType = {
   comments: number
   claims: number
+  code_links: number
 }
 
 export type Github_issuesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   comments?: boolean | Github_issuesCountOutputTypeCountCommentsArgs
   claims?: boolean | Github_issuesCountOutputTypeCountClaimsArgs
+  code_links?: boolean | Github_issuesCountOutputTypeCountCode_linksArgs
 }
 
 /**
@@ -1406,6 +1557,13 @@ export type Github_issuesCountOutputTypeCountCommentsArgs<ExtArgs extends runtim
  */
 export type Github_issuesCountOutputTypeCountClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.github_issue_claimsWhereInput
+}
+
+/**
+ * Github_issuesCountOutputType without action
+ */
+export type Github_issuesCountOutputTypeCountCode_linksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.repo_atlas_task_linksWhereInput
 }
 
 
@@ -1433,6 +1591,7 @@ export type github_issuesSelect<ExtArgs extends runtime.Types.Extensions.Interna
   author?: boolean | Prisma.github_issues$authorArgs<ExtArgs>
   comments?: boolean | Prisma.github_issues$commentsArgs<ExtArgs>
   claims?: boolean | Prisma.github_issues$claimsArgs<ExtArgs>
+  code_links?: boolean | Prisma.github_issues$code_linksArgs<ExtArgs>
   _count?: boolean | Prisma.Github_issuesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["github_issues"]>
 
@@ -1512,6 +1671,7 @@ export type github_issuesInclude<ExtArgs extends runtime.Types.Extensions.Intern
   author?: boolean | Prisma.github_issues$authorArgs<ExtArgs>
   comments?: boolean | Prisma.github_issues$commentsArgs<ExtArgs>
   claims?: boolean | Prisma.github_issues$claimsArgs<ExtArgs>
+  code_links?: boolean | Prisma.github_issues$code_linksArgs<ExtArgs>
   _count?: boolean | Prisma.Github_issuesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type github_issuesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1530,6 +1690,7 @@ export type $github_issuesPayload<ExtArgs extends runtime.Types.Extensions.Inter
     author: Prisma.$github_contributorsPayload<ExtArgs> | null
     comments: Prisma.$github_issue_commentsPayload<ExtArgs>[]
     claims: Prisma.$github_issue_claimsPayload<ExtArgs>[]
+    code_links: Prisma.$repo_atlas_task_linksPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1949,6 +2110,7 @@ export interface Prisma__github_issuesClient<T, Null = never, ExtArgs extends ru
   author<T extends Prisma.github_issues$authorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.github_issues$authorArgs<ExtArgs>>): Prisma.Prisma__github_contributorsClient<runtime.Types.Result.GetResult<Prisma.$github_contributorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   comments<T extends Prisma.github_issues$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.github_issues$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$github_issue_commentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   claims<T extends Prisma.github_issues$claimsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.github_issues$claimsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$github_issue_claimsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  code_links<T extends Prisma.github_issues$code_linksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.github_issues$code_linksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$repo_atlas_task_linksPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2462,6 +2624,30 @@ export type github_issues$claimsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.Github_issue_claimsScalarFieldEnum | Prisma.Github_issue_claimsScalarFieldEnum[]
+}
+
+/**
+ * github_issues.code_links
+ */
+export type github_issues$code_linksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the repo_atlas_task_links
+   */
+  select?: Prisma.repo_atlas_task_linksSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the repo_atlas_task_links
+   */
+  omit?: Prisma.repo_atlas_task_linksOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.repo_atlas_task_linksInclude<ExtArgs> | null
+  where?: Prisma.repo_atlas_task_linksWhereInput
+  orderBy?: Prisma.repo_atlas_task_linksOrderByWithRelationInput | Prisma.repo_atlas_task_linksOrderByWithRelationInput[]
+  cursor?: Prisma.repo_atlas_task_linksWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Repo_atlas_task_linksScalarFieldEnum | Prisma.Repo_atlas_task_linksScalarFieldEnum[]
 }
 
 /**

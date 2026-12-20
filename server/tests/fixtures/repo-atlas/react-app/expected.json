@@ -1,0 +1,7 @@
+{
+  "modules": ["src", "src/components"],
+  "edges": [["src", "src/components"]],
+  "externalDependencies": ["react-dom"],
+  "framework": "React",
+  "excludedPaths": ["node_modules/react/index.js", "package-lock.json"]
+}

@@ -1,5 +1,6 @@
 
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import {
   X,
   ExternalLink,
@@ -18,6 +19,8 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getIssueDetail, type DiscoveryIssue } from "../../api/githubDiscovery";
+import { getRepoAtlas, getTaskCodeLinks, saveTaskCodeLinks } from "../../api/repoAtlas";
+import { useWorkspace } from "../../context/WorkspaceContext";
 
 interface IssueDetailDrawerProps {
   issue: DiscoveryIssue | null;
@@ -41,6 +44,38 @@ function IssueDetailDrawerContent({
   });
 
   const detail = data?.issue;
+  const { currentWorkspace } = useWorkspace();
+  const queryClient = useQueryClient();
+  const repositoryId = detail?.repository.collabSpaceRepositoryId ?? "";
+  const codeLinksKey = `collabspace:issue-code-links:${issue.repository_full_name}#${issue.number}`;
+  const [localCodePaths, setLocalCodePaths] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem(codeLinksKey) ?? "[]") as string[]; } catch { return []; }
+  });
+  const atlas = useQuery({
+    queryKey: ["repo-atlas", currentWorkspace?.id, repositoryId],
+    queryFn: () => getRepoAtlas(currentWorkspace!.id, repositoryId),
+    enabled: Boolean(currentWorkspace?.id && repositoryId),
+    staleTime: 60_000,
+  });
+  const taskLinksQuery = useQuery({ queryKey: ["repo-atlas-task-code-links", currentWorkspace?.id, repositoryId, issue.number], queryFn: () => getTaskCodeLinks(currentWorkspace!.id, repositoryId, issue.number), enabled: Boolean(currentWorkspace?.id && repositoryId) });
+  const saveLinks = useMutation({ mutationFn: (next: string[]) => {
+    const nodes = atlas.data?.snapshot?.graph.nodes ?? [];
+    return saveTaskCodeLinks(currentWorkspace!.id, repositoryId, issue.number, next.flatMap((moduleId) => {
+      const node = nodes.find((item) => item.id === moduleId);
+      return node ? node.filePaths.slice(0, 3).map((filePath) => ({ moduleId, filePath })) : [];
+    }));
+  }, onSuccess: (links) => { queryClient.setQueryData(["repo-atlas-task-code-links", currentWorkspace?.id, repositoryId, issue.number], links); } });
+  const savedCodePaths = repositoryId ? [...new Set((taskLinksQuery.data ?? []).map((link) => link.module_id))] : localCodePaths;
+  const toggleCodePath = (path: string) => {
+    const next = savedCodePaths.includes(path) ? savedCodePaths.filter((item) => item !== path) : [...savedCodePaths, path];
+    if (repositoryId) saveLinks.mutate(next);
+    else { setLocalCodePaths(next); localStorage.setItem(codeLinksKey, JSON.stringify(next)); }
+  };
+  const suggestions = atlas.data?.snapshot?.graph.nodes.map((node) => {
+    const terms = `${issue.title} ${issue.body ?? ""} ${detail?.contributionPrep.potentialAreas.join(" ") ?? ""}`.toLowerCase().split(/[^a-z0-9_./-]+/).filter((term) => term.length > 2);
+    const matches = [...new Set(terms)].filter((term) => node.label.toLowerCase().includes(term) || node.filePaths.some((path) => path.toLowerCase().includes(term)));
+    return { node, matches };
+  }).filter((item) => item.matches.length).sort((a, b) => b.matches.length - a.matches.length).slice(0, 3) ?? [];
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-slate-900/40 backdrop-blur-xs transition-opacity animate-in fade-in">
@@ -130,7 +165,24 @@ function IssueDetailDrawerContent({
               </div>
             ) : detail ? (
               <div className="space-y-4">
+                {repositoryId && atlas.data?.snapshot && suggestions.length > 0 && (
+                  <section className="rounded-xl border border-blue-200 bg-blue-50/70 p-4 dark:border-[var(--cs-blue-border)] dark:bg-[var(--cs-blue-wash)]">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="flex items-center gap-2 text-sm font-semibold text-blue-950 dark:text-[var(--cs-blue-text)]"><FileCode2 size={15}/>Suggested areas</h3>
+                      <Link to={`/repositories/${repositoryId}/architecture`} className="inline-flex items-center gap-1 text-xs font-semibold text-blue-800 hover:text-blue-950 dark:text-[var(--cs-blue-text)]">Open map<ChevronRight size={13}/></Link>
+                    </div>
+                    <p className="mt-1 text-[10px] text-slate-500 dark:text-[var(--cs-text-muted)]">Text-based suggestions only; this is not a confirmed impact analysis.</p>
+                    <p className="mt-1 text-[10px] text-slate-500 dark:text-[var(--cs-text-muted)]">Use “Link to task” to save a code area for this issue in this browser. Linked paths can be opened at the analyzed commit.</p>
+                    <div className="mt-3 space-y-2">{suggestions.map(({ node, matches }) => <div key={node.id} className="rounded-lg border border-blue-100 bg-white/80 px-3 py-2 dark:border-[var(--cs-border)] dark:bg-[var(--cs-surface)]"><div className="flex items-center justify-between gap-2"><p className="text-xs font-semibold text-slate-800 dark:text-[var(--cs-text-primary)]">{node.label}</p><button type="button" onClick={() => toggleCodePath(node.id)} className="rounded-lg border border-blue-200 px-2 py-1 text-[10px] font-semibold text-blue-800">{savedCodePaths.includes(node.id) ? "Linked to task" : "Link to task"}</button></div><p className="mt-1 text-[11px] text-slate-500 dark:text-[var(--cs-text-muted)]">Suggested from matching words: {matches.slice(0, 3).join(", ")}.</p><div className="mt-1 flex flex-wrap gap-1">{node.filePaths.slice(0, 2).map((path) => <a key={path} href={`https://github.com/${encodeURIComponent(issue.repository_owner)}/${encodeURIComponent(issue.repository_name)}/blob/${encodeURIComponent(atlas.data?.snapshot?.commit_sha ?? "HEAD")}/${path.split("/").map(encodeURIComponent).join("/")}`} target="_blank" rel="noreferrer" className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-blue-700 underline dark:bg-[var(--cs-surface-muted)]">{path}</a>)}</div></div>)}</div>
+                  </section>
+                )}
                 {/* CollabSpace Connection Banner */}
+                {!detail.repository.userIsMember && (
+                  <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-[var(--cs-border)] dark:bg-[var(--cs-surface-muted)]">
+                    <p className="text-xs text-slate-600 dark:text-[var(--cs-text-secondary)]">Want to explore the code layout before contributing?</p>
+                    <Link to={`/repositories/public/${encodeURIComponent(detail.repository.owner)}/${encodeURIComponent(detail.repository.name)}/architecture`} className="shrink-0 text-xs font-semibold text-violet-700 hover:text-violet-900 dark:text-[var(--cs-violet-text)]">Map public repo</Link>
+                  </div>
+                )}
                 {detail.repository.isCollabSpaceConnected && (
                   <div className="rounded-xl border border-violet-200 bg-gradient-to-r from-violet-50 to-purple-50 p-4 flex items-center justify-between">
                     <div>
@@ -146,7 +198,7 @@ function IssueDetailDrawerContent({
 
                     {detail.repository.collabSpaceRepositoryId && (
                       <Link
-                        to={`/repositories/${detail.repository.collabSpaceRepositoryId}`}
+                        to={`/repositories/${detail.repository.collabSpaceRepositoryId}/architecture`}
                         className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-700 shadow-xs shrink-0"
                       >
                         View in CollabSpace

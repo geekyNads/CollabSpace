@@ -21,6 +21,4 @@ To run invitation email processing in containers, configure SMTP in the root `.e
 - Run schema migration, API, web client, GitHub worker, and optional email worker as separately observable services.
 - Configure DNS, TLS and an external hosting account before claiming a public release. This repository does not contain a live public URL or shared demo credentials.
 
-## CI behavior
-
-GitHub Actions runs `npm ci`, Prisma client generation and server compilation. It runs client lint and production build. Database-backed tests, provider credentials, and end-to-end deployment are intentionally separate environment-dependent release gates.
+CI commands and database requirements are documented in [testing.md](testing.md).

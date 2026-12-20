@@ -108,7 +108,10 @@ export const ModelName = {
   github_activity_events: 'github_activity_events',
   github_user_contributor_profiles: 'github_user_contributor_profiles',
   github_saved_issues: 'github_saved_issues',
-  github_issue_feedback: 'github_issue_feedback'
+  github_issue_feedback: 'github_issue_feedback',
+  repo_atlas_snapshots: 'repo_atlas_snapshots',
+  repo_atlas_task_links: 'repo_atlas_task_links',
+  repo_atlas_jobs: 'repo_atlas_jobs'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1043,6 +1046,56 @@ export const Github_issue_feedbackScalarFieldEnum = {
 } as const
 
 export type Github_issue_feedbackScalarFieldEnum = (typeof Github_issue_feedbackScalarFieldEnum)[keyof typeof Github_issue_feedbackScalarFieldEnum]
+
+
+export const Repo_atlas_snapshotsScalarFieldEnum = {
+  id: 'id',
+  repository_id: 'repository_id',
+  workspace_id: 'workspace_id',
+  owner_login: 'owner_login',
+  repository_name: 'repository_name',
+  commit_sha: 'commit_sha',
+  graph: 'graph',
+  analysis_mode: 'analysis_mode',
+  warnings: 'warnings',
+  created_at: 'created_at'
+} as const
+
+export type Repo_atlas_snapshotsScalarFieldEnum = (typeof Repo_atlas_snapshotsScalarFieldEnum)[keyof typeof Repo_atlas_snapshotsScalarFieldEnum]
+
+
+export const Repo_atlas_task_linksScalarFieldEnum = {
+  id: 'id',
+  issue_id: 'issue_id',
+  created_by: 'created_by',
+  module_id: 'module_id',
+  file_path: 'file_path',
+  created_at: 'created_at'
+} as const
+
+export type Repo_atlas_task_linksScalarFieldEnum = (typeof Repo_atlas_task_linksScalarFieldEnum)[keyof typeof Repo_atlas_task_linksScalarFieldEnum]
+
+
+export const Repo_atlas_jobsScalarFieldEnum = {
+  id: 'id',
+  active_key: 'active_key',
+  rerun_requested: 'rerun_requested',
+  repository_id: 'repository_id',
+  workspace_id: 'workspace_id',
+  requested_by: 'requested_by',
+  owner_login: 'owner_login',
+  repository_name: 'repository_name',
+  commit_sha: 'commit_sha',
+  status: 'status',
+  stage: 'stage',
+  error_message: 'error_message',
+  snapshot_id: 'snapshot_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+  finished_at: 'finished_at'
+} as const
+
+export type Repo_atlas_jobsScalarFieldEnum = (typeof Repo_atlas_jobsScalarFieldEnum)[keyof typeof Repo_atlas_jobsScalarFieldEnum]
 
 
 export const SortOrder = {

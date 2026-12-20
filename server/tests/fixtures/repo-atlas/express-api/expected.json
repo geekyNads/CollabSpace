@@ -1,0 +1,7 @@
+{
+  "modules": ["src", "src/routes", "src/services"],
+  "edges": [["src", "src/routes"], ["src/routes", "src/services"]],
+  "externalDependencies": ["express"],
+  "framework": "Express",
+  "excludedPaths": ["vendor/example.go", "coverage/index.js"]
+}

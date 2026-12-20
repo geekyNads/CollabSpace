@@ -290,7 +290,9 @@ export type usersWhereInput = {
   github_contributor?: Prisma.XOR<Prisma.Github_contributorsNullableScalarRelationFilter, Prisma.github_contributorsWhereInput> | null
   github_contributor_profile?: Prisma.XOR<Prisma.Github_user_contributor_profilesNullableScalarRelationFilter, Prisma.github_user_contributor_profilesWhereInput> | null
   github_saved_issues?: Prisma.Github_saved_issuesListRelationFilter
+  repo_atlas_task_links?: Prisma.Repo_atlas_task_linksListRelationFilter
   github_issue_feedback?: Prisma.Github_issue_feedbackListRelationFilter
+  repo_atlas_jobs?: Prisma.Repo_atlas_jobsListRelationFilter
 }
 
 export type usersOrderByWithRelationInput = {
@@ -331,7 +333,9 @@ export type usersOrderByWithRelationInput = {
   github_contributor?: Prisma.github_contributorsOrderByWithRelationInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesOrderByWithRelationInput
   github_saved_issues?: Prisma.github_saved_issuesOrderByRelationAggregateInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksOrderByRelationAggregateInput
   github_issue_feedback?: Prisma.github_issue_feedbackOrderByRelationAggregateInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsOrderByRelationAggregateInput
 }
 
 export type usersWhereUniqueInput = Prisma.AtLeast<{
@@ -375,7 +379,9 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   github_contributor?: Prisma.XOR<Prisma.Github_contributorsNullableScalarRelationFilter, Prisma.github_contributorsWhereInput> | null
   github_contributor_profile?: Prisma.XOR<Prisma.Github_user_contributor_profilesNullableScalarRelationFilter, Prisma.github_user_contributor_profilesWhereInput> | null
   github_saved_issues?: Prisma.Github_saved_issuesListRelationFilter
+  repo_atlas_task_links?: Prisma.Repo_atlas_task_linksListRelationFilter
   github_issue_feedback?: Prisma.Github_issue_feedbackListRelationFilter
+  repo_atlas_jobs?: Prisma.Repo_atlas_jobsListRelationFilter
 }, "id" | "email" | "github_user_id">
 
 export type usersOrderByWithAggregationInput = {
@@ -452,7 +458,9 @@ export type usersCreateInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateInput = {
@@ -493,7 +501,9 @@ export type usersUncheckedCreateInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUpdateInput = {
@@ -534,7 +544,9 @@ export type usersUpdateInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateInput = {
@@ -575,7 +587,9 @@ export type usersUncheckedUpdateInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateManyInput = {
@@ -1076,6 +1090,36 @@ export type usersUpdateOneRequiredWithoutGithub_issue_feedbackNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutGithub_issue_feedbackInput, Prisma.usersUpdateWithoutGithub_issue_feedbackInput>, Prisma.usersUncheckedUpdateWithoutGithub_issue_feedbackInput>
 }
 
+export type usersCreateNestedOneWithoutRepo_atlas_task_linksInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRepo_atlas_task_linksInput, Prisma.usersUncheckedCreateWithoutRepo_atlas_task_linksInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRepo_atlas_task_linksInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutRepo_atlas_task_linksNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRepo_atlas_task_linksInput, Prisma.usersUncheckedCreateWithoutRepo_atlas_task_linksInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRepo_atlas_task_linksInput
+  upsert?: Prisma.usersUpsertWithoutRepo_atlas_task_linksInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutRepo_atlas_task_linksInput, Prisma.usersUpdateWithoutRepo_atlas_task_linksInput>, Prisma.usersUncheckedUpdateWithoutRepo_atlas_task_linksInput>
+}
+
+export type usersCreateNestedOneWithoutRepo_atlas_jobsInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRepo_atlas_jobsInput, Prisma.usersUncheckedCreateWithoutRepo_atlas_jobsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRepo_atlas_jobsInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneWithoutRepo_atlas_jobsNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutRepo_atlas_jobsInput, Prisma.usersUncheckedCreateWithoutRepo_atlas_jobsInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutRepo_atlas_jobsInput
+  upsert?: Prisma.usersUpsertWithoutRepo_atlas_jobsInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutRepo_atlas_jobsInput, Prisma.usersUpdateWithoutRepo_atlas_jobsInput>, Prisma.usersUncheckedUpdateWithoutRepo_atlas_jobsInput>
+}
+
 export type usersCreateWithoutTasksInput = {
   id?: string
   email: string
@@ -1113,7 +1157,9 @@ export type usersCreateWithoutTasksInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutTasksInput = {
@@ -1153,7 +1199,9 @@ export type usersUncheckedCreateWithoutTasksInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutTasksInput = {
@@ -1209,7 +1257,9 @@ export type usersUpdateWithoutTasksInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutTasksInput = {
@@ -1249,7 +1299,9 @@ export type usersUncheckedUpdateWithoutTasksInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutTask_status_changesInput = {
@@ -1289,7 +1341,9 @@ export type usersCreateWithoutTask_status_changesInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutTask_status_changesInput = {
@@ -1329,7 +1383,9 @@ export type usersUncheckedCreateWithoutTask_status_changesInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutTask_status_changesInput = {
@@ -1385,7 +1441,9 @@ export type usersUpdateWithoutTask_status_changesInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutTask_status_changesInput = {
@@ -1425,7 +1483,9 @@ export type usersUncheckedUpdateWithoutTask_status_changesInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutIdempotency_recordsInput = {
@@ -1465,7 +1525,9 @@ export type usersCreateWithoutIdempotency_recordsInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutIdempotency_recordsInput = {
@@ -1505,7 +1567,9 @@ export type usersUncheckedCreateWithoutIdempotency_recordsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutIdempotency_recordsInput = {
@@ -1561,7 +1625,9 @@ export type usersUpdateWithoutIdempotency_recordsInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutIdempotency_recordsInput = {
@@ -1601,7 +1667,9 @@ export type usersUncheckedUpdateWithoutIdempotency_recordsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutWorkspace_membersInput = {
@@ -1641,7 +1709,9 @@ export type usersCreateWithoutWorkspace_membersInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutWorkspace_membersInput = {
@@ -1681,7 +1751,9 @@ export type usersUncheckedCreateWithoutWorkspace_membersInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutWorkspace_membersInput = {
@@ -1737,7 +1809,9 @@ export type usersUpdateWithoutWorkspace_membersInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutWorkspace_membersInput = {
@@ -1777,7 +1851,9 @@ export type usersUncheckedUpdateWithoutWorkspace_membersInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutRefresh_tokensInput = {
@@ -1817,7 +1893,9 @@ export type usersCreateWithoutRefresh_tokensInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutRefresh_tokensInput = {
@@ -1857,7 +1935,9 @@ export type usersUncheckedCreateWithoutRefresh_tokensInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutRefresh_tokensInput = {
@@ -1913,7 +1993,9 @@ export type usersUpdateWithoutRefresh_tokensInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutRefresh_tokensInput = {
@@ -1953,7 +2035,9 @@ export type usersUncheckedUpdateWithoutRefresh_tokensInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutInvitations_sentInput = {
@@ -1993,7 +2077,9 @@ export type usersCreateWithoutInvitations_sentInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutInvitations_sentInput = {
@@ -2033,7 +2119,9 @@ export type usersUncheckedCreateWithoutInvitations_sentInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutInvitations_sentInput = {
@@ -2089,7 +2177,9 @@ export type usersUpdateWithoutInvitations_sentInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutInvitations_sentInput = {
@@ -2129,7 +2219,9 @@ export type usersUncheckedUpdateWithoutInvitations_sentInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutExecution_history_snapshotsInput = {
@@ -2169,7 +2261,9 @@ export type usersCreateWithoutExecution_history_snapshotsInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutExecution_history_snapshotsInput = {
@@ -2209,7 +2303,9 @@ export type usersUncheckedCreateWithoutExecution_history_snapshotsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutExecution_history_snapshotsInput = {
@@ -2265,7 +2361,9 @@ export type usersUpdateWithoutExecution_history_snapshotsInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutExecution_history_snapshotsInput = {
@@ -2305,7 +2403,9 @@ export type usersUncheckedUpdateWithoutExecution_history_snapshotsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutExecution_scenariosInput = {
@@ -2345,7 +2445,9 @@ export type usersCreateWithoutExecution_scenariosInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutExecution_scenariosInput = {
@@ -2385,7 +2487,9 @@ export type usersUncheckedCreateWithoutExecution_scenariosInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutExecution_scenariosInput = {
@@ -2441,7 +2545,9 @@ export type usersUpdateWithoutExecution_scenariosInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutExecution_scenariosInput = {
@@ -2481,7 +2587,9 @@ export type usersUncheckedUpdateWithoutExecution_scenariosInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutRecovery_plans_createdInput = {
@@ -2521,7 +2629,9 @@ export type usersCreateWithoutRecovery_plans_createdInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutRecovery_plans_createdInput = {
@@ -2561,7 +2671,9 @@ export type usersUncheckedCreateWithoutRecovery_plans_createdInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutRecovery_plans_createdInput = {
@@ -2606,7 +2718,9 @@ export type usersCreateWithoutRecovery_plans_decidedInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutRecovery_plans_decidedInput = {
@@ -2646,7 +2760,9 @@ export type usersUncheckedCreateWithoutRecovery_plans_decidedInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutRecovery_plans_decidedInput = {
@@ -2702,7 +2818,9 @@ export type usersUpdateWithoutRecovery_plans_createdInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutRecovery_plans_createdInput = {
@@ -2742,7 +2860,9 @@ export type usersUncheckedUpdateWithoutRecovery_plans_createdInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUpsertWithoutRecovery_plans_decidedInput = {
@@ -2793,7 +2913,9 @@ export type usersUpdateWithoutRecovery_plans_decidedInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutRecovery_plans_decidedInput = {
@@ -2833,7 +2955,9 @@ export type usersUncheckedUpdateWithoutRecovery_plans_decidedInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutAgent_runsInput = {
@@ -2873,7 +2997,9 @@ export type usersCreateWithoutAgent_runsInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutAgent_runsInput = {
@@ -2913,7 +3039,9 @@ export type usersUncheckedCreateWithoutAgent_runsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutAgent_runsInput = {
@@ -2969,7 +3097,9 @@ export type usersUpdateWithoutAgent_runsInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutAgent_runsInput = {
@@ -3009,7 +3139,9 @@ export type usersUncheckedUpdateWithoutAgent_runsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutKnowledge_documentsInput = {
@@ -3049,7 +3181,9 @@ export type usersCreateWithoutKnowledge_documentsInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutKnowledge_documentsInput = {
@@ -3089,7 +3223,9 @@ export type usersUncheckedCreateWithoutKnowledge_documentsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutKnowledge_documentsInput = {
@@ -3145,7 +3281,9 @@ export type usersUpdateWithoutKnowledge_documentsInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutKnowledge_documentsInput = {
@@ -3185,7 +3323,9 @@ export type usersUncheckedUpdateWithoutKnowledge_documentsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutExternal_integrationsInput = {
@@ -3225,7 +3365,9 @@ export type usersCreateWithoutExternal_integrationsInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutExternal_integrationsInput = {
@@ -3265,7 +3407,9 @@ export type usersUncheckedCreateWithoutExternal_integrationsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutExternal_integrationsInput = {
@@ -3321,7 +3465,9 @@ export type usersUpdateWithoutExternal_integrationsInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutExternal_integrationsInput = {
@@ -3361,7 +3507,9 @@ export type usersUncheckedUpdateWithoutExternal_integrationsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutIntegration_oauth_statesInput = {
@@ -3401,7 +3549,9 @@ export type usersCreateWithoutIntegration_oauth_statesInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutIntegration_oauth_statesInput = {
@@ -3441,7 +3591,9 @@ export type usersUncheckedCreateWithoutIntegration_oauth_statesInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutIntegration_oauth_statesInput = {
@@ -3497,7 +3649,9 @@ export type usersUpdateWithoutIntegration_oauth_statesInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutIntegration_oauth_statesInput = {
@@ -3537,7 +3691,9 @@ export type usersUncheckedUpdateWithoutIntegration_oauth_statesInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutIntegration_sync_jobsInput = {
@@ -3577,7 +3733,9 @@ export type usersCreateWithoutIntegration_sync_jobsInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutIntegration_sync_jobsInput = {
@@ -3617,7 +3775,9 @@ export type usersUncheckedCreateWithoutIntegration_sync_jobsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutIntegration_sync_jobsInput = {
@@ -3673,7 +3833,9 @@ export type usersUpdateWithoutIntegration_sync_jobsInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutIntegration_sync_jobsInput = {
@@ -3713,7 +3875,9 @@ export type usersUncheckedUpdateWithoutIntegration_sync_jobsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_accountInput = {
@@ -3753,7 +3917,9 @@ export type usersCreateWithoutGithub_accountInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_accountInput = {
@@ -3793,7 +3959,9 @@ export type usersUncheckedCreateWithoutGithub_accountInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_accountInput = {
@@ -3849,7 +4017,9 @@ export type usersUpdateWithoutGithub_accountInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_accountInput = {
@@ -3889,7 +4059,9 @@ export type usersUncheckedUpdateWithoutGithub_accountInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_oauth_statesInput = {
@@ -3929,7 +4101,9 @@ export type usersCreateWithoutGithub_oauth_statesInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_oauth_statesInput = {
@@ -3969,7 +4143,9 @@ export type usersUncheckedCreateWithoutGithub_oauth_statesInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_oauth_statesInput = {
@@ -4025,7 +4201,9 @@ export type usersUpdateWithoutGithub_oauth_statesInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_oauth_statesInput = {
@@ -4065,7 +4243,9 @@ export type usersUncheckedUpdateWithoutGithub_oauth_statesInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_repositories_connectedInput = {
@@ -4105,7 +4285,9 @@ export type usersCreateWithoutGithub_repositories_connectedInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_repositories_connectedInput = {
@@ -4145,7 +4327,9 @@ export type usersUncheckedCreateWithoutGithub_repositories_connectedInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_repositories_connectedInput = {
@@ -4201,7 +4385,9 @@ export type usersUpdateWithoutGithub_repositories_connectedInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_repositories_connectedInput = {
@@ -4241,7 +4427,9 @@ export type usersUncheckedUpdateWithoutGithub_repositories_connectedInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_repository_membershipsInput = {
@@ -4281,7 +4469,9 @@ export type usersCreateWithoutGithub_repository_membershipsInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_repository_membershipsInput = {
@@ -4321,7 +4511,9 @@ export type usersUncheckedCreateWithoutGithub_repository_membershipsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_repository_membershipsInput = {
@@ -4377,7 +4569,9 @@ export type usersUpdateWithoutGithub_repository_membershipsInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_repository_membershipsInput = {
@@ -4417,7 +4611,9 @@ export type usersUncheckedUpdateWithoutGithub_repository_membershipsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_issue_claims_requestedInput = {
@@ -4457,7 +4653,9 @@ export type usersCreateWithoutGithub_issue_claims_requestedInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_issue_claims_requestedInput = {
@@ -4497,7 +4695,9 @@ export type usersUncheckedCreateWithoutGithub_issue_claims_requestedInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_issue_claims_requestedInput = {
@@ -4542,7 +4742,9 @@ export type usersCreateWithoutGithub_issue_claims_decidedInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_issue_claims_decidedInput = {
@@ -4582,7 +4784,9 @@ export type usersUncheckedCreateWithoutGithub_issue_claims_decidedInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_issue_claims_decidedInput = {
@@ -4638,7 +4842,9 @@ export type usersUpdateWithoutGithub_issue_claims_requestedInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_issue_claims_requestedInput = {
@@ -4678,7 +4884,9 @@ export type usersUncheckedUpdateWithoutGithub_issue_claims_requestedInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUpsertWithoutGithub_issue_claims_decidedInput = {
@@ -4729,7 +4937,9 @@ export type usersUpdateWithoutGithub_issue_claims_decidedInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_issue_claims_decidedInput = {
@@ -4769,7 +4979,9 @@ export type usersUncheckedUpdateWithoutGithub_issue_claims_decidedInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_notificationsInput = {
@@ -4809,7 +5021,9 @@ export type usersCreateWithoutGithub_notificationsInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_notificationsInput = {
@@ -4849,7 +5063,9 @@ export type usersUncheckedCreateWithoutGithub_notificationsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_notificationsInput = {
@@ -4905,7 +5121,9 @@ export type usersUpdateWithoutGithub_notificationsInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_notificationsInput = {
@@ -4945,7 +5163,9 @@ export type usersUncheckedUpdateWithoutGithub_notificationsInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_repository_invite_codes_createdInput = {
@@ -4985,7 +5205,9 @@ export type usersCreateWithoutGithub_repository_invite_codes_createdInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_repository_invite_codes_createdInput = {
@@ -5025,7 +5247,9 @@ export type usersUncheckedCreateWithoutGithub_repository_invite_codes_createdInp
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_repository_invite_codes_createdInput = {
@@ -5081,7 +5305,9 @@ export type usersUpdateWithoutGithub_repository_invite_codes_createdInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_repository_invite_codes_createdInput = {
@@ -5121,7 +5347,9 @@ export type usersUncheckedUpdateWithoutGithub_repository_invite_codes_createdInp
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_contributorInput = {
@@ -5161,7 +5389,9 @@ export type usersCreateWithoutGithub_contributorInput = {
   github_notifications?: Prisma.github_notificationsCreateNestedManyWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_contributorInput = {
@@ -5201,7 +5431,9 @@ export type usersUncheckedCreateWithoutGithub_contributorInput = {
   github_notifications?: Prisma.github_notificationsUncheckedCreateNestedManyWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_contributorInput = {
@@ -5257,7 +5489,9 @@ export type usersUpdateWithoutGithub_contributorInput = {
   github_notifications?: Prisma.github_notificationsUpdateManyWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_contributorInput = {
@@ -5297,7 +5531,9 @@ export type usersUncheckedUpdateWithoutGithub_contributorInput = {
   github_notifications?: Prisma.github_notificationsUncheckedUpdateManyWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_contributor_profileInput = {
@@ -5337,7 +5573,9 @@ export type usersCreateWithoutGithub_contributor_profileInput = {
   github_notifications?: Prisma.github_notificationsCreateNestedManyWithoutUsersInput
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_contributor_profileInput = {
@@ -5377,7 +5615,9 @@ export type usersUncheckedCreateWithoutGithub_contributor_profileInput = {
   github_notifications?: Prisma.github_notificationsUncheckedCreateNestedManyWithoutUsersInput
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_contributor_profileInput = {
@@ -5433,7 +5673,9 @@ export type usersUpdateWithoutGithub_contributor_profileInput = {
   github_notifications?: Prisma.github_notificationsUpdateManyWithoutUsersNestedInput
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_contributor_profileInput = {
@@ -5473,7 +5715,9 @@ export type usersUncheckedUpdateWithoutGithub_contributor_profileInput = {
   github_notifications?: Prisma.github_notificationsUncheckedUpdateManyWithoutUsersNestedInput
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_saved_issuesInput = {
@@ -5513,7 +5757,9 @@ export type usersCreateWithoutGithub_saved_issuesInput = {
   github_notifications?: Prisma.github_notificationsCreateNestedManyWithoutUsersInput
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_saved_issuesInput = {
@@ -5553,7 +5799,9 @@ export type usersUncheckedCreateWithoutGithub_saved_issuesInput = {
   github_notifications?: Prisma.github_notificationsUncheckedCreateNestedManyWithoutUsersInput
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_saved_issuesInput = {
@@ -5609,7 +5857,9 @@ export type usersUpdateWithoutGithub_saved_issuesInput = {
   github_notifications?: Prisma.github_notificationsUpdateManyWithoutUsersNestedInput
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_saved_issuesInput = {
@@ -5649,7 +5899,9 @@ export type usersUncheckedUpdateWithoutGithub_saved_issuesInput = {
   github_notifications?: Prisma.github_notificationsUncheckedUpdateManyWithoutUsersNestedInput
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
   github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersCreateWithoutGithub_issue_feedbackInput = {
@@ -5690,6 +5942,8 @@ export type usersCreateWithoutGithub_issue_feedbackInput = {
   github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
 }
 
 export type usersUncheckedCreateWithoutGithub_issue_feedbackInput = {
@@ -5730,6 +5984,8 @@ export type usersUncheckedCreateWithoutGithub_issue_feedbackInput = {
   github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
 }
 
 export type usersCreateOrConnectWithoutGithub_issue_feedbackInput = {
@@ -5786,6 +6042,8 @@ export type usersUpdateWithoutGithub_issue_feedbackInput = {
   github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
 }
 
 export type usersUncheckedUpdateWithoutGithub_issue_feedbackInput = {
@@ -5826,6 +6084,376 @@ export type usersUncheckedUpdateWithoutGithub_issue_feedbackInput = {
   github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
   github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
   github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
+}
+
+export type usersCreateWithoutRepo_atlas_task_linksInput = {
+  id?: string
+  email: string
+  password_hash: string
+  name: string
+  email_verified?: boolean
+  github_user_id?: bigint | number | null
+  github_username?: string | null
+  github_display_name?: string | null
+  github_avatar_url?: string | null
+  github_profile_url?: string | null
+  created_at?: Date | string
+  tasks?: Prisma.tasksCreateNestedManyWithoutUsersInput
+  workspace_members?: Prisma.workspace_membersCreateNestedManyWithoutUsersInput
+  refresh_tokens?: Prisma.refresh_tokensCreateNestedManyWithoutUsersInput
+  invitations_sent?: Prisma.invitationsCreateNestedManyWithoutUsersInput
+  task_status_changes?: Prisma.task_status_historyCreateNestedManyWithoutUsersInput
+  idempotency_records?: Prisma.idempotency_recordsCreateNestedManyWithoutUsersInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsCreateNestedManyWithoutUsersInput
+  execution_scenarios?: Prisma.execution_scenariosCreateNestedManyWithoutUsersInput
+  recovery_plans_created?: Prisma.recovery_plansCreateNestedManyWithoutCreatorInput
+  recovery_plans_decided?: Prisma.recovery_plansCreateNestedManyWithoutDeciderInput
+  agent_runs?: Prisma.agent_runsCreateNestedManyWithoutUsersInput
+  knowledge_documents?: Prisma.knowledge_documentsCreateNestedManyWithoutUsersInput
+  external_integrations?: Prisma.external_integrationsCreateNestedManyWithoutUsersInput
+  integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutUsersInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsCreateNestedManyWithoutRequesterInput
+  github_account?: Prisma.github_accountsCreateNestedOneWithoutUsersInput
+  github_oauth_states?: Prisma.github_oauth_statesCreateNestedManyWithoutUsersInput
+  github_repositories_connected?: Prisma.github_repositoriesCreateNestedManyWithoutConnectorInput
+  github_repository_memberships?: Prisma.github_repository_membersCreateNestedManyWithoutUsersInput
+  github_repository_invite_codes_created?: Prisma.github_repository_invite_codesCreateNestedManyWithoutCreatorInput
+  github_issue_claims_requested?: Prisma.github_issue_claimsCreateNestedManyWithoutRequesterInput
+  github_issue_claims_decided?: Prisma.github_issue_claimsCreateNestedManyWithoutDeciderInput
+  github_notifications?: Prisma.github_notificationsCreateNestedManyWithoutUsersInput
+  github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
+  github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
+  github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutRequesterInput
+}
+
+export type usersUncheckedCreateWithoutRepo_atlas_task_linksInput = {
+  id?: string
+  email: string
+  password_hash: string
+  name: string
+  email_verified?: boolean
+  github_user_id?: bigint | number | null
+  github_username?: string | null
+  github_display_name?: string | null
+  github_avatar_url?: string | null
+  github_profile_url?: string | null
+  created_at?: Date | string
+  tasks?: Prisma.tasksUncheckedCreateNestedManyWithoutUsersInput
+  workspace_members?: Prisma.workspace_membersUncheckedCreateNestedManyWithoutUsersInput
+  refresh_tokens?: Prisma.refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
+  invitations_sent?: Prisma.invitationsUncheckedCreateNestedManyWithoutUsersInput
+  task_status_changes?: Prisma.task_status_historyUncheckedCreateNestedManyWithoutUsersInput
+  idempotency_records?: Prisma.idempotency_recordsUncheckedCreateNestedManyWithoutUsersInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUncheckedCreateNestedManyWithoutUsersInput
+  execution_scenarios?: Prisma.execution_scenariosUncheckedCreateNestedManyWithoutUsersInput
+  recovery_plans_created?: Prisma.recovery_plansUncheckedCreateNestedManyWithoutCreatorInput
+  recovery_plans_decided?: Prisma.recovery_plansUncheckedCreateNestedManyWithoutDeciderInput
+  agent_runs?: Prisma.agent_runsUncheckedCreateNestedManyWithoutUsersInput
+  knowledge_documents?: Prisma.knowledge_documentsUncheckedCreateNestedManyWithoutUsersInput
+  external_integrations?: Prisma.external_integrationsUncheckedCreateNestedManyWithoutUsersInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutUsersInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedCreateNestedManyWithoutRequesterInput
+  github_account?: Prisma.github_accountsUncheckedCreateNestedOneWithoutUsersInput
+  github_oauth_states?: Prisma.github_oauth_statesUncheckedCreateNestedManyWithoutUsersInput
+  github_repositories_connected?: Prisma.github_repositoriesUncheckedCreateNestedManyWithoutConnectorInput
+  github_repository_memberships?: Prisma.github_repository_membersUncheckedCreateNestedManyWithoutUsersInput
+  github_repository_invite_codes_created?: Prisma.github_repository_invite_codesUncheckedCreateNestedManyWithoutCreatorInput
+  github_issue_claims_requested?: Prisma.github_issue_claimsUncheckedCreateNestedManyWithoutRequesterInput
+  github_issue_claims_decided?: Prisma.github_issue_claimsUncheckedCreateNestedManyWithoutDeciderInput
+  github_notifications?: Prisma.github_notificationsUncheckedCreateNestedManyWithoutUsersInput
+  github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
+  github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
+  github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutRequesterInput
+}
+
+export type usersCreateOrConnectWithoutRepo_atlas_task_linksInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutRepo_atlas_task_linksInput, Prisma.usersUncheckedCreateWithoutRepo_atlas_task_linksInput>
+}
+
+export type usersUpsertWithoutRepo_atlas_task_linksInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutRepo_atlas_task_linksInput, Prisma.usersUncheckedUpdateWithoutRepo_atlas_task_linksInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutRepo_atlas_task_linksInput, Prisma.usersUncheckedCreateWithoutRepo_atlas_task_linksInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutRepo_atlas_task_linksInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutRepo_atlas_task_linksInput, Prisma.usersUncheckedUpdateWithoutRepo_atlas_task_linksInput>
+}
+
+export type usersUpdateWithoutRepo_atlas_task_linksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  github_user_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  github_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_profile_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tasks?: Prisma.tasksUpdateManyWithoutUsersNestedInput
+  workspace_members?: Prisma.workspace_membersUpdateManyWithoutUsersNestedInput
+  refresh_tokens?: Prisma.refresh_tokensUpdateManyWithoutUsersNestedInput
+  invitations_sent?: Prisma.invitationsUpdateManyWithoutUsersNestedInput
+  task_status_changes?: Prisma.task_status_historyUpdateManyWithoutUsersNestedInput
+  idempotency_records?: Prisma.idempotency_recordsUpdateManyWithoutUsersNestedInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUpdateManyWithoutUsersNestedInput
+  execution_scenarios?: Prisma.execution_scenariosUpdateManyWithoutUsersNestedInput
+  recovery_plans_created?: Prisma.recovery_plansUpdateManyWithoutCreatorNestedInput
+  recovery_plans_decided?: Prisma.recovery_plansUpdateManyWithoutDeciderNestedInput
+  agent_runs?: Prisma.agent_runsUpdateManyWithoutUsersNestedInput
+  knowledge_documents?: Prisma.knowledge_documentsUpdateManyWithoutUsersNestedInput
+  external_integrations?: Prisma.external_integrationsUpdateManyWithoutUsersNestedInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutUsersNestedInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUpdateManyWithoutRequesterNestedInput
+  github_account?: Prisma.github_accountsUpdateOneWithoutUsersNestedInput
+  github_oauth_states?: Prisma.github_oauth_statesUpdateManyWithoutUsersNestedInput
+  github_repositories_connected?: Prisma.github_repositoriesUpdateManyWithoutConnectorNestedInput
+  github_repository_memberships?: Prisma.github_repository_membersUpdateManyWithoutUsersNestedInput
+  github_repository_invite_codes_created?: Prisma.github_repository_invite_codesUpdateManyWithoutCreatorNestedInput
+  github_issue_claims_requested?: Prisma.github_issue_claimsUpdateManyWithoutRequesterNestedInput
+  github_issue_claims_decided?: Prisma.github_issue_claimsUpdateManyWithoutDeciderNestedInput
+  github_notifications?: Prisma.github_notificationsUpdateManyWithoutUsersNestedInput
+  github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
+  github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
+  github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutRequesterNestedInput
+}
+
+export type usersUncheckedUpdateWithoutRepo_atlas_task_linksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  github_user_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  github_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_profile_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tasks?: Prisma.tasksUncheckedUpdateManyWithoutUsersNestedInput
+  workspace_members?: Prisma.workspace_membersUncheckedUpdateManyWithoutUsersNestedInput
+  refresh_tokens?: Prisma.refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  invitations_sent?: Prisma.invitationsUncheckedUpdateManyWithoutUsersNestedInput
+  task_status_changes?: Prisma.task_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+  idempotency_records?: Prisma.idempotency_recordsUncheckedUpdateManyWithoutUsersNestedInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUncheckedUpdateManyWithoutUsersNestedInput
+  execution_scenarios?: Prisma.execution_scenariosUncheckedUpdateManyWithoutUsersNestedInput
+  recovery_plans_created?: Prisma.recovery_plansUncheckedUpdateManyWithoutCreatorNestedInput
+  recovery_plans_decided?: Prisma.recovery_plansUncheckedUpdateManyWithoutDeciderNestedInput
+  agent_runs?: Prisma.agent_runsUncheckedUpdateManyWithoutUsersNestedInput
+  knowledge_documents?: Prisma.knowledge_documentsUncheckedUpdateManyWithoutUsersNestedInput
+  external_integrations?: Prisma.external_integrationsUncheckedUpdateManyWithoutUsersNestedInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutUsersNestedInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedUpdateManyWithoutRequesterNestedInput
+  github_account?: Prisma.github_accountsUncheckedUpdateOneWithoutUsersNestedInput
+  github_oauth_states?: Prisma.github_oauth_statesUncheckedUpdateManyWithoutUsersNestedInput
+  github_repositories_connected?: Prisma.github_repositoriesUncheckedUpdateManyWithoutConnectorNestedInput
+  github_repository_memberships?: Prisma.github_repository_membersUncheckedUpdateManyWithoutUsersNestedInput
+  github_repository_invite_codes_created?: Prisma.github_repository_invite_codesUncheckedUpdateManyWithoutCreatorNestedInput
+  github_issue_claims_requested?: Prisma.github_issue_claimsUncheckedUpdateManyWithoutRequesterNestedInput
+  github_issue_claims_decided?: Prisma.github_issue_claimsUncheckedUpdateManyWithoutDeciderNestedInput
+  github_notifications?: Prisma.github_notificationsUncheckedUpdateManyWithoutUsersNestedInput
+  github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
+  github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutRequesterNestedInput
+}
+
+export type usersCreateWithoutRepo_atlas_jobsInput = {
+  id?: string
+  email: string
+  password_hash: string
+  name: string
+  email_verified?: boolean
+  github_user_id?: bigint | number | null
+  github_username?: string | null
+  github_display_name?: string | null
+  github_avatar_url?: string | null
+  github_profile_url?: string | null
+  created_at?: Date | string
+  tasks?: Prisma.tasksCreateNestedManyWithoutUsersInput
+  workspace_members?: Prisma.workspace_membersCreateNestedManyWithoutUsersInput
+  refresh_tokens?: Prisma.refresh_tokensCreateNestedManyWithoutUsersInput
+  invitations_sent?: Prisma.invitationsCreateNestedManyWithoutUsersInput
+  task_status_changes?: Prisma.task_status_historyCreateNestedManyWithoutUsersInput
+  idempotency_records?: Prisma.idempotency_recordsCreateNestedManyWithoutUsersInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsCreateNestedManyWithoutUsersInput
+  execution_scenarios?: Prisma.execution_scenariosCreateNestedManyWithoutUsersInput
+  recovery_plans_created?: Prisma.recovery_plansCreateNestedManyWithoutCreatorInput
+  recovery_plans_decided?: Prisma.recovery_plansCreateNestedManyWithoutDeciderInput
+  agent_runs?: Prisma.agent_runsCreateNestedManyWithoutUsersInput
+  knowledge_documents?: Prisma.knowledge_documentsCreateNestedManyWithoutUsersInput
+  external_integrations?: Prisma.external_integrationsCreateNestedManyWithoutUsersInput
+  integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutUsersInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsCreateNestedManyWithoutRequesterInput
+  github_account?: Prisma.github_accountsCreateNestedOneWithoutUsersInput
+  github_oauth_states?: Prisma.github_oauth_statesCreateNestedManyWithoutUsersInput
+  github_repositories_connected?: Prisma.github_repositoriesCreateNestedManyWithoutConnectorInput
+  github_repository_memberships?: Prisma.github_repository_membersCreateNestedManyWithoutUsersInput
+  github_repository_invite_codes_created?: Prisma.github_repository_invite_codesCreateNestedManyWithoutCreatorInput
+  github_issue_claims_requested?: Prisma.github_issue_claimsCreateNestedManyWithoutRequesterInput
+  github_issue_claims_decided?: Prisma.github_issue_claimsCreateNestedManyWithoutDeciderInput
+  github_notifications?: Prisma.github_notificationsCreateNestedManyWithoutUsersInput
+  github_contributor?: Prisma.github_contributorsCreateNestedOneWithoutUsersInput
+  github_contributor_profile?: Prisma.github_user_contributor_profilesCreateNestedOneWithoutUsersInput
+  github_saved_issues?: Prisma.github_saved_issuesCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksCreateNestedManyWithoutUsersInput
+  github_issue_feedback?: Prisma.github_issue_feedbackCreateNestedManyWithoutUsersInput
+}
+
+export type usersUncheckedCreateWithoutRepo_atlas_jobsInput = {
+  id?: string
+  email: string
+  password_hash: string
+  name: string
+  email_verified?: boolean
+  github_user_id?: bigint | number | null
+  github_username?: string | null
+  github_display_name?: string | null
+  github_avatar_url?: string | null
+  github_profile_url?: string | null
+  created_at?: Date | string
+  tasks?: Prisma.tasksUncheckedCreateNestedManyWithoutUsersInput
+  workspace_members?: Prisma.workspace_membersUncheckedCreateNestedManyWithoutUsersInput
+  refresh_tokens?: Prisma.refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
+  invitations_sent?: Prisma.invitationsUncheckedCreateNestedManyWithoutUsersInput
+  task_status_changes?: Prisma.task_status_historyUncheckedCreateNestedManyWithoutUsersInput
+  idempotency_records?: Prisma.idempotency_recordsUncheckedCreateNestedManyWithoutUsersInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUncheckedCreateNestedManyWithoutUsersInput
+  execution_scenarios?: Prisma.execution_scenariosUncheckedCreateNestedManyWithoutUsersInput
+  recovery_plans_created?: Prisma.recovery_plansUncheckedCreateNestedManyWithoutCreatorInput
+  recovery_plans_decided?: Prisma.recovery_plansUncheckedCreateNestedManyWithoutDeciderInput
+  agent_runs?: Prisma.agent_runsUncheckedCreateNestedManyWithoutUsersInput
+  knowledge_documents?: Prisma.knowledge_documentsUncheckedCreateNestedManyWithoutUsersInput
+  external_integrations?: Prisma.external_integrationsUncheckedCreateNestedManyWithoutUsersInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutUsersInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedCreateNestedManyWithoutRequesterInput
+  github_account?: Prisma.github_accountsUncheckedCreateNestedOneWithoutUsersInput
+  github_oauth_states?: Prisma.github_oauth_statesUncheckedCreateNestedManyWithoutUsersInput
+  github_repositories_connected?: Prisma.github_repositoriesUncheckedCreateNestedManyWithoutConnectorInput
+  github_repository_memberships?: Prisma.github_repository_membersUncheckedCreateNestedManyWithoutUsersInput
+  github_repository_invite_codes_created?: Prisma.github_repository_invite_codesUncheckedCreateNestedManyWithoutCreatorInput
+  github_issue_claims_requested?: Prisma.github_issue_claimsUncheckedCreateNestedManyWithoutRequesterInput
+  github_issue_claims_decided?: Prisma.github_issue_claimsUncheckedCreateNestedManyWithoutDeciderInput
+  github_notifications?: Prisma.github_notificationsUncheckedCreateNestedManyWithoutUsersInput
+  github_contributor?: Prisma.github_contributorsUncheckedCreateNestedOneWithoutUsersInput
+  github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedCreateNestedOneWithoutUsersInput
+  github_saved_issues?: Prisma.github_saved_issuesUncheckedCreateNestedManyWithoutUsersInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedCreateNestedManyWithoutUsersInput
+  github_issue_feedback?: Prisma.github_issue_feedbackUncheckedCreateNestedManyWithoutUsersInput
+}
+
+export type usersCreateOrConnectWithoutRepo_atlas_jobsInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutRepo_atlas_jobsInput, Prisma.usersUncheckedCreateWithoutRepo_atlas_jobsInput>
+}
+
+export type usersUpsertWithoutRepo_atlas_jobsInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutRepo_atlas_jobsInput, Prisma.usersUncheckedUpdateWithoutRepo_atlas_jobsInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutRepo_atlas_jobsInput, Prisma.usersUncheckedCreateWithoutRepo_atlas_jobsInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutRepo_atlas_jobsInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutRepo_atlas_jobsInput, Prisma.usersUncheckedUpdateWithoutRepo_atlas_jobsInput>
+}
+
+export type usersUpdateWithoutRepo_atlas_jobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  github_user_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  github_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_profile_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tasks?: Prisma.tasksUpdateManyWithoutUsersNestedInput
+  workspace_members?: Prisma.workspace_membersUpdateManyWithoutUsersNestedInput
+  refresh_tokens?: Prisma.refresh_tokensUpdateManyWithoutUsersNestedInput
+  invitations_sent?: Prisma.invitationsUpdateManyWithoutUsersNestedInput
+  task_status_changes?: Prisma.task_status_historyUpdateManyWithoutUsersNestedInput
+  idempotency_records?: Prisma.idempotency_recordsUpdateManyWithoutUsersNestedInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUpdateManyWithoutUsersNestedInput
+  execution_scenarios?: Prisma.execution_scenariosUpdateManyWithoutUsersNestedInput
+  recovery_plans_created?: Prisma.recovery_plansUpdateManyWithoutCreatorNestedInput
+  recovery_plans_decided?: Prisma.recovery_plansUpdateManyWithoutDeciderNestedInput
+  agent_runs?: Prisma.agent_runsUpdateManyWithoutUsersNestedInput
+  knowledge_documents?: Prisma.knowledge_documentsUpdateManyWithoutUsersNestedInput
+  external_integrations?: Prisma.external_integrationsUpdateManyWithoutUsersNestedInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutUsersNestedInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUpdateManyWithoutRequesterNestedInput
+  github_account?: Prisma.github_accountsUpdateOneWithoutUsersNestedInput
+  github_oauth_states?: Prisma.github_oauth_statesUpdateManyWithoutUsersNestedInput
+  github_repositories_connected?: Prisma.github_repositoriesUpdateManyWithoutConnectorNestedInput
+  github_repository_memberships?: Prisma.github_repository_membersUpdateManyWithoutUsersNestedInput
+  github_repository_invite_codes_created?: Prisma.github_repository_invite_codesUpdateManyWithoutCreatorNestedInput
+  github_issue_claims_requested?: Prisma.github_issue_claimsUpdateManyWithoutRequesterNestedInput
+  github_issue_claims_decided?: Prisma.github_issue_claimsUpdateManyWithoutDeciderNestedInput
+  github_notifications?: Prisma.github_notificationsUpdateManyWithoutUsersNestedInput
+  github_contributor?: Prisma.github_contributorsUpdateOneWithoutUsersNestedInput
+  github_contributor_profile?: Prisma.github_user_contributor_profilesUpdateOneWithoutUsersNestedInput
+  github_saved_issues?: Prisma.github_saved_issuesUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUpdateManyWithoutUsersNestedInput
+  github_issue_feedback?: Prisma.github_issue_feedbackUpdateManyWithoutUsersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutRepo_atlas_jobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email_verified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  github_user_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  github_username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_display_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_avatar_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  github_profile_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tasks?: Prisma.tasksUncheckedUpdateManyWithoutUsersNestedInput
+  workspace_members?: Prisma.workspace_membersUncheckedUpdateManyWithoutUsersNestedInput
+  refresh_tokens?: Prisma.refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  invitations_sent?: Prisma.invitationsUncheckedUpdateManyWithoutUsersNestedInput
+  task_status_changes?: Prisma.task_status_historyUncheckedUpdateManyWithoutUsersNestedInput
+  idempotency_records?: Prisma.idempotency_recordsUncheckedUpdateManyWithoutUsersNestedInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUncheckedUpdateManyWithoutUsersNestedInput
+  execution_scenarios?: Prisma.execution_scenariosUncheckedUpdateManyWithoutUsersNestedInput
+  recovery_plans_created?: Prisma.recovery_plansUncheckedUpdateManyWithoutCreatorNestedInput
+  recovery_plans_decided?: Prisma.recovery_plansUncheckedUpdateManyWithoutDeciderNestedInput
+  agent_runs?: Prisma.agent_runsUncheckedUpdateManyWithoutUsersNestedInput
+  knowledge_documents?: Prisma.knowledge_documentsUncheckedUpdateManyWithoutUsersNestedInput
+  external_integrations?: Prisma.external_integrationsUncheckedUpdateManyWithoutUsersNestedInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutUsersNestedInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedUpdateManyWithoutRequesterNestedInput
+  github_account?: Prisma.github_accountsUncheckedUpdateOneWithoutUsersNestedInput
+  github_oauth_states?: Prisma.github_oauth_statesUncheckedUpdateManyWithoutUsersNestedInput
+  github_repositories_connected?: Prisma.github_repositoriesUncheckedUpdateManyWithoutConnectorNestedInput
+  github_repository_memberships?: Prisma.github_repository_membersUncheckedUpdateManyWithoutUsersNestedInput
+  github_repository_invite_codes_created?: Prisma.github_repository_invite_codesUncheckedUpdateManyWithoutCreatorNestedInput
+  github_issue_claims_requested?: Prisma.github_issue_claimsUncheckedUpdateManyWithoutRequesterNestedInput
+  github_issue_claims_decided?: Prisma.github_issue_claimsUncheckedUpdateManyWithoutDeciderNestedInput
+  github_notifications?: Prisma.github_notificationsUncheckedUpdateManyWithoutUsersNestedInput
+  github_contributor?: Prisma.github_contributorsUncheckedUpdateOneWithoutUsersNestedInput
+  github_contributor_profile?: Prisma.github_user_contributor_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  github_saved_issues?: Prisma.github_saved_issuesUncheckedUpdateManyWithoutUsersNestedInput
+  repo_atlas_task_links?: Prisma.repo_atlas_task_linksUncheckedUpdateManyWithoutUsersNestedInput
+  github_issue_feedback?: Prisma.github_issue_feedbackUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 
@@ -5857,7 +6485,9 @@ export type UsersCountOutputType = {
   github_issue_claims_decided: number
   github_notifications: number
   github_saved_issues: number
+  repo_atlas_task_links: number
   github_issue_feedback: number
+  repo_atlas_jobs: number
 }
 
 export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5884,7 +6514,9 @@ export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   github_issue_claims_decided?: boolean | UsersCountOutputTypeCountGithub_issue_claims_decidedArgs
   github_notifications?: boolean | UsersCountOutputTypeCountGithub_notificationsArgs
   github_saved_issues?: boolean | UsersCountOutputTypeCountGithub_saved_issuesArgs
+  repo_atlas_task_links?: boolean | UsersCountOutputTypeCountRepo_atlas_task_linksArgs
   github_issue_feedback?: boolean | UsersCountOutputTypeCountGithub_issue_feedbackArgs
+  repo_atlas_jobs?: boolean | UsersCountOutputTypeCountRepo_atlas_jobsArgs
 }
 
 /**
@@ -6061,8 +6693,22 @@ export type UsersCountOutputTypeCountGithub_saved_issuesArgs<ExtArgs extends run
 /**
  * UsersCountOutputType without action
  */
+export type UsersCountOutputTypeCountRepo_atlas_task_linksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.repo_atlas_task_linksWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
 export type UsersCountOutputTypeCountGithub_issue_feedbackArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.github_issue_feedbackWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountRepo_atlas_jobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.repo_atlas_jobsWhereInput
 }
 
 
@@ -6104,7 +6750,9 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   github_contributor?: boolean | Prisma.users$github_contributorArgs<ExtArgs>
   github_contributor_profile?: boolean | Prisma.users$github_contributor_profileArgs<ExtArgs>
   github_saved_issues?: boolean | Prisma.users$github_saved_issuesArgs<ExtArgs>
+  repo_atlas_task_links?: boolean | Prisma.users$repo_atlas_task_linksArgs<ExtArgs>
   github_issue_feedback?: boolean | Prisma.users$github_issue_feedbackArgs<ExtArgs>
+  repo_atlas_jobs?: boolean | Prisma.users$repo_atlas_jobsArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
@@ -6178,7 +6826,9 @@ export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   github_contributor?: boolean | Prisma.users$github_contributorArgs<ExtArgs>
   github_contributor_profile?: boolean | Prisma.users$github_contributor_profileArgs<ExtArgs>
   github_saved_issues?: boolean | Prisma.users$github_saved_issuesArgs<ExtArgs>
+  repo_atlas_task_links?: boolean | Prisma.users$repo_atlas_task_linksArgs<ExtArgs>
   github_issue_feedback?: boolean | Prisma.users$github_issue_feedbackArgs<ExtArgs>
+  repo_atlas_jobs?: boolean | Prisma.users$repo_atlas_jobsArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type usersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -6213,7 +6863,9 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     github_contributor: Prisma.$github_contributorsPayload<ExtArgs> | null
     github_contributor_profile: Prisma.$github_user_contributor_profilesPayload<ExtArgs> | null
     github_saved_issues: Prisma.$github_saved_issuesPayload<ExtArgs>[]
+    repo_atlas_task_links: Prisma.$repo_atlas_task_linksPayload<ExtArgs>[]
     github_issue_feedback: Prisma.$github_issue_feedbackPayload<ExtArgs>[]
+    repo_atlas_jobs: Prisma.$repo_atlas_jobsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -6647,7 +7299,9 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   github_contributor<T extends Prisma.users$github_contributorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$github_contributorArgs<ExtArgs>>): Prisma.Prisma__github_contributorsClient<runtime.Types.Result.GetResult<Prisma.$github_contributorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   github_contributor_profile<T extends Prisma.users$github_contributor_profileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$github_contributor_profileArgs<ExtArgs>>): Prisma.Prisma__github_user_contributor_profilesClient<runtime.Types.Result.GetResult<Prisma.$github_user_contributor_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   github_saved_issues<T extends Prisma.users$github_saved_issuesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$github_saved_issuesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$github_saved_issuesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  repo_atlas_task_links<T extends Prisma.users$repo_atlas_task_linksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$repo_atlas_task_linksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$repo_atlas_task_linksPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   github_issue_feedback<T extends Prisma.users$github_issue_feedbackArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$github_issue_feedbackArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$github_issue_feedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  repo_atlas_jobs<T extends Prisma.users$repo_atlas_jobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$repo_atlas_jobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$repo_atlas_jobsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7690,6 +8344,30 @@ export type users$github_saved_issuesArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
+ * users.repo_atlas_task_links
+ */
+export type users$repo_atlas_task_linksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the repo_atlas_task_links
+   */
+  select?: Prisma.repo_atlas_task_linksSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the repo_atlas_task_links
+   */
+  omit?: Prisma.repo_atlas_task_linksOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.repo_atlas_task_linksInclude<ExtArgs> | null
+  where?: Prisma.repo_atlas_task_linksWhereInput
+  orderBy?: Prisma.repo_atlas_task_linksOrderByWithRelationInput | Prisma.repo_atlas_task_linksOrderByWithRelationInput[]
+  cursor?: Prisma.repo_atlas_task_linksWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Repo_atlas_task_linksScalarFieldEnum | Prisma.Repo_atlas_task_linksScalarFieldEnum[]
+}
+
+/**
  * users.github_issue_feedback
  */
 export type users$github_issue_feedbackArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7711,6 +8389,30 @@ export type users$github_issue_feedbackArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.Github_issue_feedbackScalarFieldEnum | Prisma.Github_issue_feedbackScalarFieldEnum[]
+}
+
+/**
+ * users.repo_atlas_jobs
+ */
+export type users$repo_atlas_jobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the repo_atlas_jobs
+   */
+  select?: Prisma.repo_atlas_jobsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the repo_atlas_jobs
+   */
+  omit?: Prisma.repo_atlas_jobsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.repo_atlas_jobsInclude<ExtArgs> | null
+  where?: Prisma.repo_atlas_jobsWhereInput
+  orderBy?: Prisma.repo_atlas_jobsOrderByWithRelationInput | Prisma.repo_atlas_jobsOrderByWithRelationInput[]
+  cursor?: Prisma.repo_atlas_jobsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Repo_atlas_jobsScalarFieldEnum | Prisma.Repo_atlas_jobsScalarFieldEnum[]
 }
 
 /**

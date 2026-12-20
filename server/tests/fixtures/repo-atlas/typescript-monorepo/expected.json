@@ -1,0 +1,6 @@
+{
+  "modules": ["packages/api", "packages/web"],
+  "edges": [["packages/web", "packages/api"]],
+  "externalDependencies": [],
+  "excludedPaths": ["dist/web/index.js", "packages/api/node_modules/pkg/index.js"]
+}

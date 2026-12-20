@@ -200,6 +200,8 @@ export type workspacesWhereInput = {
   ai_evaluations?: Prisma.Ai_evaluationsListRelationFilter
   integration_oauth_states?: Prisma.Integration_oauth_statesListRelationFilter
   integration_resource_links?: Prisma.Integration_resource_linksListRelationFilter
+  repo_atlas_snapshots?: Prisma.Repo_atlas_snapshotsListRelationFilter
+  repo_atlas_jobs?: Prisma.Repo_atlas_jobsListRelationFilter
 }
 
 export type workspacesOrderByWithRelationInput = {
@@ -240,6 +242,8 @@ export type workspacesOrderByWithRelationInput = {
   ai_evaluations?: Prisma.ai_evaluationsOrderByRelationAggregateInput
   integration_oauth_states?: Prisma.integration_oauth_statesOrderByRelationAggregateInput
   integration_resource_links?: Prisma.integration_resource_linksOrderByRelationAggregateInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsOrderByRelationAggregateInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsOrderByRelationAggregateInput
 }
 
 export type workspacesWhereUniqueInput = Prisma.AtLeast<{
@@ -283,6 +287,8 @@ export type workspacesWhereUniqueInput = Prisma.AtLeast<{
   ai_evaluations?: Prisma.Ai_evaluationsListRelationFilter
   integration_oauth_states?: Prisma.Integration_oauth_statesListRelationFilter
   integration_resource_links?: Prisma.Integration_resource_linksListRelationFilter
+  repo_atlas_snapshots?: Prisma.Repo_atlas_snapshotsListRelationFilter
+  repo_atlas_jobs?: Prisma.Repo_atlas_jobsListRelationFilter
 }, "id">
 
 export type workspacesOrderByWithAggregationInput = {
@@ -341,6 +347,8 @@ export type workspacesCreateInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateInput = {
@@ -381,6 +389,8 @@ export type workspacesUncheckedCreateInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUpdateInput = {
@@ -421,6 +431,8 @@ export type workspacesUpdateInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateInput = {
@@ -461,6 +473,8 @@ export type workspacesUncheckedUpdateInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateManyInput = {
@@ -502,6 +516,11 @@ export type workspacesMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+}
+
+export type WorkspacesNullableScalarRelationFilter = {
+  is?: Prisma.workspacesWhereInput | null
+  isNot?: Prisma.workspacesWhereInput | null
 }
 
 export type workspacesCreateNestedOneWithoutProjectsInput = {
@@ -980,6 +999,38 @@ export type workspacesUpdateOneRequiredWithoutGithub_activity_eventsNestedInput 
   update?: Prisma.XOR<Prisma.XOR<Prisma.workspacesUpdateToOneWithWhereWithoutGithub_activity_eventsInput, Prisma.workspacesUpdateWithoutGithub_activity_eventsInput>, Prisma.workspacesUncheckedUpdateWithoutGithub_activity_eventsInput>
 }
 
+export type workspacesCreateNestedOneWithoutRepo_atlas_snapshotsInput = {
+  create?: Prisma.XOR<Prisma.workspacesCreateWithoutRepo_atlas_snapshotsInput, Prisma.workspacesUncheckedCreateWithoutRepo_atlas_snapshotsInput>
+  connectOrCreate?: Prisma.workspacesCreateOrConnectWithoutRepo_atlas_snapshotsInput
+  connect?: Prisma.workspacesWhereUniqueInput
+}
+
+export type workspacesUpdateOneWithoutRepo_atlas_snapshotsNestedInput = {
+  create?: Prisma.XOR<Prisma.workspacesCreateWithoutRepo_atlas_snapshotsInput, Prisma.workspacesUncheckedCreateWithoutRepo_atlas_snapshotsInput>
+  connectOrCreate?: Prisma.workspacesCreateOrConnectWithoutRepo_atlas_snapshotsInput
+  upsert?: Prisma.workspacesUpsertWithoutRepo_atlas_snapshotsInput
+  disconnect?: Prisma.workspacesWhereInput | boolean
+  delete?: Prisma.workspacesWhereInput | boolean
+  connect?: Prisma.workspacesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.workspacesUpdateToOneWithWhereWithoutRepo_atlas_snapshotsInput, Prisma.workspacesUpdateWithoutRepo_atlas_snapshotsInput>, Prisma.workspacesUncheckedUpdateWithoutRepo_atlas_snapshotsInput>
+}
+
+export type workspacesCreateNestedOneWithoutRepo_atlas_jobsInput = {
+  create?: Prisma.XOR<Prisma.workspacesCreateWithoutRepo_atlas_jobsInput, Prisma.workspacesUncheckedCreateWithoutRepo_atlas_jobsInput>
+  connectOrCreate?: Prisma.workspacesCreateOrConnectWithoutRepo_atlas_jobsInput
+  connect?: Prisma.workspacesWhereUniqueInput
+}
+
+export type workspacesUpdateOneWithoutRepo_atlas_jobsNestedInput = {
+  create?: Prisma.XOR<Prisma.workspacesCreateWithoutRepo_atlas_jobsInput, Prisma.workspacesUncheckedCreateWithoutRepo_atlas_jobsInput>
+  connectOrCreate?: Prisma.workspacesCreateOrConnectWithoutRepo_atlas_jobsInput
+  upsert?: Prisma.workspacesUpsertWithoutRepo_atlas_jobsInput
+  disconnect?: Prisma.workspacesWhereInput | boolean
+  delete?: Prisma.workspacesWhereInput | boolean
+  connect?: Prisma.workspacesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.workspacesUpdateToOneWithWhereWithoutRepo_atlas_jobsInput, Prisma.workspacesUpdateWithoutRepo_atlas_jobsInput>, Prisma.workspacesUncheckedUpdateWithoutRepo_atlas_jobsInput>
+}
+
 export type workspacesCreateWithoutProjectsInput = {
   id?: string
   name: string
@@ -1017,6 +1068,8 @@ export type workspacesCreateWithoutProjectsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutProjectsInput = {
@@ -1056,6 +1109,8 @@ export type workspacesUncheckedCreateWithoutProjectsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutProjectsInput = {
@@ -1111,6 +1166,8 @@ export type workspacesUpdateWithoutProjectsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutProjectsInput = {
@@ -1150,6 +1207,8 @@ export type workspacesUncheckedUpdateWithoutProjectsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutTasksInput = {
@@ -1189,6 +1248,8 @@ export type workspacesCreateWithoutTasksInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutTasksInput = {
@@ -1228,6 +1289,8 @@ export type workspacesUncheckedCreateWithoutTasksInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutTasksInput = {
@@ -1283,6 +1346,8 @@ export type workspacesUpdateWithoutTasksInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutTasksInput = {
@@ -1322,6 +1387,8 @@ export type workspacesUncheckedUpdateWithoutTasksInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutTask_status_historyInput = {
@@ -1361,6 +1428,8 @@ export type workspacesCreateWithoutTask_status_historyInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutTask_status_historyInput = {
@@ -1400,6 +1469,8 @@ export type workspacesUncheckedCreateWithoutTask_status_historyInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutTask_status_historyInput = {
@@ -1455,6 +1526,8 @@ export type workspacesUpdateWithoutTask_status_historyInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutTask_status_historyInput = {
@@ -1494,6 +1567,8 @@ export type workspacesUncheckedUpdateWithoutTask_status_historyInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutWorkspace_membersInput = {
@@ -1533,6 +1608,8 @@ export type workspacesCreateWithoutWorkspace_membersInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutWorkspace_membersInput = {
@@ -1572,6 +1649,8 @@ export type workspacesUncheckedCreateWithoutWorkspace_membersInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutWorkspace_membersInput = {
@@ -1627,6 +1706,8 @@ export type workspacesUpdateWithoutWorkspace_membersInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutWorkspace_membersInput = {
@@ -1666,6 +1747,8 @@ export type workspacesUncheckedUpdateWithoutWorkspace_membersInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutOutcomesInput = {
@@ -1705,6 +1788,8 @@ export type workspacesCreateWithoutOutcomesInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutOutcomesInput = {
@@ -1744,6 +1829,8 @@ export type workspacesUncheckedCreateWithoutOutcomesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutOutcomesInput = {
@@ -1799,6 +1886,8 @@ export type workspacesUpdateWithoutOutcomesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutOutcomesInput = {
@@ -1838,6 +1927,8 @@ export type workspacesUncheckedUpdateWithoutOutcomesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutGoalsInput = {
@@ -1877,6 +1968,8 @@ export type workspacesCreateWithoutGoalsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutGoalsInput = {
@@ -1916,6 +2009,8 @@ export type workspacesUncheckedCreateWithoutGoalsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutGoalsInput = {
@@ -1971,6 +2066,8 @@ export type workspacesUpdateWithoutGoalsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutGoalsInput = {
@@ -2010,6 +2107,8 @@ export type workspacesUncheckedUpdateWithoutGoalsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutMilestonesInput = {
@@ -2049,6 +2148,8 @@ export type workspacesCreateWithoutMilestonesInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutMilestonesInput = {
@@ -2088,6 +2189,8 @@ export type workspacesUncheckedCreateWithoutMilestonesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutMilestonesInput = {
@@ -2143,6 +2246,8 @@ export type workspacesUpdateWithoutMilestonesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutMilestonesInput = {
@@ -2182,6 +2287,8 @@ export type workspacesUncheckedUpdateWithoutMilestonesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutTask_dependenciesInput = {
@@ -2221,6 +2328,8 @@ export type workspacesCreateWithoutTask_dependenciesInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutTask_dependenciesInput = {
@@ -2260,6 +2369,8 @@ export type workspacesUncheckedCreateWithoutTask_dependenciesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutTask_dependenciesInput = {
@@ -2315,6 +2426,8 @@ export type workspacesUpdateWithoutTask_dependenciesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutTask_dependenciesInput = {
@@ -2354,6 +2467,8 @@ export type workspacesUncheckedUpdateWithoutTask_dependenciesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutDelivery_contractsInput = {
@@ -2393,6 +2508,8 @@ export type workspacesCreateWithoutDelivery_contractsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutDelivery_contractsInput = {
@@ -2432,6 +2549,8 @@ export type workspacesUncheckedCreateWithoutDelivery_contractsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutDelivery_contractsInput = {
@@ -2487,6 +2606,8 @@ export type workspacesUpdateWithoutDelivery_contractsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutDelivery_contractsInput = {
@@ -2526,6 +2647,8 @@ export type workspacesUncheckedUpdateWithoutDelivery_contractsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutExecution_plansInput = {
@@ -2565,6 +2688,8 @@ export type workspacesCreateWithoutExecution_plansInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutExecution_plansInput = {
@@ -2604,6 +2729,8 @@ export type workspacesUncheckedCreateWithoutExecution_plansInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutExecution_plansInput = {
@@ -2659,6 +2786,8 @@ export type workspacesUpdateWithoutExecution_plansInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutExecution_plansInput = {
@@ -2698,6 +2827,8 @@ export type workspacesUncheckedUpdateWithoutExecution_plansInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutEvent_counterInput = {
@@ -2737,6 +2868,8 @@ export type workspacesCreateWithoutEvent_counterInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutEvent_counterInput = {
@@ -2776,6 +2909,8 @@ export type workspacesUncheckedCreateWithoutEvent_counterInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutEvent_counterInput = {
@@ -2831,6 +2966,8 @@ export type workspacesUpdateWithoutEvent_counterInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutEvent_counterInput = {
@@ -2870,6 +3007,8 @@ export type workspacesUncheckedUpdateWithoutEvent_counterInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutInvitationsInput = {
@@ -2909,6 +3048,8 @@ export type workspacesCreateWithoutInvitationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutInvitationsInput = {
@@ -2948,6 +3089,8 @@ export type workspacesUncheckedCreateWithoutInvitationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutInvitationsInput = {
@@ -3003,6 +3146,8 @@ export type workspacesUpdateWithoutInvitationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutInvitationsInput = {
@@ -3042,6 +3187,8 @@ export type workspacesUncheckedUpdateWithoutInvitationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutGithub_integrationsInput = {
@@ -3081,6 +3228,8 @@ export type workspacesCreateWithoutGithub_integrationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutGithub_integrationsInput = {
@@ -3120,6 +3269,8 @@ export type workspacesUncheckedCreateWithoutGithub_integrationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutGithub_integrationsInput = {
@@ -3175,6 +3326,8 @@ export type workspacesUpdateWithoutGithub_integrationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutGithub_integrationsInput = {
@@ -3214,6 +3367,8 @@ export type workspacesUncheckedUpdateWithoutGithub_integrationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutExecution_eventsInput = {
@@ -3253,6 +3408,8 @@ export type workspacesCreateWithoutExecution_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutExecution_eventsInput = {
@@ -3292,6 +3449,8 @@ export type workspacesUncheckedCreateWithoutExecution_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutExecution_eventsInput = {
@@ -3347,6 +3506,8 @@ export type workspacesUpdateWithoutExecution_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutExecution_eventsInput = {
@@ -3386,6 +3547,8 @@ export type workspacesUncheckedUpdateWithoutExecution_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutTask_evidenceInput = {
@@ -3425,6 +3588,8 @@ export type workspacesCreateWithoutTask_evidenceInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutTask_evidenceInput = {
@@ -3464,6 +3629,8 @@ export type workspacesUncheckedCreateWithoutTask_evidenceInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutTask_evidenceInput = {
@@ -3519,6 +3686,8 @@ export type workspacesUpdateWithoutTask_evidenceInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutTask_evidenceInput = {
@@ -3558,6 +3727,8 @@ export type workspacesUncheckedUpdateWithoutTask_evidenceInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutTask_truthInput = {
@@ -3597,6 +3768,8 @@ export type workspacesCreateWithoutTask_truthInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutTask_truthInput = {
@@ -3636,6 +3809,8 @@ export type workspacesUncheckedCreateWithoutTask_truthInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutTask_truthInput = {
@@ -3691,6 +3866,8 @@ export type workspacesUpdateWithoutTask_truthInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutTask_truthInput = {
@@ -3730,6 +3907,8 @@ export type workspacesUncheckedUpdateWithoutTask_truthInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutAi_proposalsInput = {
@@ -3769,6 +3948,8 @@ export type workspacesCreateWithoutAi_proposalsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutAi_proposalsInput = {
@@ -3808,6 +3989,8 @@ export type workspacesUncheckedCreateWithoutAi_proposalsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutAi_proposalsInput = {
@@ -3863,6 +4046,8 @@ export type workspacesUpdateWithoutAi_proposalsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutAi_proposalsInput = {
@@ -3902,6 +4087,8 @@ export type workspacesUncheckedUpdateWithoutAi_proposalsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutExecution_history_snapshotsInput = {
@@ -3941,6 +4128,8 @@ export type workspacesCreateWithoutExecution_history_snapshotsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutExecution_history_snapshotsInput = {
@@ -3980,6 +4169,8 @@ export type workspacesUncheckedCreateWithoutExecution_history_snapshotsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutExecution_history_snapshotsInput = {
@@ -4035,6 +4226,8 @@ export type workspacesUpdateWithoutExecution_history_snapshotsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutExecution_history_snapshotsInput = {
@@ -4074,6 +4267,8 @@ export type workspacesUncheckedUpdateWithoutExecution_history_snapshotsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutExecution_scenariosInput = {
@@ -4113,6 +4308,8 @@ export type workspacesCreateWithoutExecution_scenariosInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutExecution_scenariosInput = {
@@ -4152,6 +4349,8 @@ export type workspacesUncheckedCreateWithoutExecution_scenariosInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutExecution_scenariosInput = {
@@ -4207,6 +4406,8 @@ export type workspacesUpdateWithoutExecution_scenariosInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutExecution_scenariosInput = {
@@ -4246,6 +4447,8 @@ export type workspacesUncheckedUpdateWithoutExecution_scenariosInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutExecution_scenario_runsInput = {
@@ -4285,6 +4488,8 @@ export type workspacesCreateWithoutExecution_scenario_runsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutExecution_scenario_runsInput = {
@@ -4324,6 +4529,8 @@ export type workspacesUncheckedCreateWithoutExecution_scenario_runsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutExecution_scenario_runsInput = {
@@ -4379,6 +4586,8 @@ export type workspacesUpdateWithoutExecution_scenario_runsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutExecution_scenario_runsInput = {
@@ -4418,6 +4627,8 @@ export type workspacesUncheckedUpdateWithoutExecution_scenario_runsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutRecovery_plansInput = {
@@ -4457,6 +4668,8 @@ export type workspacesCreateWithoutRecovery_plansInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutRecovery_plansInput = {
@@ -4496,6 +4709,8 @@ export type workspacesUncheckedCreateWithoutRecovery_plansInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutRecovery_plansInput = {
@@ -4551,6 +4766,8 @@ export type workspacesUpdateWithoutRecovery_plansInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutRecovery_plansInput = {
@@ -4590,6 +4807,8 @@ export type workspacesUncheckedUpdateWithoutRecovery_plansInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutAgent_runsInput = {
@@ -4629,6 +4848,8 @@ export type workspacesCreateWithoutAgent_runsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutAgent_runsInput = {
@@ -4668,6 +4889,8 @@ export type workspacesUncheckedCreateWithoutAgent_runsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutAgent_runsInput = {
@@ -4723,6 +4946,8 @@ export type workspacesUpdateWithoutAgent_runsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutAgent_runsInput = {
@@ -4762,6 +4987,8 @@ export type workspacesUncheckedUpdateWithoutAgent_runsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutKnowledge_documentsInput = {
@@ -4801,6 +5028,8 @@ export type workspacesCreateWithoutKnowledge_documentsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutKnowledge_documentsInput = {
@@ -4840,6 +5069,8 @@ export type workspacesUncheckedCreateWithoutKnowledge_documentsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutKnowledge_documentsInput = {
@@ -4895,6 +5126,8 @@ export type workspacesUpdateWithoutKnowledge_documentsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutKnowledge_documentsInput = {
@@ -4934,6 +5167,8 @@ export type workspacesUncheckedUpdateWithoutKnowledge_documentsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutKnowledge_chunksInput = {
@@ -4973,6 +5208,8 @@ export type workspacesCreateWithoutKnowledge_chunksInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutKnowledge_chunksInput = {
@@ -5012,6 +5249,8 @@ export type workspacesUncheckedCreateWithoutKnowledge_chunksInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutKnowledge_chunksInput = {
@@ -5067,6 +5306,8 @@ export type workspacesUpdateWithoutKnowledge_chunksInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutKnowledge_chunksInput = {
@@ -5106,6 +5347,8 @@ export type workspacesUncheckedUpdateWithoutKnowledge_chunksInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutExternal_integrationsInput = {
@@ -5145,6 +5388,8 @@ export type workspacesCreateWithoutExternal_integrationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutExternal_integrationsInput = {
@@ -5184,6 +5429,8 @@ export type workspacesUncheckedCreateWithoutExternal_integrationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutExternal_integrationsInput = {
@@ -5239,6 +5486,8 @@ export type workspacesUpdateWithoutExternal_integrationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutExternal_integrationsInput = {
@@ -5278,6 +5527,8 @@ export type workspacesUncheckedUpdateWithoutExternal_integrationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutIntegration_eventsInput = {
@@ -5317,6 +5568,8 @@ export type workspacesCreateWithoutIntegration_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutIntegration_eventsInput = {
@@ -5356,6 +5609,8 @@ export type workspacesUncheckedCreateWithoutIntegration_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutIntegration_eventsInput = {
@@ -5411,6 +5666,8 @@ export type workspacesUpdateWithoutIntegration_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutIntegration_eventsInput = {
@@ -5450,6 +5707,8 @@ export type workspacesUncheckedUpdateWithoutIntegration_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutIntegration_resource_linksInput = {
@@ -5489,6 +5748,8 @@ export type workspacesCreateWithoutIntegration_resource_linksInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsCreateNestedManyWithoutWorkspacesInput
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutIntegration_resource_linksInput = {
@@ -5528,6 +5789,8 @@ export type workspacesUncheckedCreateWithoutIntegration_resource_linksInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutIntegration_resource_linksInput = {
@@ -5583,6 +5846,8 @@ export type workspacesUpdateWithoutIntegration_resource_linksInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsUpdateManyWithoutWorkspacesNestedInput
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutIntegration_resource_linksInput = {
@@ -5622,6 +5887,8 @@ export type workspacesUncheckedUpdateWithoutIntegration_resource_linksInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutRecovery_jobsInput = {
@@ -5661,6 +5928,8 @@ export type workspacesCreateWithoutRecovery_jobsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutRecovery_jobsInput = {
@@ -5700,6 +5969,8 @@ export type workspacesUncheckedCreateWithoutRecovery_jobsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutRecovery_jobsInput = {
@@ -5755,6 +6026,8 @@ export type workspacesUpdateWithoutRecovery_jobsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutRecovery_jobsInput = {
@@ -5794,6 +6067,8 @@ export type workspacesUncheckedUpdateWithoutRecovery_jobsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutAi_evaluationsInput = {
@@ -5833,6 +6108,8 @@ export type workspacesCreateWithoutAi_evaluationsInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutAi_evaluationsInput = {
@@ -5872,6 +6149,8 @@ export type workspacesUncheckedCreateWithoutAi_evaluationsInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutAi_evaluationsInput = {
@@ -5927,6 +6206,8 @@ export type workspacesUpdateWithoutAi_evaluationsInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutAi_evaluationsInput = {
@@ -5966,6 +6247,8 @@ export type workspacesUncheckedUpdateWithoutAi_evaluationsInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutIntegration_oauth_statesInput = {
@@ -6005,6 +6288,8 @@ export type workspacesCreateWithoutIntegration_oauth_statesInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsCreateNestedManyWithoutWorkspacesInput
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutIntegration_oauth_statesInput = {
@@ -6044,6 +6329,8 @@ export type workspacesUncheckedCreateWithoutIntegration_oauth_statesInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutIntegration_oauth_statesInput = {
@@ -6099,6 +6386,8 @@ export type workspacesUpdateWithoutIntegration_oauth_statesInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsUpdateManyWithoutWorkspacesNestedInput
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutIntegration_oauth_statesInput = {
@@ -6138,6 +6427,8 @@ export type workspacesUncheckedUpdateWithoutIntegration_oauth_statesInput = {
   integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutIntegration_sync_jobsInput = {
@@ -6177,6 +6468,8 @@ export type workspacesCreateWithoutIntegration_sync_jobsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutIntegration_sync_jobsInput = {
@@ -6216,6 +6509,8 @@ export type workspacesUncheckedCreateWithoutIntegration_sync_jobsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutIntegration_sync_jobsInput = {
@@ -6271,6 +6566,8 @@ export type workspacesUpdateWithoutIntegration_sync_jobsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutIntegration_sync_jobsInput = {
@@ -6310,6 +6607,8 @@ export type workspacesUncheckedUpdateWithoutIntegration_sync_jobsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutGithub_app_installationsInput = {
@@ -6349,6 +6648,8 @@ export type workspacesCreateWithoutGithub_app_installationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutGithub_app_installationsInput = {
@@ -6388,6 +6689,8 @@ export type workspacesUncheckedCreateWithoutGithub_app_installationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutGithub_app_installationsInput = {
@@ -6443,6 +6746,8 @@ export type workspacesUpdateWithoutGithub_app_installationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutGithub_app_installationsInput = {
@@ -6482,6 +6787,8 @@ export type workspacesUncheckedUpdateWithoutGithub_app_installationsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutGithub_repositoriesInput = {
@@ -6521,6 +6828,8 @@ export type workspacesCreateWithoutGithub_repositoriesInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutGithub_repositoriesInput = {
@@ -6560,6 +6869,8 @@ export type workspacesUncheckedCreateWithoutGithub_repositoriesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutGithub_repositoriesInput = {
@@ -6615,6 +6926,8 @@ export type workspacesUpdateWithoutGithub_repositoriesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutGithub_repositoriesInput = {
@@ -6654,6 +6967,8 @@ export type workspacesUncheckedUpdateWithoutGithub_repositoriesInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesCreateWithoutGithub_activity_eventsInput = {
@@ -6693,6 +7008,8 @@ export type workspacesCreateWithoutGithub_activity_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesUncheckedCreateWithoutGithub_activity_eventsInput = {
@@ -6732,6 +7049,8 @@ export type workspacesUncheckedCreateWithoutGithub_activity_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
 }
 
 export type workspacesCreateOrConnectWithoutGithub_activity_eventsInput = {
@@ -6787,6 +7106,8 @@ export type workspacesUpdateWithoutGithub_activity_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
 }
 
 export type workspacesUncheckedUpdateWithoutGithub_activity_eventsInput = {
@@ -6826,6 +7147,368 @@ export type workspacesUncheckedUpdateWithoutGithub_activity_eventsInput = {
   ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
   integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
+}
+
+export type workspacesCreateWithoutRepo_atlas_snapshotsInput = {
+  id?: string
+  name: string
+  created_at?: Date | string
+  projects?: Prisma.projectsCreateNestedManyWithoutWorkspacesInput
+  tasks?: Prisma.tasksCreateNestedManyWithoutWorkspacesInput
+  workspace_members?: Prisma.workspace_membersCreateNestedManyWithoutWorkspacesInput
+  invitations?: Prisma.invitationsCreateNestedManyWithoutWorkspacesInput
+  task_status_history?: Prisma.task_status_historyCreateNestedManyWithoutWorkspacesInput
+  outcomes?: Prisma.outcomesCreateNestedManyWithoutWorkspacesInput
+  goals?: Prisma.goalsCreateNestedManyWithoutWorkspacesInput
+  milestones?: Prisma.milestonesCreateNestedManyWithoutWorkspacesInput
+  task_dependencies?: Prisma.task_dependenciesCreateNestedManyWithoutWorkspacesInput
+  delivery_contracts?: Prisma.delivery_contractsCreateNestedManyWithoutWorkspacesInput
+  execution_plans?: Prisma.execution_plansCreateNestedManyWithoutWorkspacesInput
+  event_counter?: Prisma.workspace_event_countersCreateNestedOneWithoutWorkspacesInput
+  github_integrations?: Prisma.github_integrationsCreateNestedManyWithoutWorkspacesInput
+  github_repositories?: Prisma.github_repositoriesCreateNestedManyWithoutWorkspacesInput
+  github_app_installations?: Prisma.github_app_installationsCreateNestedManyWithoutWorkspacesInput
+  github_activity_events?: Prisma.github_activity_eventsCreateNestedManyWithoutWorkspacesInput
+  execution_events?: Prisma.execution_eventsCreateNestedManyWithoutWorkspacesInput
+  task_evidence?: Prisma.task_evidenceCreateNestedManyWithoutWorkspacesInput
+  task_truth?: Prisma.task_truthCreateNestedManyWithoutWorkspacesInput
+  ai_proposals?: Prisma.ai_proposalsCreateNestedManyWithoutWorkspacesInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsCreateNestedManyWithoutWorkspacesInput
+  execution_scenarios?: Prisma.execution_scenariosCreateNestedManyWithoutWorkspacesInput
+  execution_scenario_runs?: Prisma.execution_scenario_runsCreateNestedManyWithoutWorkspacesInput
+  recovery_plans?: Prisma.recovery_plansCreateNestedManyWithoutWorkspacesInput
+  recovery_jobs?: Prisma.recovery_jobsCreateNestedManyWithoutWorkspacesInput
+  agent_runs?: Prisma.agent_runsCreateNestedManyWithoutWorkspacesInput
+  knowledge_documents?: Prisma.knowledge_documentsCreateNestedManyWithoutWorkspacesInput
+  knowledge_chunks?: Prisma.knowledge_chunksCreateNestedManyWithoutWorkspacesInput
+  external_integrations?: Prisma.external_integrationsCreateNestedManyWithoutWorkspacesInput
+  integration_events?: Prisma.integration_eventsCreateNestedManyWithoutWorkspacesInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsCreateNestedManyWithoutWorkspacesInput
+  ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
+  integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
+  integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsCreateNestedManyWithoutWorkspacesInput
+}
+
+export type workspacesUncheckedCreateWithoutRepo_atlas_snapshotsInput = {
+  id?: string
+  name: string
+  created_at?: Date | string
+  projects?: Prisma.projectsUncheckedCreateNestedManyWithoutWorkspacesInput
+  tasks?: Prisma.tasksUncheckedCreateNestedManyWithoutWorkspacesInput
+  workspace_members?: Prisma.workspace_membersUncheckedCreateNestedManyWithoutWorkspacesInput
+  invitations?: Prisma.invitationsUncheckedCreateNestedManyWithoutWorkspacesInput
+  task_status_history?: Prisma.task_status_historyUncheckedCreateNestedManyWithoutWorkspacesInput
+  outcomes?: Prisma.outcomesUncheckedCreateNestedManyWithoutWorkspacesInput
+  goals?: Prisma.goalsUncheckedCreateNestedManyWithoutWorkspacesInput
+  milestones?: Prisma.milestonesUncheckedCreateNestedManyWithoutWorkspacesInput
+  task_dependencies?: Prisma.task_dependenciesUncheckedCreateNestedManyWithoutWorkspacesInput
+  delivery_contracts?: Prisma.delivery_contractsUncheckedCreateNestedManyWithoutWorkspacesInput
+  execution_plans?: Prisma.execution_plansUncheckedCreateNestedManyWithoutWorkspacesInput
+  event_counter?: Prisma.workspace_event_countersUncheckedCreateNestedOneWithoutWorkspacesInput
+  github_integrations?: Prisma.github_integrationsUncheckedCreateNestedManyWithoutWorkspacesInput
+  github_repositories?: Prisma.github_repositoriesUncheckedCreateNestedManyWithoutWorkspacesInput
+  github_app_installations?: Prisma.github_app_installationsUncheckedCreateNestedManyWithoutWorkspacesInput
+  github_activity_events?: Prisma.github_activity_eventsUncheckedCreateNestedManyWithoutWorkspacesInput
+  execution_events?: Prisma.execution_eventsUncheckedCreateNestedManyWithoutWorkspacesInput
+  task_evidence?: Prisma.task_evidenceUncheckedCreateNestedManyWithoutWorkspacesInput
+  task_truth?: Prisma.task_truthUncheckedCreateNestedManyWithoutWorkspacesInput
+  ai_proposals?: Prisma.ai_proposalsUncheckedCreateNestedManyWithoutWorkspacesInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  execution_scenarios?: Prisma.execution_scenariosUncheckedCreateNestedManyWithoutWorkspacesInput
+  execution_scenario_runs?: Prisma.execution_scenario_runsUncheckedCreateNestedManyWithoutWorkspacesInput
+  recovery_plans?: Prisma.recovery_plansUncheckedCreateNestedManyWithoutWorkspacesInput
+  recovery_jobs?: Prisma.recovery_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
+  agent_runs?: Prisma.agent_runsUncheckedCreateNestedManyWithoutWorkspacesInput
+  knowledge_documents?: Prisma.knowledge_documentsUncheckedCreateNestedManyWithoutWorkspacesInput
+  knowledge_chunks?: Prisma.knowledge_chunksUncheckedCreateNestedManyWithoutWorkspacesInput
+  external_integrations?: Prisma.external_integrationsUncheckedCreateNestedManyWithoutWorkspacesInput
+  integration_events?: Prisma.integration_eventsUncheckedCreateNestedManyWithoutWorkspacesInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
+  ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
+  integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
+}
+
+export type workspacesCreateOrConnectWithoutRepo_atlas_snapshotsInput = {
+  where: Prisma.workspacesWhereUniqueInput
+  create: Prisma.XOR<Prisma.workspacesCreateWithoutRepo_atlas_snapshotsInput, Prisma.workspacesUncheckedCreateWithoutRepo_atlas_snapshotsInput>
+}
+
+export type workspacesUpsertWithoutRepo_atlas_snapshotsInput = {
+  update: Prisma.XOR<Prisma.workspacesUpdateWithoutRepo_atlas_snapshotsInput, Prisma.workspacesUncheckedUpdateWithoutRepo_atlas_snapshotsInput>
+  create: Prisma.XOR<Prisma.workspacesCreateWithoutRepo_atlas_snapshotsInput, Prisma.workspacesUncheckedCreateWithoutRepo_atlas_snapshotsInput>
+  where?: Prisma.workspacesWhereInput
+}
+
+export type workspacesUpdateToOneWithWhereWithoutRepo_atlas_snapshotsInput = {
+  where?: Prisma.workspacesWhereInput
+  data: Prisma.XOR<Prisma.workspacesUpdateWithoutRepo_atlas_snapshotsInput, Prisma.workspacesUncheckedUpdateWithoutRepo_atlas_snapshotsInput>
+}
+
+export type workspacesUpdateWithoutRepo_atlas_snapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.projectsUpdateManyWithoutWorkspacesNestedInput
+  tasks?: Prisma.tasksUpdateManyWithoutWorkspacesNestedInput
+  workspace_members?: Prisma.workspace_membersUpdateManyWithoutWorkspacesNestedInput
+  invitations?: Prisma.invitationsUpdateManyWithoutWorkspacesNestedInput
+  task_status_history?: Prisma.task_status_historyUpdateManyWithoutWorkspacesNestedInput
+  outcomes?: Prisma.outcomesUpdateManyWithoutWorkspacesNestedInput
+  goals?: Prisma.goalsUpdateManyWithoutWorkspacesNestedInput
+  milestones?: Prisma.milestonesUpdateManyWithoutWorkspacesNestedInput
+  task_dependencies?: Prisma.task_dependenciesUpdateManyWithoutWorkspacesNestedInput
+  delivery_contracts?: Prisma.delivery_contractsUpdateManyWithoutWorkspacesNestedInput
+  execution_plans?: Prisma.execution_plansUpdateManyWithoutWorkspacesNestedInput
+  event_counter?: Prisma.workspace_event_countersUpdateOneWithoutWorkspacesNestedInput
+  github_integrations?: Prisma.github_integrationsUpdateManyWithoutWorkspacesNestedInput
+  github_repositories?: Prisma.github_repositoriesUpdateManyWithoutWorkspacesNestedInput
+  github_app_installations?: Prisma.github_app_installationsUpdateManyWithoutWorkspacesNestedInput
+  github_activity_events?: Prisma.github_activity_eventsUpdateManyWithoutWorkspacesNestedInput
+  execution_events?: Prisma.execution_eventsUpdateManyWithoutWorkspacesNestedInput
+  task_evidence?: Prisma.task_evidenceUpdateManyWithoutWorkspacesNestedInput
+  task_truth?: Prisma.task_truthUpdateManyWithoutWorkspacesNestedInput
+  ai_proposals?: Prisma.ai_proposalsUpdateManyWithoutWorkspacesNestedInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  execution_scenarios?: Prisma.execution_scenariosUpdateManyWithoutWorkspacesNestedInput
+  execution_scenario_runs?: Prisma.execution_scenario_runsUpdateManyWithoutWorkspacesNestedInput
+  recovery_plans?: Prisma.recovery_plansUpdateManyWithoutWorkspacesNestedInput
+  recovery_jobs?: Prisma.recovery_jobsUpdateManyWithoutWorkspacesNestedInput
+  agent_runs?: Prisma.agent_runsUpdateManyWithoutWorkspacesNestedInput
+  knowledge_documents?: Prisma.knowledge_documentsUpdateManyWithoutWorkspacesNestedInput
+  knowledge_chunks?: Prisma.knowledge_chunksUpdateManyWithoutWorkspacesNestedInput
+  external_integrations?: Prisma.external_integrationsUpdateManyWithoutWorkspacesNestedInput
+  integration_events?: Prisma.integration_eventsUpdateManyWithoutWorkspacesNestedInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUpdateManyWithoutWorkspacesNestedInput
+  ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
+  integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUpdateManyWithoutWorkspacesNestedInput
+}
+
+export type workspacesUncheckedUpdateWithoutRepo_atlas_snapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.projectsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  tasks?: Prisma.tasksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  workspace_members?: Prisma.workspace_membersUncheckedUpdateManyWithoutWorkspacesNestedInput
+  invitations?: Prisma.invitationsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  task_status_history?: Prisma.task_status_historyUncheckedUpdateManyWithoutWorkspacesNestedInput
+  outcomes?: Prisma.outcomesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  goals?: Prisma.goalsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  milestones?: Prisma.milestonesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  task_dependencies?: Prisma.task_dependenciesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  delivery_contracts?: Prisma.delivery_contractsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  execution_plans?: Prisma.execution_plansUncheckedUpdateManyWithoutWorkspacesNestedInput
+  event_counter?: Prisma.workspace_event_countersUncheckedUpdateOneWithoutWorkspacesNestedInput
+  github_integrations?: Prisma.github_integrationsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  github_repositories?: Prisma.github_repositoriesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  github_app_installations?: Prisma.github_app_installationsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  github_activity_events?: Prisma.github_activity_eventsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  execution_events?: Prisma.execution_eventsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  task_evidence?: Prisma.task_evidenceUncheckedUpdateManyWithoutWorkspacesNestedInput
+  task_truth?: Prisma.task_truthUncheckedUpdateManyWithoutWorkspacesNestedInput
+  ai_proposals?: Prisma.ai_proposalsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  execution_scenarios?: Prisma.execution_scenariosUncheckedUpdateManyWithoutWorkspacesNestedInput
+  execution_scenario_runs?: Prisma.execution_scenario_runsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  recovery_plans?: Prisma.recovery_plansUncheckedUpdateManyWithoutWorkspacesNestedInput
+  recovery_jobs?: Prisma.recovery_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  agent_runs?: Prisma.agent_runsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  knowledge_documents?: Prisma.knowledge_documentsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  knowledge_chunks?: Prisma.knowledge_chunksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  external_integrations?: Prisma.external_integrationsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  integration_events?: Prisma.integration_eventsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_jobs?: Prisma.repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
+}
+
+export type workspacesCreateWithoutRepo_atlas_jobsInput = {
+  id?: string
+  name: string
+  created_at?: Date | string
+  projects?: Prisma.projectsCreateNestedManyWithoutWorkspacesInput
+  tasks?: Prisma.tasksCreateNestedManyWithoutWorkspacesInput
+  workspace_members?: Prisma.workspace_membersCreateNestedManyWithoutWorkspacesInput
+  invitations?: Prisma.invitationsCreateNestedManyWithoutWorkspacesInput
+  task_status_history?: Prisma.task_status_historyCreateNestedManyWithoutWorkspacesInput
+  outcomes?: Prisma.outcomesCreateNestedManyWithoutWorkspacesInput
+  goals?: Prisma.goalsCreateNestedManyWithoutWorkspacesInput
+  milestones?: Prisma.milestonesCreateNestedManyWithoutWorkspacesInput
+  task_dependencies?: Prisma.task_dependenciesCreateNestedManyWithoutWorkspacesInput
+  delivery_contracts?: Prisma.delivery_contractsCreateNestedManyWithoutWorkspacesInput
+  execution_plans?: Prisma.execution_plansCreateNestedManyWithoutWorkspacesInput
+  event_counter?: Prisma.workspace_event_countersCreateNestedOneWithoutWorkspacesInput
+  github_integrations?: Prisma.github_integrationsCreateNestedManyWithoutWorkspacesInput
+  github_repositories?: Prisma.github_repositoriesCreateNestedManyWithoutWorkspacesInput
+  github_app_installations?: Prisma.github_app_installationsCreateNestedManyWithoutWorkspacesInput
+  github_activity_events?: Prisma.github_activity_eventsCreateNestedManyWithoutWorkspacesInput
+  execution_events?: Prisma.execution_eventsCreateNestedManyWithoutWorkspacesInput
+  task_evidence?: Prisma.task_evidenceCreateNestedManyWithoutWorkspacesInput
+  task_truth?: Prisma.task_truthCreateNestedManyWithoutWorkspacesInput
+  ai_proposals?: Prisma.ai_proposalsCreateNestedManyWithoutWorkspacesInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsCreateNestedManyWithoutWorkspacesInput
+  execution_scenarios?: Prisma.execution_scenariosCreateNestedManyWithoutWorkspacesInput
+  execution_scenario_runs?: Prisma.execution_scenario_runsCreateNestedManyWithoutWorkspacesInput
+  recovery_plans?: Prisma.recovery_plansCreateNestedManyWithoutWorkspacesInput
+  recovery_jobs?: Prisma.recovery_jobsCreateNestedManyWithoutWorkspacesInput
+  agent_runs?: Prisma.agent_runsCreateNestedManyWithoutWorkspacesInput
+  knowledge_documents?: Prisma.knowledge_documentsCreateNestedManyWithoutWorkspacesInput
+  knowledge_chunks?: Prisma.knowledge_chunksCreateNestedManyWithoutWorkspacesInput
+  external_integrations?: Prisma.external_integrationsCreateNestedManyWithoutWorkspacesInput
+  integration_events?: Prisma.integration_eventsCreateNestedManyWithoutWorkspacesInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsCreateNestedManyWithoutWorkspacesInput
+  ai_evaluations?: Prisma.ai_evaluationsCreateNestedManyWithoutWorkspacesInput
+  integration_oauth_states?: Prisma.integration_oauth_statesCreateNestedManyWithoutWorkspacesInput
+  integration_resource_links?: Prisma.integration_resource_linksCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsCreateNestedManyWithoutWorkspacesInput
+}
+
+export type workspacesUncheckedCreateWithoutRepo_atlas_jobsInput = {
+  id?: string
+  name: string
+  created_at?: Date | string
+  projects?: Prisma.projectsUncheckedCreateNestedManyWithoutWorkspacesInput
+  tasks?: Prisma.tasksUncheckedCreateNestedManyWithoutWorkspacesInput
+  workspace_members?: Prisma.workspace_membersUncheckedCreateNestedManyWithoutWorkspacesInput
+  invitations?: Prisma.invitationsUncheckedCreateNestedManyWithoutWorkspacesInput
+  task_status_history?: Prisma.task_status_historyUncheckedCreateNestedManyWithoutWorkspacesInput
+  outcomes?: Prisma.outcomesUncheckedCreateNestedManyWithoutWorkspacesInput
+  goals?: Prisma.goalsUncheckedCreateNestedManyWithoutWorkspacesInput
+  milestones?: Prisma.milestonesUncheckedCreateNestedManyWithoutWorkspacesInput
+  task_dependencies?: Prisma.task_dependenciesUncheckedCreateNestedManyWithoutWorkspacesInput
+  delivery_contracts?: Prisma.delivery_contractsUncheckedCreateNestedManyWithoutWorkspacesInput
+  execution_plans?: Prisma.execution_plansUncheckedCreateNestedManyWithoutWorkspacesInput
+  event_counter?: Prisma.workspace_event_countersUncheckedCreateNestedOneWithoutWorkspacesInput
+  github_integrations?: Prisma.github_integrationsUncheckedCreateNestedManyWithoutWorkspacesInput
+  github_repositories?: Prisma.github_repositoriesUncheckedCreateNestedManyWithoutWorkspacesInput
+  github_app_installations?: Prisma.github_app_installationsUncheckedCreateNestedManyWithoutWorkspacesInput
+  github_activity_events?: Prisma.github_activity_eventsUncheckedCreateNestedManyWithoutWorkspacesInput
+  execution_events?: Prisma.execution_eventsUncheckedCreateNestedManyWithoutWorkspacesInput
+  task_evidence?: Prisma.task_evidenceUncheckedCreateNestedManyWithoutWorkspacesInput
+  task_truth?: Prisma.task_truthUncheckedCreateNestedManyWithoutWorkspacesInput
+  ai_proposals?: Prisma.ai_proposalsUncheckedCreateNestedManyWithoutWorkspacesInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+  execution_scenarios?: Prisma.execution_scenariosUncheckedCreateNestedManyWithoutWorkspacesInput
+  execution_scenario_runs?: Prisma.execution_scenario_runsUncheckedCreateNestedManyWithoutWorkspacesInput
+  recovery_plans?: Prisma.recovery_plansUncheckedCreateNestedManyWithoutWorkspacesInput
+  recovery_jobs?: Prisma.recovery_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
+  agent_runs?: Prisma.agent_runsUncheckedCreateNestedManyWithoutWorkspacesInput
+  knowledge_documents?: Prisma.knowledge_documentsUncheckedCreateNestedManyWithoutWorkspacesInput
+  knowledge_chunks?: Prisma.knowledge_chunksUncheckedCreateNestedManyWithoutWorkspacesInput
+  external_integrations?: Prisma.external_integrationsUncheckedCreateNestedManyWithoutWorkspacesInput
+  integration_events?: Prisma.integration_eventsUncheckedCreateNestedManyWithoutWorkspacesInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedCreateNestedManyWithoutWorkspacesInput
+  ai_evaluations?: Prisma.ai_evaluationsUncheckedCreateNestedManyWithoutWorkspacesInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUncheckedCreateNestedManyWithoutWorkspacesInput
+  integration_resource_links?: Prisma.integration_resource_linksUncheckedCreateNestedManyWithoutWorkspacesInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedCreateNestedManyWithoutWorkspacesInput
+}
+
+export type workspacesCreateOrConnectWithoutRepo_atlas_jobsInput = {
+  where: Prisma.workspacesWhereUniqueInput
+  create: Prisma.XOR<Prisma.workspacesCreateWithoutRepo_atlas_jobsInput, Prisma.workspacesUncheckedCreateWithoutRepo_atlas_jobsInput>
+}
+
+export type workspacesUpsertWithoutRepo_atlas_jobsInput = {
+  update: Prisma.XOR<Prisma.workspacesUpdateWithoutRepo_atlas_jobsInput, Prisma.workspacesUncheckedUpdateWithoutRepo_atlas_jobsInput>
+  create: Prisma.XOR<Prisma.workspacesCreateWithoutRepo_atlas_jobsInput, Prisma.workspacesUncheckedCreateWithoutRepo_atlas_jobsInput>
+  where?: Prisma.workspacesWhereInput
+}
+
+export type workspacesUpdateToOneWithWhereWithoutRepo_atlas_jobsInput = {
+  where?: Prisma.workspacesWhereInput
+  data: Prisma.XOR<Prisma.workspacesUpdateWithoutRepo_atlas_jobsInput, Prisma.workspacesUncheckedUpdateWithoutRepo_atlas_jobsInput>
+}
+
+export type workspacesUpdateWithoutRepo_atlas_jobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.projectsUpdateManyWithoutWorkspacesNestedInput
+  tasks?: Prisma.tasksUpdateManyWithoutWorkspacesNestedInput
+  workspace_members?: Prisma.workspace_membersUpdateManyWithoutWorkspacesNestedInput
+  invitations?: Prisma.invitationsUpdateManyWithoutWorkspacesNestedInput
+  task_status_history?: Prisma.task_status_historyUpdateManyWithoutWorkspacesNestedInput
+  outcomes?: Prisma.outcomesUpdateManyWithoutWorkspacesNestedInput
+  goals?: Prisma.goalsUpdateManyWithoutWorkspacesNestedInput
+  milestones?: Prisma.milestonesUpdateManyWithoutWorkspacesNestedInput
+  task_dependencies?: Prisma.task_dependenciesUpdateManyWithoutWorkspacesNestedInput
+  delivery_contracts?: Prisma.delivery_contractsUpdateManyWithoutWorkspacesNestedInput
+  execution_plans?: Prisma.execution_plansUpdateManyWithoutWorkspacesNestedInput
+  event_counter?: Prisma.workspace_event_countersUpdateOneWithoutWorkspacesNestedInput
+  github_integrations?: Prisma.github_integrationsUpdateManyWithoutWorkspacesNestedInput
+  github_repositories?: Prisma.github_repositoriesUpdateManyWithoutWorkspacesNestedInput
+  github_app_installations?: Prisma.github_app_installationsUpdateManyWithoutWorkspacesNestedInput
+  github_activity_events?: Prisma.github_activity_eventsUpdateManyWithoutWorkspacesNestedInput
+  execution_events?: Prisma.execution_eventsUpdateManyWithoutWorkspacesNestedInput
+  task_evidence?: Prisma.task_evidenceUpdateManyWithoutWorkspacesNestedInput
+  task_truth?: Prisma.task_truthUpdateManyWithoutWorkspacesNestedInput
+  ai_proposals?: Prisma.ai_proposalsUpdateManyWithoutWorkspacesNestedInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUpdateManyWithoutWorkspacesNestedInput
+  execution_scenarios?: Prisma.execution_scenariosUpdateManyWithoutWorkspacesNestedInput
+  execution_scenario_runs?: Prisma.execution_scenario_runsUpdateManyWithoutWorkspacesNestedInput
+  recovery_plans?: Prisma.recovery_plansUpdateManyWithoutWorkspacesNestedInput
+  recovery_jobs?: Prisma.recovery_jobsUpdateManyWithoutWorkspacesNestedInput
+  agent_runs?: Prisma.agent_runsUpdateManyWithoutWorkspacesNestedInput
+  knowledge_documents?: Prisma.knowledge_documentsUpdateManyWithoutWorkspacesNestedInput
+  knowledge_chunks?: Prisma.knowledge_chunksUpdateManyWithoutWorkspacesNestedInput
+  external_integrations?: Prisma.external_integrationsUpdateManyWithoutWorkspacesNestedInput
+  integration_events?: Prisma.integration_eventsUpdateManyWithoutWorkspacesNestedInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUpdateManyWithoutWorkspacesNestedInput
+  ai_evaluations?: Prisma.ai_evaluationsUpdateManyWithoutWorkspacesNestedInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUpdateManyWithoutWorkspacesNestedInput
+  integration_resource_links?: Prisma.integration_resource_linksUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUpdateManyWithoutWorkspacesNestedInput
+}
+
+export type workspacesUncheckedUpdateWithoutRepo_atlas_jobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.projectsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  tasks?: Prisma.tasksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  workspace_members?: Prisma.workspace_membersUncheckedUpdateManyWithoutWorkspacesNestedInput
+  invitations?: Prisma.invitationsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  task_status_history?: Prisma.task_status_historyUncheckedUpdateManyWithoutWorkspacesNestedInput
+  outcomes?: Prisma.outcomesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  goals?: Prisma.goalsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  milestones?: Prisma.milestonesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  task_dependencies?: Prisma.task_dependenciesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  delivery_contracts?: Prisma.delivery_contractsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  execution_plans?: Prisma.execution_plansUncheckedUpdateManyWithoutWorkspacesNestedInput
+  event_counter?: Prisma.workspace_event_countersUncheckedUpdateOneWithoutWorkspacesNestedInput
+  github_integrations?: Prisma.github_integrationsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  github_repositories?: Prisma.github_repositoriesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  github_app_installations?: Prisma.github_app_installationsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  github_activity_events?: Prisma.github_activity_eventsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  execution_events?: Prisma.execution_eventsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  task_evidence?: Prisma.task_evidenceUncheckedUpdateManyWithoutWorkspacesNestedInput
+  task_truth?: Prisma.task_truthUncheckedUpdateManyWithoutWorkspacesNestedInput
+  ai_proposals?: Prisma.ai_proposalsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  execution_history_snapshots?: Prisma.execution_history_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  execution_scenarios?: Prisma.execution_scenariosUncheckedUpdateManyWithoutWorkspacesNestedInput
+  execution_scenario_runs?: Prisma.execution_scenario_runsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  recovery_plans?: Prisma.recovery_plansUncheckedUpdateManyWithoutWorkspacesNestedInput
+  recovery_jobs?: Prisma.recovery_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  agent_runs?: Prisma.agent_runsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  knowledge_documents?: Prisma.knowledge_documentsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  knowledge_chunks?: Prisma.knowledge_chunksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  external_integrations?: Prisma.external_integrationsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  integration_events?: Prisma.integration_eventsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  integration_sync_jobs?: Prisma.integration_sync_jobsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  ai_evaluations?: Prisma.ai_evaluationsUncheckedUpdateManyWithoutWorkspacesNestedInput
+  integration_oauth_states?: Prisma.integration_oauth_statesUncheckedUpdateManyWithoutWorkspacesNestedInput
+  integration_resource_links?: Prisma.integration_resource_linksUncheckedUpdateManyWithoutWorkspacesNestedInput
+  repo_atlas_snapshots?: Prisma.repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesNestedInput
 }
 
 
@@ -6867,6 +7550,8 @@ export type WorkspacesCountOutputType = {
   ai_evaluations: number
   integration_oauth_states: number
   integration_resource_links: number
+  repo_atlas_snapshots: number
+  repo_atlas_jobs: number
 }
 
 export type WorkspacesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -6903,6 +7588,8 @@ export type WorkspacesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extens
   ai_evaluations?: boolean | WorkspacesCountOutputTypeCountAi_evaluationsArgs
   integration_oauth_states?: boolean | WorkspacesCountOutputTypeCountIntegration_oauth_statesArgs
   integration_resource_links?: boolean | WorkspacesCountOutputTypeCountIntegration_resource_linksArgs
+  repo_atlas_snapshots?: boolean | WorkspacesCountOutputTypeCountRepo_atlas_snapshotsArgs
+  repo_atlas_jobs?: boolean | WorkspacesCountOutputTypeCountRepo_atlas_jobsArgs
 }
 
 /**
@@ -7146,6 +7833,20 @@ export type WorkspacesCountOutputTypeCountIntegration_resource_linksArgs<ExtArgs
   where?: Prisma.integration_resource_linksWhereInput
 }
 
+/**
+ * WorkspacesCountOutputType without action
+ */
+export type WorkspacesCountOutputTypeCountRepo_atlas_snapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.repo_atlas_snapshotsWhereInput
+}
+
+/**
+ * WorkspacesCountOutputType without action
+ */
+export type WorkspacesCountOutputTypeCountRepo_atlas_jobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.repo_atlas_jobsWhereInput
+}
+
 
 export type workspacesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -7185,6 +7886,8 @@ export type workspacesSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   ai_evaluations?: boolean | Prisma.workspaces$ai_evaluationsArgs<ExtArgs>
   integration_oauth_states?: boolean | Prisma.workspaces$integration_oauth_statesArgs<ExtArgs>
   integration_resource_links?: boolean | Prisma.workspaces$integration_resource_linksArgs<ExtArgs>
+  repo_atlas_snapshots?: boolean | Prisma.workspaces$repo_atlas_snapshotsArgs<ExtArgs>
+  repo_atlas_jobs?: boolean | Prisma.workspaces$repo_atlas_jobsArgs<ExtArgs>
   _count?: boolean | Prisma.WorkspacesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workspaces"]>
 
@@ -7242,6 +7945,8 @@ export type workspacesInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   ai_evaluations?: boolean | Prisma.workspaces$ai_evaluationsArgs<ExtArgs>
   integration_oauth_states?: boolean | Prisma.workspaces$integration_oauth_statesArgs<ExtArgs>
   integration_resource_links?: boolean | Prisma.workspaces$integration_resource_linksArgs<ExtArgs>
+  repo_atlas_snapshots?: boolean | Prisma.workspaces$repo_atlas_snapshotsArgs<ExtArgs>
+  repo_atlas_jobs?: boolean | Prisma.workspaces$repo_atlas_jobsArgs<ExtArgs>
   _count?: boolean | Prisma.WorkspacesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type workspacesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -7284,6 +7989,8 @@ export type $workspacesPayload<ExtArgs extends runtime.Types.Extensions.Internal
     ai_evaluations: Prisma.$ai_evaluationsPayload<ExtArgs>[]
     integration_oauth_states: Prisma.$integration_oauth_statesPayload<ExtArgs>[]
     integration_resource_links: Prisma.$integration_resource_linksPayload<ExtArgs>[]
+    repo_atlas_snapshots: Prisma.$repo_atlas_snapshotsPayload<ExtArgs>[]
+    repo_atlas_jobs: Prisma.$repo_atlas_jobsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -7717,6 +8424,8 @@ export interface Prisma__workspacesClient<T, Null = never, ExtArgs extends runti
   ai_evaluations<T extends Prisma.workspaces$ai_evaluationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.workspaces$ai_evaluationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ai_evaluationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   integration_oauth_states<T extends Prisma.workspaces$integration_oauth_statesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.workspaces$integration_oauth_statesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$integration_oauth_statesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   integration_resource_links<T extends Prisma.workspaces$integration_resource_linksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.workspaces$integration_resource_linksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$integration_resource_linksPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  repo_atlas_snapshots<T extends Prisma.workspaces$repo_atlas_snapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.workspaces$repo_atlas_snapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$repo_atlas_snapshotsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  repo_atlas_jobs<T extends Prisma.workspaces$repo_atlas_jobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.workspaces$repo_atlas_jobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$repo_atlas_jobsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8950,6 +9659,54 @@ export type workspaces$integration_resource_linksArgs<ExtArgs extends runtime.Ty
   take?: number
   skip?: number
   distinct?: Prisma.Integration_resource_linksScalarFieldEnum | Prisma.Integration_resource_linksScalarFieldEnum[]
+}
+
+/**
+ * workspaces.repo_atlas_snapshots
+ */
+export type workspaces$repo_atlas_snapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the repo_atlas_snapshots
+   */
+  select?: Prisma.repo_atlas_snapshotsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the repo_atlas_snapshots
+   */
+  omit?: Prisma.repo_atlas_snapshotsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.repo_atlas_snapshotsInclude<ExtArgs> | null
+  where?: Prisma.repo_atlas_snapshotsWhereInput
+  orderBy?: Prisma.repo_atlas_snapshotsOrderByWithRelationInput | Prisma.repo_atlas_snapshotsOrderByWithRelationInput[]
+  cursor?: Prisma.repo_atlas_snapshotsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Repo_atlas_snapshotsScalarFieldEnum | Prisma.Repo_atlas_snapshotsScalarFieldEnum[]
+}
+
+/**
+ * workspaces.repo_atlas_jobs
+ */
+export type workspaces$repo_atlas_jobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the repo_atlas_jobs
+   */
+  select?: Prisma.repo_atlas_jobsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the repo_atlas_jobs
+   */
+  omit?: Prisma.repo_atlas_jobsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.repo_atlas_jobsInclude<ExtArgs> | null
+  where?: Prisma.repo_atlas_jobsWhereInput
+  orderBy?: Prisma.repo_atlas_jobsOrderByWithRelationInput | Prisma.repo_atlas_jobsOrderByWithRelationInput[]
+  cursor?: Prisma.repo_atlas_jobsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Repo_atlas_jobsScalarFieldEnum | Prisma.Repo_atlas_jobsScalarFieldEnum[]
 }
 
 /**

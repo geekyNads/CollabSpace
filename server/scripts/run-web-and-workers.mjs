@@ -18,6 +18,7 @@ for (const [name, entry] of [
   ["github-worker", "dist/workers/github-events.worker.js"],
   ["recovery-worker", "dist/workers/recovery.worker.js"],
   ["integration-worker", "dist/workers/integration-sync.worker.js"],
+  ["repo-atlas-worker", "dist/workers/repo-atlas.worker.js"],
 ]) {
   const child = spawn(process.execPath, [entry], { stdio: "inherit", env: process.env });
   processes.set(name, child);

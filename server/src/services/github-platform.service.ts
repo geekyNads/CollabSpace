@@ -580,39 +580,6 @@ function isUnassigned(value: unknown) {
   return Array.isArray(value) && value.length === 0;
 }
 
-export async function getRepositoryOverview(workspaceId: string, userId: string, repositoryId: string) {
-  const repository = await accessibleRepository(workspaceId, userId, repositoryId);
-  const [issues, pulls, activity, contributors, pendingClaims, approvedClaims, membership] = await Promise.all([
-    prisma.github_issues.findMany({ where: { repository_id: repository.id }, select: { id: true, number: true, title: true, state: true, labels: true, assignees: true, updated_at: true, html_url: true }, take: 1000 }),
-    prisma.github_pull_requests.findMany({ where: { repository_id: repository.id }, select: { id: true, number: true, title: true, state: true, is_draft: true, is_merged: true, review_status: true, updated_at: true, html_url: true }, take: 1000 }),
-    prisma.github_activity_events.findMany({ where: { repository_id: repository.id }, include: { repositories: { select: { full_name: true, html_url: true } }, actor: { select: { login: true, avatar_url: true, profile_url: true } } }, orderBy: { occurred_at: "desc" }, take: 12 }),
-    prisma.github_repository_contributors.findMany({ where: { repository_id: repository.id }, include: { contributors: { select: { id: true, login: true, avatar_url: true, profile_url: true } } }, orderBy: { last_contributed_at: "desc" }, take: 8 }),
-    prisma.github_issue_claims.findMany({ where: { status: "PENDING", issues: { repository_id: repository.id } }, include: { issues: { select: { id: true, number: true, title: true } }, requester: { select: { id: true, name: true, github_username: true, github_avatar_url: true } } }, orderBy: { created_at: "asc" }, take: 30 }),
-    prisma.github_issue_claims.count({ where: { status: "APPROVED", issues: { repository_id: repository.id } } }),
-    prisma.github_repository_members.findUnique({ where: { repository_id_user_id: { repository_id: repository.id, user_id: userId } }, select: { role: true, can_create_issues: true, can_manage_settings: true } }),
-  ]);
-  const now = Date.now();
-  const staleIssueAfter = now - 14 * 24 * 60 * 60 * 1000;
-  const staleReviewAfter = now - 3 * 24 * 60 * 60 * 1000;
-  const openIssues = issues.filter((issue) => issue.state === "open");
-  const openPulls = pulls.filter((pull) => pull.state === "open" && !pull.is_merged);
-  const unassigned = openIssues.filter((issue) => isUnassigned(issue.assignees));
-  const goodFirstIssues = openIssues.filter((issue) => hasLabel(issue.labels, "good first issue") || hasLabel(issue.labels, "beginner-friendly"));
-  const staleIssues = openIssues.filter((issue) => issue.updated_at.getTime() < staleIssueAfter);
-  const awaitingReview = openPulls.filter((pull) => ["NONE", "REVIEW_REQUIRED", "CHANGES_REQUESTED"].includes(pull.review_status));
-  const staleReviews = awaitingReview.filter((pull) => pull.updated_at.getTime() < staleReviewAfter);
-  const requestedChanges = openPulls.filter((pull) => pull.review_status === "CHANGES_REQUESTED");
-  return {
-    repository: { id: repository.id, fullName: repository.full_name, owner: repository.owner_login, name: repository.name, description: repository.description, defaultBranch: repository.default_branch, htmlUrl: repository.html_url, syncState: repository.sync_state, lastSyncedAt: repository.last_synced_at, role: membership?.role ?? "CONTRIBUTOR", canCreateIssues: membership?.can_create_issues ?? false, canManageSettings: membership?.can_manage_settings ?? false },
-    metrics: { openIssues: openIssues.length, closedIssues: issues.filter((issue) => issue.state === "closed").length, unassignedIssues: unassigned.length, goodFirstIssues: goodFirstIssues.length, openPullRequests: openPulls.length, draftPullRequests: openPulls.filter((pull) => pull.is_draft).length, awaitingReview: awaitingReview.length, mergedPullRequests: pulls.filter((pull) => pull.is_merged).length, contributors: contributors.length },
-    health: { staleIssues: staleIssues.length, pullRequestsWaitingForReview: staleReviews.length, requestedChanges: requestedChanges.length, pendingClaims: pendingClaims.length, syncState: repository.sync_state },
-    pipeline: { availableTasks: unassigned.length, assignedTasks: approvedClaims, openPullRequests: openPulls.length, awaitingReview: awaitingReview.length, changesRequested: requestedChanges.length, mergedPullRequests: pulls.filter((pull) => pull.is_merged).length },
-    attention: { unassigned: unassigned.slice(0, 8), staleIssues: staleIssues.slice(0, 8), awaitingReview: staleReviews.slice(0, 8), pendingClaims },
-    activity,
-    contributors,
-  };
-}
-
 export async function mergePullRequest(userId: string, workspaceId: string, pullRequestId: string, method: "merge" | "squash" | "rebase") {
   const pull = await prisma.github_pull_requests.findFirst({ where: { id: pullRequestId, repositories: { workspace_id: workspaceId, members: { some: { user_id: userId, OR: [{ role: "MAINTAINER" }, { can_manage_settings: true }] } } } }, include: { repositories: true } });
   if (!pull) throw notFound("Pull request not found.");

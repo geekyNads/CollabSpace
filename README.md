@@ -1,893 +1,217 @@
 <div align="center">
 
-# 🚀 CollabSpace
+# ✦ CollabSpace
 
-### Modern AI-powered Team Collaboration Platform
+### Where team delivery meets open-source contribution
 
-**Build projects • Manage tasks • Collaborate • Organize work • AI-assisted productivity**
+Plan the work. Connect the repo. Help people contribute.
 
-<p>
-  <a href="https://github.com/piyusshhjangid/collabspace">
-    <img src="https://img.shields.io/github/stars/piyusshhjangid/collabspace?style=for-the-badge&logo=github&label=Stars" />
-  </a>
-  <a href="https://github.com/piyusshhjangid/collabspace">
-    <img src="https://img.shields.io/github/forks/piyusshhjangid/collabspace?style=for-the-badge&logo=github&label=Forks" />
-  </a>
-  <img src="https://img.shields.io/badge/Status-Active%20Development-58A6FF?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" />
-</p>
+[![Build and lint](https://github.com/piyusshhjangid/CollabSpace/actions/workflows/ci.yml/badge.svg)](https://github.com/piyusshhjangid/CollabSpace/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6C5CE7.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/piyusshhjangid/CollabSpace?style=flat&color=F4B942)](https://github.com/piyusshhjangid/CollabSpace/stargazers)
 
-<p>
-  <a href="#-features">Features</a> •
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-tech-stack">Tech Stack</a> •
-  <a href="#-database-architecture">Database</a> •
-  <a href="#-roadmap">Roadmap</a> •
-  <a href="#-contributing">Contributing</a> •
-  <a href="#-getting-started">Getting Started</a>
-</p>
+**CollabSpace** brings project planning and GitHub contribution workflows into one place. Teams organize delivery around projects, tasks, outcomes, and dependencies. Maintainers connect repositories, welcome contributors, and help them find meaningful work.
+
+[Get started](#-get-started) · [Explore features](#-what-you-can-do) · [Contribute](#-contributing)
 
 </div>
 
 ---
 
-# 🚀 About
+## Contents
 
-**CollabSpace** is a GitHub-native open-source contribution platform and AI delivery control plane for engineering teams: connect repositories, onboard contributors with scoped repository invite codes, discover personalized GitHub issues to contribute to, track PRs and reviews, model execution as a task graph, observe delivery evidence, forecast risks, and safely review recovery actions.
+- [What you can do](#-what-you-can-do)
+- [How it works](#-how-it-works)
+- [Technology](#-technology)
+- [Get started](#-get-started)
+- [Connect GitHub](#-connect-github)
+- [Test and build](#-test-and-build)
+- [Deploy](#-deploy)
+- [Documentation](#-documentation)
+- [Contributing](#-contributing)
 
-Built with:
+## ✨ What you can do
 
-**React + TypeScript + Node.js + Express + PostgreSQL + Prisma + Socket.IO + Redis + BullMQ**
+| Plan delivery | Build in the open |
+| --- | --- |
+| Organize workspaces, projects, tasks, outcomes, and milestones. | Connect GitHub repositories and sync issues, pull requests, reviews, and activity. |
+| Map task dependencies and inspect the execution graph and critical path. | Invite contributors with repository-specific codes and review task claims. |
+| Review delivery health, schedule estimates, risks, and project evidence. | Discover issues to work on, save them, and track contribution progress. |
+| Explore a commit-pinned RepoAtlas architecture map with verified local imports. | Inspect module source links and suggested issue areas without requiring an AI key. |
+| Run what-if scenarios without changing live project tasks. | Follow contributors, repository activity, and in-app notifications. |
 
----
+Optional capabilities include evidence-grounded analysis, workspace knowledge search, and Jira, Linear, GitLab, and Slack integrations. Provider credentials are needed to enable external services.
 
-# ✨ Features
+## 🔄 How it works
 
-## 🖥️ Frontend
+### Repository contribution flow
 
-- 🐙 GitHub-Native Workspace (Repositories, Synced Issues/Tasks, Pull Requests, Contributors, Activity, Notifications)
-- ✨ Personalized GitHub Issue Discovery (7 discovery tabs + Workspace Tasks, scoring engine, contributor profile editor, filters, bookmarks, issue-detail contribution prep drawer)
-- 🔐 Repository-Isolated Contributor Onboarding (join repositories via contributor invite codes, issue claim requests & approvals)
-- 📊 Analytics & Delivery Health Dashboard (cycle/blocked time, forecasts, plan accuracy)
-- 🏢 Workspace & Project Management + Interactive Kanban Board (Drag & Drop)
-- 🧭 Execution Graph, Critical Path, Slack & Dependency Analytics (`@xyflow/react`)
-- 🔀 Saved What-If Scenarios & Human-Reviewed Recovery Plans
-- 🧠 Bounded Agent Analysis with Traces/Citations & Workspace Knowledge Library
-- ⚡ Real-Time Collaboration (`socket.io-client`) & Optimistic Updates (`@tanstack/react-query`)
-- 🔌 Optional Jira, Linear, GitLab, and Slack Integrations
+1. A maintainer connects a repository they can access.
+2. They create a scoped invite code for its CollabSpace community.
+3. A contributor joins, discovers open issues, and requests to work on one.
+4. The maintainer reviews the request; approved assignment is synchronized with GitHub when permitted.
+5. Pull requests, reviews, and repository activity appear as work progresses.
 
-## ⚙️ Backend
+CollabSpace repository membership is distinct from GitHub permissions. Joining the community does not grant push access to the GitHub repository.
 
-- Express + TypeScript
-- REST API
-- Nested Resource Routing
-- Controller Layer
-- Service Layer
-- Repository Pattern
-- Zod Request Validation
-- Typed Middleware
-- Request Logging
-- CORS Configuration
-- Centralized Error Handling
-- Typed Request Lifecycle
+### Project delivery flow
 
-## 🗄️ Database
+Teams create tasks and group them under outcomes and milestones. Dependencies can be explored in the execution graph; delivery views summarize project state and observed evidence. Simulations are read-only. Recovery actions require a different workspace member's approval and a fresh state check before changes are applied.
 
+Analysis roles are deterministic and bounded. They do not run arbitrary tools or autonomously modify project data. Knowledge search returns source passages rather than generated answers.
+
+### Repository architecture maps
+
+Open a connected repository and choose **Architecture map** to generate a source-grounded view of its code modules. Static analysis is the default and works without Gemini. When `GEMINI_API_KEY` is configured, Gemini can refine the overview and module descriptions; it cannot add graph nodes, edges, or file paths. Snapshots are pinned to the Git commit analyzed. The RepoAtlas worker uses Redis/BullMQ, and push webhooks request a refresh. Authenticated users can also map public GitHub repositories without being repository members. See [RepoAtlas architecture and operations](docs/repository-architecture.md).
+
+## 🧭 Architecture
+
+```text
+┌──────────────────┐       ┌──────────────────────────┐
+│ React + TypeScript│ ────▶ │ Express API              │
+└──────────────────┘       │ Routes → Services        │
+                           │         → Repositories    │
+                           └────────────┬─────────────┘
+                                        │
+                    ┌───────────────────┴─────────────────┐
+                    ▼                                     ▼
+             ┌──────────────┐                     ┌─────────────┐
+             │ PostgreSQL   │                     │ Redis       │
+             │ durable data │                     │ queues/live│
+             └──────────────┘                     └─────────────┘
+                    │
+                    └──── GitHub and optional providers
+```
+
+PostgreSQL and Prisma hold durable application state. Socket.IO carries authenticated workspace updates; Redis enables shared delivery and background queues. GitHub webhook deliveries are verified and deduplicated before worker processing. Without Redis, the API can fall back to single-instance realtime delivery; queued GitHub processing requires Redis.
+
+## 🧰 Technology
+
+| Area | Tools |
+| --- | --- |
+| Client | React, TypeScript, Vite, Tailwind CSS, React Router |
+| Server | Node.js, Express, TypeScript, Zod |
+| Data | PostgreSQL, Prisma |
+| Realtime and jobs | Socket.IO, Redis, BullMQ |
+| Quality | Vitest, Playwright, ESLint, GitHub Actions |
+| Optional services | Gemini, Jira, Linear, GitLab, Slack |
+
+## 🚀 Get started
+
+### Requirements
+
+- Node.js and npm
 - PostgreSQL
-- Prisma ORM
-- Relational Data Modeling
-- Primary & Foreign Keys
-- Many-to-Many Relationships
-- Database Constraints
-- SQL Joins
-- Aggregate Queries
-- Database Indexes
-- Prisma-based Repository Data Access
-
-## 🔐 Authentication
-
-Authentication and workspace authorization are implemented.
-
-- User Registration
-- bcrypt Password Hashing
-- Login
-- JWT Authentication
-- Access Tokens
-- Refresh Tokens
-- Protected Routes
-- Workspace roles and permission checks
-- Tenant-scoped API access
-
-## Current limits
-
-- Agent roles are deterministic and read-only; they do not call an LLM or execute tools.
-- Jira, Linear, and GitLab imports are read-only activity; Slack sends a delivery digest.
-- Semantic knowledge search requires a separate Gemini embedding key and a PostgreSQL pgvector extension; full-text search works without them.
-- OAuth providers need their own app credentials and a public HTTPS callback in deployment.
-- The free Render demo runs workers with the web process and may pause while idle.
-- Load-test and p95 analytics baselines have not been recorded yet.
-
----
-
-# 🏗️ Architecture
-
-CollabSpace follows a layered backend architecture designed to keep HTTP handling, business logic, and database access separated.
-
-```text
-                         ┌─────────────────┐
-                         │     Client      │
-                         │ React + TS      │
-                         └────────┬────────┘
-                                  │
-                                  ▼
-                         ┌─────────────────┐
-                         │     Routes      │
-                         └────────┬────────┘
-                                  │
-                                  ▼
-                         ┌─────────────────┐
-                         │   Controllers   │
-                         │ HTTP handling   │
-                         └────────┬────────┘
-                                  │
-                                  ▼
-                         ┌─────────────────┐
-                         │    Services     │
-                         │ Business logic  │
-                         └────────┬────────┘
-                                  │
-                                  ▼
-                         ┌─────────────────┐
-                         │  Repositories   │
-                         │  Data access    │
-                         └────────┬────────┘
-                                  │
-                                  ▼
-                         ┌─────────────────┐
-                         │     Prisma     │
-                         └────────┬────────┘
-                                  │
-                                  ▼
-                         ┌─────────────────┐
-                         │   PostgreSQL    │
-                         │ Persistent data │
-                         └─────────────────┘
-```
-
-### 🛣️ Routes
-
-Map HTTP endpoints to controllers.
-
-### 🎮 Controllers
-
-Handle HTTP requests, parameters, responses, and request-level concerns.
-
-### 🧠 Services
-
-Contain application and business logic.
-
-### 📦 Repositories
-
-Own database access and Prisma queries.
-
-### 🐘 PostgreSQL
-
-Provides persistent relational storage and database-level integrity.
-
----
-
-# 🔄 Request Lifecycle
-
-```text
-HTTP Request
-     ↓
- Middleware
-     ↓
-   Route
-     ↓
- Controller
-     ↓
-  Service
-     ↓
-Repository
-     ↓
-  Prisma
-     ↓
-PostgreSQL
-     ↓
-Repository
-     ↓
-  Service
-     ↓
- Controller
-     ↓
-HTTP Response
-```
-
-**Business logic stays in services and database access stays in repositories.**
-
----
-
-# 🛠️ Tech Stack
-
-## Frontend
-
-| Technology | Purpose |
-|---|---|
-| React 19 | UI framework |
-| TypeScript | Type safety |
-| Vite 8 | Development server (with `/auth`, `/api`, `/integrations`, `/health` proxy) & build |
-| Tailwind CSS v4 | Utility styling |
-| React Router v7 | Client-side routing |
-| Redux Toolkit | Client-only auth & UI state |
-| TanStack Query v5 | Server state, caching & optimistic mutations |
-| `@xyflow/react` | Interactive execution & dependency graph |
-| Socket.IO Client | Real-time workspace events |
-| Vitest & Playwright | Unit and browser E2E testing |
-
-## Backend
-
-| Technology | Purpose |
-|---|---|
-| Node.js | Runtime (dual-stack IPv4/IPv6 HTTP server) |
-| Express 5 | HTTP framework |
-| TypeScript | Strict type safety (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`) |
-| Zod 4 | Runtime request validation |
-| Socket.IO 4 | Real-time workspace rooms (`@socket.io/redis-adapter`) |
-| BullMQ & Redis (`ioredis`) | Background workers (GitHub webhooks, integrations, notifications, recovery) |
-| Nodemailer | Optional SMTP invitation email delivery |
-
-## Database
-
-| Technology | Purpose |
-|---|---|
-| PostgreSQL | Primary relational database |
-| Prisma 7 (`@prisma/adapter-pg`) | ORM, schema, and versioned migrations |
-| SQL | Relational joins, constraints, indexes, and full-text search |
-
-## Authentication
-
-| Technology | Purpose |
-|---|---|
-| bcrypt | Password hashing |
-| JWT + Refresh Tokens | Stateless access tokens & server-revoked rotating refresh tokens |
-| GitHub OAuth 2.0 | GitHub sign-in & account linking with AES-encrypted stored tokens |
-| RBAC & Repo Isolation | Workspace roles (`OWNER`, `ADMIN`, `MEMBER`, `VIEWER`) + repository membership (`MAINTAINER`, `CONTRIBUTOR`) |
-
-## AI
-
-| Technology | Purpose |
-|---|---|
-| Gemini | Optional, evidence-grounded delivery analysis and knowledge embeddings |
-| PostgreSQL full-text search | Workspace-scoped knowledge retrieval without an external model |
-| pgvector | Optional semantic knowledge search when the extension and embedding key are configured |
-
-## DevOps
-
-| Technology | Purpose |
-|---|---|
-| Docker | Containerization |
-| GitHub Actions | CI/CD |
-| Cloud deployment | Production infrastructure |
-
----
-
-# 📂 Project Structure
-
-```text
-collabspace/
-│
-├── client/
-│   └── src/
-│       ├── components/
-│       ├── layouts/
-│       ├── pages/
-│       ├── hooks/
-│       ├── store/
-│       ├── routes/
-│       ├── types/
-│       ├── data/
-│       └── utils/
-│
-├── server/
-│   ├── controllers/
-│   ├── db/
-│   │   └── prisma.ts
-│   ├── generated/
-│   ├── middleware/
-│   ├── repositories/
-│   ├── routes/
-│   ├── schemas/
-│   ├── services/
-│   ├── types/
-│   ├── prisma/
-│   │   └── schema.prisma
-│   ├── prisma.config.ts
-│   └── ...
-│
-├── README.md
-└── ...
-```
-
-> Generated Prisma client files are generated from the Prisma schema and should generally be treated as generated artifacts rather than manually edited source code.
-
----
-
-# 🗄️ Database Architecture
-
-CollabSpace uses PostgreSQL as its persistent relational database.
-
-```text
-┌─────────────┐
-│    users    │
-└──────┬──────┘
-       │
-       ▼
-┌─────────────────────┐
-│ workspace_members   │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│     workspaces      │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│      projects       │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐
-│       tasks         │
-└─────────────────────┘
-```
-
-A user can belong to multiple workspaces, while a workspace can contain multiple users.
-
-`workspace_members` represents this many-to-many relationship and stores membership-specific information such as roles.
-
-Projects belong to workspaces, while tasks belong to projects and workspaces.
-
-Tasks can also reference users as assignees.
-
-## Core tables
-
-```text
-collabspace
-│
-├── users
-├── workspaces
-├── workspace_members
-├── projects
-└── tasks
-```
-
-## Database integrity
-
-Relationships are protected using:
-
-- Primary Keys
-- Foreign Keys
-- Unique Constraints
-- NOT NULL Constraints
-- Referential Integrity
-- Indexes
-
----
-
-# 🔌 API
-
-## Workspace
-
-```text
-GET    /api/workspaces
-GET    /api/workspaces/:workspaceId
-```
-
-## Projects
-
-```text
-GET    /api/workspaces/:workspaceId/projects
-POST   /api/workspaces/:workspaceId/projects
-```
-
-## Tasks
-
-```text
-GET    /api/projects/:projectId/tasks
-POST   /api/projects/:projectId/tasks
-```
-
-## Project Insights
-
-```text
-GET    /api/projects/:projectId/summary
-```
-
-## Authentication & GitHub OAuth
-
-Authentication supports registration, login, refresh-token rotation, logout, GitHub OAuth sign-in/linking, and protected routes.
-
-```text
-POST   /auth/register
-POST   /auth/login
-POST   /auth/refresh
-POST   /auth/logout
-POST   /auth/github/start
-GET    /auth/github/callback
-GET    /auth/github/account
-DELETE /auth/github/account
-```
-
-## GitHub Platform & Issue Discovery
-
-```text
-POST   /api/github/join
-GET    /api/github/notifications
-GET    /api/workspaces/:workspaceId/github/repositories
-POST   /api/workspaces/:workspaceId/github/repositories
-POST   /api/workspaces/:workspaceId/github/repositories/:repositoryId/sync
-POST   /api/workspaces/:workspaceId/github/repositories/:repositoryId/invite-codes
-GET    /api/workspaces/:workspaceId/github/issues
-POST   /api/workspaces/:workspaceId/github/issues/:issueId/claims
-POST   /api/workspaces/:workspaceId/github/issues/:issueId/claims/:claimId/decision
-GET    /api/workspaces/:workspaceId/github/pull-requests
-GET    /api/workspaces/:workspaceId/github/contributors
-GET    /api/github/discovery/issues
-GET    /api/github/discovery/issues/:owner/:repo/:number
-GET    /api/github/discovery/profile
-PUT    /api/github/discovery/profile
-POST   /api/github/discovery/profile/sync
-GET    /api/github/discovery/saved
-POST   /api/github/discovery/saved
-DELETE /api/github/discovery/saved/:issueKey
-POST   /api/github/discovery/feedback
-POST   /integrations/github
-```
-
----
-
-# 🔐 Authentication and Authorization
-
-Passwords are hashed with bcrypt. Access tokens are short-lived JWTs and refresh tokens are rotated and revoked server-side. Workspace membership is resolved on the server for each protected request; tenant IDs supplied by clients are never treated as authorization.
-
-The registration flow is designed around:
-
-```text
-Registration Request
-        ↓
-Zod Validation
-        ↓
-Auth Controller
-        ↓
-Auth Service
-        ↓
-bcrypt Password Hashing
-        ↓
-User Repository
-        ↓
-Prisma
-        ↓
-PostgreSQL
-```
-
-Passwords must never be stored in plaintext.
-
-Protected workspace actions use the role permission matrix and resource ownership checks:
-
-```text
-Registration
-    ↓
-Login
-    ↓
-JWT Access Token
-    ↓
-Refresh Tokens
-    ↓
-Protected Routes
-```
-
----
-
-# 🗺️ Roadmap
-
-## ✅ Phase 1 — Frontend Foundation
-
-- [x] Dashboard
-- [x] Project Management
-- [x] Task Management
-- [x] Kanban Board
-- [x] Drag & Drop
-- [x] Generic Types
-- [x] API Integration Foundation
-
-## ✅ Phase 2 — Backend Foundation
-
-- [x] Express + TypeScript
-- [x] REST API
-- [x] Nested Routing
-- [x] Controllers
-- [x] Services
-- [x] Repository Pattern
-- [x] Typed Middleware
-- [x] Request Logging
-- [x] CORS
-- [x] Zod Validation
-- [x] Centralized Error Handling
-- [x] Typed Request Lifecycle
-
-## ✅ Phase 3 — PostgreSQL + SQL + Prisma
-
-- [x] PostgreSQL Setup
-- [x] Database Creation
-- [x] User Schema
-- [x] Workspace Schema
-- [x] Workspace Members
-- [x] Foreign Keys
-- [x] Database Constraints
-- [x] Projects Table
-- [x] Tasks Table
-- [x] SQL Joins
-- [x] Aggregate Queries
-- [x] Database Indexes
-- [x] Prisma ORM Introduction
-- [x] Prisma Schema Introspection
-- [x] Prisma Repository Migration
-- [x] Prisma Relations / `include`
-- [x] Shared Prisma Client
-- [x] Data Layer Review
-
-## ✅ Phase 4 — Authentication + Multi-Tenancy
-
-- [x] Registration, bcrypt password hashing, and login
-- [x] JWT access tokens and rotating refresh tokens
-- [x] Protected routes and workspace membership checks
-- [x] Tenant isolation across workspace resources
-
-## ✅ Phase 5 — RBAC + Authorization
-
-- [x] Owner, admin, member, and viewer roles
-- [x] Role-based permission matrix and middleware
-- [x] Resource ownership checks and audit logging
-
-## ✅ Phase 6 — Frontend Architecture + Execution Model (Days 46–52)
-
-- [x] Redux Toolkit for small client-only UI state
-- [x] Workspace-aware TanStack Query server-state caching
-- [x] Optimistic task updates with rollback on failure
-- [x] Outcome, goal, and milestone CRUD
-- [x] Tenant-safe task dependencies with cycle prevention
-- [x] Append-only, versioned delivery contracts and execution plans
-
-## ✅ Phase 7 — Execution Graph + Real-Time (Days 53–60)
-
-- [x] Pure graph traversal, topological sort, cycle reporting, and critical path/slack
-- [x] Interactive execution graph with dependency editing and critical-path highlighting
-- [x] Authenticated Socket.IO connections and membership-checked workspace rooms
-- [x] Monotonic workspace event sequence and reconnect/refetch recovery
-- [x] Live graph updates for task and dependency changes
-
-## ✅ Phase 8 — Delivery Intelligence + Release Readiness (Days 61–100)
-
-- [x] Redis-backed summary caching, cache invalidation, and request measurements
-- [x] Background GitHub webhook processing with signature checks, deduplication, and normalized events
-- [x] Task evidence, reconciliation, and an execution timeline
-- [x] Deterministic delivery health, forecast ranges, schedule drift, and risk factors
-- [x] Grounded AI analysis with bounded context, validated output, citations, rate limits, and audit records
-- [x] Human-reviewed AI task proposals with permission-checked approval
-- [x] Docker services, CI workflow, health checks, structured logs, and release operations docs
-
-## Phase 15–21 — Execution Intelligence and Reliability (Days 101–160)
-
-- [x] Graph analytics, task slack, bottlenecks, workload, cycle/blocked-time, and historical plan variance
-- [x] Immutable, deterministic what-if scenarios for delays, capacity assumptions, scope, dependencies, reassignment, and deadlines
-- [x] Recovery candidates simulated before review; different workspace member approval; atomic apply and verification
-- [x] Deterministic agent run traces, citations, budgets, idempotency, and basic grounding evaluation
-- [x] Workspace-scoped knowledge library and PostgreSQL full-text retrieval; optional Gemini embeddings with pgvector
-- [x] Jira/Linear/GitLab read-only activity sync, GitLab pipeline events, and Slack delivery digests
-- [x] Durable PostgreSQL outboxes, bounded retries, Docker worker services, and a supervised free-demo worker topology
-- [x] Architecture decisions, agent safety, integration, scale, failure, release, and demo notes
-- [ ] Run clean-database migration, build/lint, security suites, load baseline, and failure drills before calling the release production-verified
-
-## ✅ Phase 22 — GitHub-Native Contribution Platform & Issue Discovery
-
-- [x] GitHub OAuth sign-in/linking (`LOGIN` & `LINK`) with single-use hashed state and AES-encrypted credentials
-- [x] Repository connection, full sync (issues, comments, PRs, reviews, contributors), and SHA-256 contributor invite codes
-- [x] Repository-level contributor isolation (`github_repository_members`) and maintainer claim-approval workflow
-- [x] Personalized 7-tab GitHub issue discovery feed, contributor profile matching, deterministic scoring engine, saved issues, feedback hiding, and contribution-prep drawer — see [GitHub Platform & Discovery](docs/github-platform-and-discovery.md)
-
-The agents are deterministic and read-only; no generative agent or broad model-quality evaluation suite is included. Provider connections and semantic search require external credentials and, for semantic retrieval, pgvector.
-
----
-
-# 📊 Current Status
-
-| Module | Status |
-|---|:---:|
-| Frontend UI | ✅ |
-| Dashboard | ✅ |
-| Project Management | ✅ |
-| Task Management | ✅ |
-| Kanban Board | ✅ |
-| Drag & Drop | ✅ |
-| Express Setup | ✅ |
-| REST API | ✅ |
-| Controllers | ✅ |
-| Services | ✅ |
-| Repository Pattern | ✅ |
-| Middleware | ✅ |
-| Request Logging | ✅ |
-| Zod Validation | ✅ |
-| Centralized Error Handling | ✅ |
-| PostgreSQL | ✅ |
-| Database Schema | ✅ |
-| SQL Queries | ✅ |
-| Database Indexes | ✅ |
-| Prisma ORM | ✅ |
-| Repository Migration | ✅ |
-| Authentication | ✅ |
-| Password Hashing | ✅ |
-| JWT + Refresh Tokens | ✅ |
-| RBAC + Tenant Isolation | ✅ |
-| Outcomes + Baselines | ✅ |
-| Dependency DAG + Critical Path | ✅ |
-| Live Execution Graph | ✅ |
-| Grounded AI Analysis (Optional Provider Key) | ✅ |
-| GitHub OAuth & Repository Isolation | ✅ |
-| Personalized GitHub Issue Discovery | ✅ |
-| Real-time Collaboration | ✅ |
-| Docker | ✅ |
-| CI/CD | ✅ |
-| Deployment | Blueprint configured; live URL not verified |
-
----
-
-# 🚀 Getting Started
-
-## Prerequisites
-
-- Node.js
-- npm
-- PostgreSQL
+- Redis for GitHub background processing and shared realtime delivery
 - Git
 
-## Clone
-
-```bash
-git clone https://github.com/piyusshhjangid/collabspace.git
-cd collabspace
-```
-
-## Frontend
-
-```bash
-cd client
-npm install
-npm run dev
-```
-
-## Backend
-
-Open another terminal:
-
-```bash
-cd server
-npm install
-npm run dev
-```
-
-## Environment Variables
-
-Copy `server/.env.example` to `server/.env`, then set at least `DATABASE_URL` and a long random `JWT_SECRET` for local development. Set `REDIS_URL` when running queue-backed workers; the GitHub, recovery, and integration workers need a reachable Redis service. Optional email, GitHub, Gemini, and provider integrations are documented in the example file. Never commit `.env`.
-
-If the server reports Prisma `P1000`, PostgreSQL rejected the username or password in `DATABASE_URL`. Replace `YOUR_POSTGRES_PASSWORD` in `server/.env` with the password configured for your local PostgreSQL `postgres` account. If the password contains URL-reserved characters, percent-encode them. Then, from `server`, run `npx prisma migrate deploy` and `npm run dev`.
-
-If a repository page says that the database needs its latest update, start PostgreSQL and run the following from the `server` directory before restarting the API:
+### 1. Clone and install the server
 
 ```powershell
-npx prisma migrate deploy
+git clone https://github.com/piyusshhjangid/CollabSpace.git
+cd CollabSpace
+cd server
+npm ci
+Copy-Item .env.example .env
+```
+
+Edit `server/.env`: set `DATABASE_URL` for your local PostgreSQL database and replace `JWT_SECRET` with a long random value. Keep real secrets out of Git.
+
+### 2. Migrate the database and start the API
+
+From the `server` folder:
+
+```powershell
 npx prisma generate
+npx prisma migrate deploy
 npm run dev
 ```
 
-This applies the GitHub repository, contributor access-code, claim, and in-app notification tables. Do not run `prisma db push` against a shared or deployed database; versioned migrations keep every environment consistent.
+The API listens on port `5000` by default. Check `http://localhost:5000/health/ready` to confirm database readiness.
 
-The example file lists the required and optional variables used by the server. Keep it current when adding configuration, and put only local secrets in `server/.env`.
+### 3. Start the client
 
-### GitHub sign-in and repository sync
+Open another terminal at the repository root:
 
-Create a GitHub OAuth App and set its callback URL to `http://localhost:5000/auth/github/callback` for local development (or your public API URL in production). Copy its client ID and client secret to `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET`, and set the matching redirect URL in `GITHUB_OAUTH_REDIRECT_URI`.
-
-For live updates, add a repository webhook with JSON payloads to `https://YOUR-API-HOST/integrations/github`, use the same high-entropy `GITHUB_WEBHOOK_SECRET` configured on the server, and select Push, Pull requests, Pull request reviews, Issues, Issue comments, Check runs, Workflow runs, and Deployments. GitHub cannot deliver webhooks to `localhost`; use an HTTPS tunnel while developing locally.
-
----
-
-# 🐘 PostgreSQL + Prisma
-
-The database layer uses PostgreSQL for persistent relational storage and Prisma for application-level database access.
-
-The repository layer owns Prisma queries:
-
-```text
-Controller
-    ↓
-Service
-    ↓
-Repository
-    ↓
-Prisma
-    ↓
-PostgreSQL
-```
-
-This keeps database implementation details isolated from the HTTP and business-logic layers.
-
-The project also deliberately retains SQL knowledge because understanding joins, constraints, indexes, aggregates, and relational modeling remains important even when using an ORM.
-
----
-
-# 🧠 Engineering Principles
-
-- **Separation of concerns** — each layer has a focused responsibility.
-- **Type safety** — TypeScript is used across the application.
-- **Runtime validation** — Zod validates API input.
-- **Database integrity** — PostgreSQL enforces important relationships.
-- **Repository abstraction** — database access stays inside repositories.
-- **ORM without losing SQL knowledge** — Prisma improves application-level data access while PostgreSQL concepts remain fundamental.
-- **Clear API boundaries** — routes, controllers, services, and repositories remain separated.
-- **Security by design** — authentication credentials must never be stored or exposed insecurely.
-- **Scalability** — the architecture is designed to support new features without excessive coupling.
-
----
-
-# 🔐 Security
-
-Current and planned security features include:
-
-- Password hashing with bcrypt
-- JWT authentication
-- Refresh token rotation
-- Role-based authorization
-- Protected routes
-- Request validation
-- Environment-based secrets
-- Database constraints
-- Workspace / tenant isolation
-
-### Password security rule
-
-Passwords must never be stored in plaintext.
-
-The intended registration flow is:
-
-```text
-Plaintext password
-       ↓
-    bcrypt
-       ↓
-Password hash
-       ↓
-PostgreSQL
-```
-
-The plaintext password and password hash should not be returned in normal registration responses.
-
----
-
-# 🧪 Development
-
-### Backend
-
-```bash
-cd server
-npm run dev
-```
-
-### Frontend
-
-```bash
+```powershell
 cd client
+npm ci
 npm run dev
 ```
 
-### TypeScript check
+Open the local URL printed by Vite. The development client proxies API and authentication requests to the server.
 
-```bash
-cd server
-npx tsc --noEmit
-```
+### Troubleshooting PostgreSQL
 
-### Testing
+If the server reports a database authentication error, verify the database, username, password, host, and port in `DATABASE_URL`. URL-encode reserved characters in the password. Apply schema changes with `npx prisma migrate deploy`; use versioned migrations in shared environments instead of `prisma db push`.
 
-Run the unit (`npm run test:unit`), API integration (`npm run test:integration`), client (`npm test`), and Playwright browser checks using the safe test-database setup in the [testing guide](docs/testing.md).
+## 🐙 Connect GitHub
 
-### Architecture & Reference Docs
-
-- [GitHub Platform & Issue Discovery](docs/github-platform-and-discovery.md)
-- [Permissions & Repository Isolation](docs/permissions.md)
-- [Delivery Intelligence](docs/delivery-intelligence.md)
-- [Architecture Decisions](docs/architecture-decisions.md)
-- [Testing Guide](docs/testing.md)
-- [Release Operations](docs/release-operations.md)
-
----
-
-# 🧩 Development Workflow
+GitHub sign-in and repository sync require a GitHub OAuth App. Set `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`, and `GITHUB_OAUTH_REDIRECT_URI` in `server/.env`. For local development, the callback is usually:
 
 ```text
-Feature
-   ↓
-Design
-   ↓
-Database / API
-   ↓
-Repository
-   ↓
-Service
-   ↓
-Controller
-   ↓
-Testing
-   ↓
-Review
-   ↓
-Commit
+http://localhost:5000/auth/github/callback
 ```
 
-The goal is to keep changes isolated, understandable, testable, and easy to review.
+Webhook updates require a public HTTPS URL and `GITHUB_WEBHOOK_SECRET`. GitHub cannot deliver webhooks to `localhost`, so local development needs an HTTPS tunnel. Set up the GitHub event worker with Redis:
 
----
+```powershell
+cd server
+npm run worker:github
+```
 
-# 🤝 Contributing
+RepoAtlas generation also needs Redis. Start its worker in a separate server terminal with `npm run worker:repo-atlas`; `npm run start:demo` starts it together with the API and other workers. Set `REDIS_URL` in the server environment. Gemini is optional: set `GEMINI_API_KEY` to enhance static module descriptions.
 
-Contributions, bug reports, and thoughtful feedback are welcome. Start with the [contribution guide](CONTRIBUTING.md), browse [open issues](https://github.com/piyusshhjangid/CollabSpace/issues), and check the [roadmap tracker](https://github.com/piyusshhjangid/CollabSpace/issues/15) before starting a larger change.
+See [the GitHub guide](docs/github-platform-and-discovery.md) for event subscriptions, contributor access, and sync behavior. Optional provider variables are listed in [server/.env.example](server/.env.example).
 
-The roadmap describes intended work; it does not mean every item is already implemented. Use the current code and issue acceptance criteria to understand the scope of active work.
+## 🧪 Test and build
 
-- Report a bug or request a feature with the [issue forms](https://github.com/piyusshhjangid/CollabSpace/issues/new/choose).
-- Read the [Code of Conduct](CODE_OF_CONDUCT.md).
-- Report security issues privately using the instructions in [SECURITY.md](SECURITY.md).
-- Submit focused pull requests using the [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
+Server commands, from `server`:
 
-New to the project? Look for issues marked “good first issue” or “help wanted,” or use the contribution help issue form to propose a small first change.
+```powershell
+npm run test:unit
+npm run test:integration
+npm run build
+```
 
----
+Client commands, from `client`:
 
-# ⭐ Support
+```powershell
+npm test
+npm run lint
+npm run build
+```
 
-If you find **CollabSpace** interesting, consider giving the repository a ⭐ on GitHub.
+Integration tests use a disposable local PostgreSQL database. The [testing guide](docs/testing.md) explains safe database setup and the optional Playwright smoke journey. GitHub Actions runs database migrations, server tests and build, client tests/lint/build, and the production image build.
 
----
+## ☁️ Deploy
 
-# 📌 Repository
+The repository includes Docker Compose support and a Render Blueprint for a limited demo deployment. Configure database and Redis URLs, persistent secrets, OAuth callbacks, and webhook URLs through the hosting provider. Review the [release operations](docs/release-operations.md) and [Render deployment](docs/render-deployment.md) guides before sharing a deployment; the demo topology has hosting limits and may sleep while idle.
 
-<div align="center">
+## 📚 Documentation
 
-<a href="https://github.com/piyusshhjangid/collabspace">
-  <img src="https://img.shields.io/badge/GitHub-CollabSpace-181717?style=for-the-badge&logo=github" />
-</a>
+| Guide | Covers |
+| --- | --- |
+| [GitHub collaboration](docs/github-platform-and-discovery.md) | Repository setup, contributor access, issue discovery, and webhook sync |
+| [Permissions](docs/permissions.md) | Workspace roles and repository-level isolation |
+| [Execution intelligence](docs/execution-intelligence.md) | Insights, scenarios, and recovery approvals |
+| [Delivery intelligence](docs/delivery-intelligence.md) | Evidence, forecasts, GitHub events, and grounded analysis |
+| [Knowledge and integrations](docs/knowledge-and-integrations.md) | Search, OAuth providers, and background sync |
+| [Realtime execution](docs/realtime-execution.md) | Workspace rooms, event ordering, and recovery after reconnect |
+| [Architecture decisions](docs/architecture-decisions.md) | Design decisions and tradeoffs |
+| [Scale and reliability](docs/scale-and-reliability.md) | Failure behavior, operational limits, and release checks |
+| [Testing](docs/testing.md) | Unit, API, browser, and manual integration checks |
+| [Release operations](docs/release-operations.md) | Docker and production checklist |
+| [Render deployment](docs/render-deployment.md) | Demo Blueprint setup and limits |
 
-<br><br>
+The Prisma schema and migrations in `server/prisma` are the source of truth for database structure. Documentation describes selected product workflows and may not list every API route.
 
-<a href="https://github.com/piyusshhjangid/collabspace/issues">
-  <img src="https://img.shields.io/badge/Issues-Report%20a%20problem-orange?style=flat-square&logo=github" />
-</a>
+## 🤝 Contributing
 
-<a href="https://github.com/piyusshhjangid/collabspace/pulls">
-  <img src="https://img.shields.io/badge/Pull%20Requests-Contribute-blue?style=flat-square&logo=github" />
-</a>
+Contributions, bug reports, and thoughtful feedback are welcome.
 
-</div>
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+2. Browse [open tasks and issues](https://github.com/piyusshhjangid/CollabSpace/issues) and check the acceptance criteria before starting larger work.
+3. Open a focused pull request with a clear summary and verification notes.
 
----
-
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=18&duration=3500&pause=1200&color=8B949E&center=true&vCenter=true&width=650&lines=Build.+Collaborate.+Ship.;Designed+for+modern+teams.;Powered+by+React%2C+TypeScript+%26+PostgreSQL." alt="Animated footer" />
-
-<br>
-
-Made with ❤️ by me using React, TypeScript, Node.js, Express, PostgreSQL and Prisma.
-
-</div>
+For security reports, follow [SECURITY.md](SECURITY.md). The project is licensed under the [MIT License](LICENSE).

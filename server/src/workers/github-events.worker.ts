@@ -6,6 +6,7 @@ import { redisUrl } from "../lib/redis.js";
 import { GITHUB_EVENTS_QUEUE } from "../queues/github-events.js";
 import { classifyGithubEvidence, reconcileWorkspaceTruth, reconcileTaskTruth } from "../services/execution-truth.service.js";
 import { syncGithubWebhookNative } from "../services/github-webhook-sync.service.js";
+import { scheduleRepoAtlasFromPush } from "../services/repo-atlas.service.js";
 
 type Obj = Record<string, unknown>;
 const obj = (value: unknown): Obj => value && typeof value === "object" && !Array.isArray(value) ? value as Obj : {};
@@ -18,6 +19,7 @@ async function processDelivery(deliveryId: string) {
   const integration = await prisma.github_integrations.findFirst({ where: { repository: delivery.repository, enabled: true } });
   const payload = obj(delivery.payload);
   const native = await syncGithubWebhookNative(delivery, payload);
+  if (delivery.event_type === "push" && native?.repositoryId) await scheduleRepoAtlasFromPush(native.repositoryId);
   if (!integration && !native) {
     await prisma.github_webhook_deliveries.update({ where: { delivery_id: deliveryId }, data: { status: "IGNORED", processed_at: new Date(), payload: {} } });
     return;

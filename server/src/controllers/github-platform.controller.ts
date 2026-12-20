@@ -7,7 +7,6 @@ import {
   createIssueComment,
   decideIssueClaim,
   getIssueDetail,
-  getRepositoryOverview as getRepositoryOverviewData,
   joinRepositoryByCode,
   getGithubOverview as getGithubOverviewData,
   getContributorProfile as getContributorProfileData,
@@ -59,10 +58,6 @@ export async function getConnectedGithubRepositories(req: Request, res: Response
 export async function postGithubRepository(req: Request, res: Response) {
   const result = await connectRepository(req.user!.id, req.workspace!.id, req.body.githubId);
   res.status(201).json(result);
-}
-
-export async function getGithubRepositoryOverview(req: Request, res: Response) {
-  res.json(await getRepositoryOverviewData(req.workspace!.id, req.user!.id, routeParam(req, "repositoryId")));
 }
 
 export async function deleteGithubRepository(req: Request, res: Response) {

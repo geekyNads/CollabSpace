@@ -27,7 +27,6 @@ import {
   getGithubIssues,
   getGithubOverview,
   getGithubPullRequests,
-  getGithubRepositoryOverview,
   getGithubRepositoryInviteCodes,
   getGithubRepositoryMembers,
   deleteGithubRepositoryInviteCode,
@@ -58,7 +57,6 @@ router.post("/github/notifications/read-all", requireAuth, postGithubNotificatio
 router.get(`${base}/overview`, requireAuth, workspaceContext, getGithubOverview);
 router.get(`${base}/repositories/available`, requireAuth, workspaceContext, getAvailableGithubRepositories);
 router.get(`${base}/repositories`, requireAuth, workspaceContext, getConnectedGithubRepositories);
-router.get(`${base}/repositories/:repositoryId/overview`, requireAuth, workspaceContext, getGithubRepositoryOverview);
 router.post(`${base}/repositories`, requireAuth, workspaceContext, requirePermission("CONNECT_GITHUB_REPOSITORY"), validateBody(ConnectGithubRepositorySchema), postGithubRepository);
 router.delete(`${base}/repositories/:repositoryId`, requireAuth, workspaceContext, requirePermission("CONNECT_GITHUB_REPOSITORY"), deleteGithubRepository);
 router.post(`${base}/repositories/:repositoryId/sync`, requireAuth, workspaceContext, requirePermission("CONNECT_GITHUB_REPOSITORY"), postGithubRepositorySync);

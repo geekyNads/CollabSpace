@@ -37,6 +37,7 @@ import knowledgeRouter from "./routes/knowledge.routes.js";
 import integrationRouter from "./routes/integration.routes.js";
 import githubPlatformRouter from "./routes/github-platform.routes.js";
 import githubDiscoveryRouter from "./routes/github-discovery.routes.js";
+import repoAtlasRouter from "./routes/repo-atlas.routes.js";
 
 const app = express();
 app.set("trust proxy", process.env.TRUST_PROXY === "true" ? 1 : false);
@@ -80,6 +81,7 @@ app.use("/api", knowledgeRouter);
 app.use("/api", integrationRouter);
 app.use("/api", githubPlatformRouter);
 app.use("/api", githubDiscoveryRouter);
+app.use("/api", repoAtlasRouter);
 app.use("/api/workspaces", workspaceRouter);
 app.use("/api/workspaces/:workspaceId/projects", projectRouter);
 app.use("/api/projects/:projectId/tasks", taskRouter)

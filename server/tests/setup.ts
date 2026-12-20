@@ -14,9 +14,9 @@ const databaseName = decodeURIComponent(
 
 if (![
   "localhost", "127.0.0.1", "::1",
-].includes(testUrl.hostname) || !["collabspace", "collabspace_test"].includes(databaseName)) {
+].includes(testUrl.hostname) || !["collabspace", "collabspace_test", "collabspace_repoatlas_test"].includes(databaseName)) {
   throw new Error(
-    "Refusing to run tests: expected a local DATABASE_URL or DATABASE_URL_TEST pointing to collabspace_test."
+    "Refusing to run tests: expected a local DATABASE_URL or DATABASE_URL_TEST pointing to an approved CollabSpace test database."
   );
 }
 
@@ -40,6 +40,8 @@ beforeEach(async () => {
     prisma.github_repository_contributors.deleteMany(),
     prisma.github_contributors.deleteMany(),
     prisma.github_repository_invite_codes.deleteMany(),
+    prisma.repo_atlas_jobs.deleteMany(),
+    prisma.repo_atlas_snapshots.deleteMany(),
     prisma.github_repository_members.deleteMany(),
     prisma.github_repositories.deleteMany(),
     prisma.github_app_installations.deleteMany(),

@@ -1,4 +1,4 @@
-# Execution model (Days 49–52)
+# Execution model
 
 ## Outcome hierarchy
 
