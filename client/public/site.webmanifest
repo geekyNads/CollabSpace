@@ -9,7 +9,7 @@
   "icons": [
     {
       "src": "/gitcollab-g-favicon.png",
-      "sizes": "any",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ]
