@@ -1,33 +1,171 @@
-import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import { FolderGit2, GitPullRequest, ListChecks, Radio, UsersRound } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Code2, FileCode2, GitBranch, ListChecks, Network, Search } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
-import { useWorkspace } from "../context/WorkspaceContext";
-import { getGithubOverview } from "../api/githubPlatform";
-import { GithubEmpty, StatePill } from "../components/github/GithubPageParts";
-import { button, dateTime, panel } from "../components/github/githubPageStyles";
+import { parseGithubInput, targetToAppPath } from "../lib/repoRoute";
+import { LogoWordmark } from "../components/Logo";
 
-const metricCards = [
-  { key: "openIssues", label: "Open tasks", icon: ListChecks, color: "bg-violet-50 text-violet-700", path: "/tasks" },
-  { key: "openPullRequests", label: "Open pull requests", icon: GitPullRequest, color: "bg-blue-50 text-blue-700", path: "/pull-requests" },
-  { key: "awaitingReview", label: "Awaiting review", icon: Radio, color: "bg-amber-50 text-amber-700", path: "/pull-requests" },
-  { key: "contributors", label: "Contributors", icon: UsersRound, color: "bg-emerald-50 text-emerald-700", path: "/contributors" },
-] as const;
+const EXAMPLES = [
+  { label: "facebook/react", owner: "facebook", repo: "react" },
+  { label: "vercel/next.js", owner: "vercel", repo: "next.js" },
+  { label: "microsoft/vscode", owner: "microsoft", repo: "vscode" },
+];
 
 export default function HomePage() {
-  const { user } = useAuth();
-  const { currentWorkspace } = useWorkspace();
-  const workspaceId = currentWorkspace?.id ?? "";
-  const overview = useQuery({ queryKey: ["github-overview", workspaceId], queryFn: () => getGithubOverview(workspaceId), enabled: Boolean(workspaceId) });
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-  const data = overview.data;
+  const navigate = useNavigate();
+  const { isAuthenticated, loginWithGithub } = useAuth();
+  const [input, setInput] = useState("");
+  const [error, setError] = useState("");
+  const [connecting, setConnecting] = useState(false);
 
-  return <div className="mx-auto max-w-7xl space-y-6 pb-8">
-    <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="mb-2 text-xs font-bold uppercase tracking-[.16em] text-violet-600">Open-source work</p><h1 className="text-3xl font-bold tracking-tight text-slate-950">{greeting}, {user?.name || "there"}</h1><p className="mt-1 text-sm text-slate-500">Your GitHub work, in one place.</p></div><Link className={button} to="/repositories"><FolderGit2 size={16}/>Manage repositories</Link></header>
-    {overview.isLoading ? <div className={`${panel} py-14 text-center text-sm text-slate-500`}>Loading repository data…</div> : overview.isError ? <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700">Couldn’t load GitHub data. Reconnect GitHub or refresh a repository, then try again.</div> : !data?.repositories.length ? <GithubEmpty title="Start with a GitHub repository" detail="Connect a repository to import its real tasks, pull requests, contributors, and activity. CollabSpace does not generate placeholder data." action={<Link className={button} to="/repositories">Connect repository</Link>} /> : <>
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{metricCards.map((metric) => { const Icon = metric.icon; return <Link key={metric.key} to={metric.path} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"><span className={`flex h-10 w-10 items-center justify-center rounded-xl ${metric.color}`}><Icon size={19}/></span><p className="mt-4 text-sm font-medium text-slate-500">{metric.label}</p><p className="mt-1 text-3xl font-bold text-slate-950">{data.metrics[metric.key]}</p></Link>; })}</section>
-      <section className="grid gap-5 xl:grid-cols-[1.05fr_.95fr]"><article className={panel}><div className="mb-4 flex items-center justify-between"><div><h2 className="font-semibold text-slate-900">Connected repositories</h2><p className="mt-1 text-xs text-slate-500">Sync status is based on the latest GitHub import.</p></div><Link className="text-xs font-semibold text-violet-700 hover:text-violet-900" to="/repositories">View all</Link></div><div className="space-y-2">{data.repositories.map((repository) => <Link key={repository.id} to="/repositories" className="flex items-center justify-between rounded-xl border border-slate-100 px-3 py-3 transition hover:bg-slate-50"><span className="font-medium text-slate-700">{repository.full_name}</span><StatePill value={repository.sync_state}/></Link>)}</div></article><article className={panel}><div className="mb-4 flex items-center justify-between"><div><h2 className="font-semibold text-slate-900">Recent activity</h2><p className="mt-1 text-xs text-slate-500">Delivered GitHub events.</p></div><Link className="text-xs font-semibold text-violet-700 hover:text-violet-900" to="/activity">View all</Link></div>{data.activity.length ? <div className="space-y-3">{data.activity.slice(0, 5).map((event) => <div key={event.id} className="flex gap-3"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-violet-500"/><div className="min-w-0"><p className="truncate text-sm font-medium text-slate-700">{event.title}</p><p className="mt-1 text-xs text-slate-400">{event.repositories.full_name} · {dateTime(event.occurred_at)}</p></div></div>)}</div> : <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">Repository activity appears after GitHub sends a webhook or you refresh a repository.</p>}</article></section>
-    </>}
-  </div>;
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const parsed = parseGithubInput(input);
+    if (!parsed) {
+      setError("Enter a valid public GitHub repository (e.g. facebook/react or https://github.com/vercel/next.js).");
+      return;
+    }
+    setError("");
+    navigate(targetToAppPath(parsed));
+  };
+
+  const handleConnect = async () => {
+    setConnecting(true);
+    try {
+      await loginWithGithub();
+    } catch {
+      // Handled via TopBar or Connect page
+    } finally {
+      setConnecting(false);
+    }
+  };
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-10 py-6 sm:py-12">
+      {/* Hero */}
+      <section className="relative overflow-hidden rounded-3xl border border-[#EAE7F2] bg-white p-7 shadow-sm shadow-[#17152B]/[0.03] sm:p-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gradient-to-br from-[#9333EA]/12 via-[#D946EF]/10 to-[#3B82F6]/12 blur-3xl"
+        />
+        <div className="relative">
+          <LogoWordmark size="lg" />
+          <h1 className="mt-6 max-w-3xl text-3xl font-bold tracking-tight text-[#17152B] sm:text-5xl sm:leading-[1.12]">
+            Understand repositories.{" "}
+            <span className="bg-gradient-to-r from-[#9333EA] via-[#D946EF] to-[#3B82F6] bg-clip-text text-transparent">
+              Discover opportunities.
+            </span>{" "}
+            Contribute better.
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-[#68677A]">
+            Explore any public GitHub repository’s Architecture and Context instantly without signing in—or connect GitHub for personalized Issues and Profile matching.
+          </p>
+
+          <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <label className="relative flex-1">
+              <span className="sr-only">GitHub repository URL or owner/repository</span>
+              <Search className="pointer-events-none absolute left-4 top-3.5 h-4 w-4 text-[#68677A]" />
+              <input
+                type="text"
+                value={input}
+                onChange={(event) => {
+                  setInput(event.target.value);
+                  if (error) setError("");
+                }}
+                placeholder="owner/repository or https://github.com/owner/repository"
+                aria-label="GitHub repository URL or owner/repository"
+                className="w-full rounded-xl border border-[#EAE7F2] bg-[#F8F7FC] py-3 pl-11 pr-4 text-sm text-[#17152B] outline-none transition placeholder:text-[#68677A]/70 focus:border-[#9333EA] focus:bg-white focus:ring-4 focus:ring-[#9333EA]/10"
+              />
+            </label>
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#9333EA] to-[#3B82F6] px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-[#9333EA]/20 transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#9333EA]/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40"
+            >
+              <span>Open Architecture</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </form>
+
+          {error && (
+            <p role="alert" className="mt-2.5 text-xs font-medium text-rose-600">
+              {error}
+            </p>
+          )}
+
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-[#68677A]">Try an example:</span>
+            {EXAMPLES.map((example) => (
+              <Link
+                key={example.label}
+                to={`/${example.owner}/${example.repo}`}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#EAE7F2] bg-[#F8F7FC] px-3 py-1.5 text-xs font-medium text-[#17152B] transition hover:border-[#9333EA]/40 hover:bg-white hover:text-[#9333EA]"
+              >
+                <GitBranch className="h-3 w-3 text-[#9333EA]" />
+                <code>{example.label}</code>
+              </Link>
+            ))}
+            <Link
+              to="/context"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-xl border border-[#EAE7F2] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#17152B] transition hover:border-[#9333EA]/40 hover:text-[#9333EA]"
+            >
+              <FileCode2 className="h-3.5 w-3.5 text-[#3B82F6]" />
+              <span>Lookup issue context</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Core experiences */}
+      <section className="grid gap-4 md:grid-cols-3">
+        <article className="rounded-2xl border border-[#EAE7F2] bg-white p-6 shadow-sm shadow-[#17152B]/[0.02] transition hover:border-[#9333EA]/30">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#9333EA]/10 text-[#9333EA]">
+            <Network className="h-5 w-5" />
+          </span>
+          <h2 className="mt-4 text-base font-semibold text-[#17152B]">Architecture</h2>
+          <p className="mt-1.5 text-xs leading-5 text-[#68677A]">
+            Explore commit-pinned module diagrams, entry points, and verified import relationships for any branch.
+          </p>
+        </article>
+
+        <article className="rounded-2xl border border-[#EAE7F2] bg-white p-6 shadow-sm shadow-[#17152B]/[0.02] transition hover:border-[#3B82F6]/30">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#3B82F6]/10 text-[#3B82F6]">
+            <FileCode2 className="h-5 w-5" />
+          </span>
+          <h2 className="mt-4 text-base font-semibold text-[#17152B]">Context</h2>
+          <p className="mt-1.5 text-xs leading-5 text-[#68677A]">
+            Open any public GitHub issue to inspect relevant modules, starting-point files, and clean text exports.
+          </p>
+          <Link to="/context" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#9333EA] hover:underline">
+            Open Context <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </article>
+
+        <article className="rounded-2xl border border-[#EAE7F2] bg-white p-6 shadow-sm shadow-[#17152B]/[0.02] transition hover:border-[#06B6D4]/30">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#06B6D4]/10 text-[#06B6D4]">
+            <ListChecks className="h-5 w-5" />
+          </span>
+          <h2 className="mt-4 text-base font-semibold text-[#17152B]">Issues &amp; Profile</h2>
+          <p className="mt-1.5 text-xs leading-5 text-[#68677A]">
+            Connect GitHub to generate your editable Profile and find Issues matched to your technologies and interests.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <Link to="/issues" className="inline-flex items-center gap-1 text-xs font-semibold text-[#9333EA] hover:underline">
+              Browse Issues <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            {!isAuthenticated && (
+              <button
+                type="button"
+                onClick={() => void handleConnect()}
+                disabled={connecting}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#17152B] hover:text-[#9333EA]"
+              >
+                <Code2 className="h-3.5 w-3.5" />
+                Connect GitHub
+              </button>
+            )}
+          </div>
+        </article>
+      </section>
+    </div>
+  );
 }

@@ -1,3 +1,4 @@
+import { z } from "zod";
 import {
   findProjectsByWorkspace,
   createProject,
@@ -6,7 +7,7 @@ import {
 } from "../repositories/project.repository.js";
 import { findWorkspaceMembership } from "../repositories/workspace.repository.js";
 import type { Project } from "../types/project.js";
-import { badRequest, forbidden } from "../lib/AppError.js";
+import { badRequest, forbidden, notFound } from "../lib/AppError.js";
 import { writeAuditLog } from "./audit.service.js";
 import { prisma } from "../db/prisma.js";
 
@@ -80,9 +81,16 @@ export async function deleteProjectService(
   workspaceId: string,
   userId: string,
 ) {
-  try {    const result = await deleteProject(
+  // PostgreSQL rejects malformed UUIDs with an error, but no project can have one.
+  if (!z.guid().safeParse(projectId).success) {
+    throw notFound("Project not found");
+  }
+
+  return prisma.$transaction(async (tx) => {
+    const result = await deleteProject(
       projectId,
       workspaceId,
+      tx,
     );
 
     await writeAuditLog({
@@ -92,12 +100,10 @@ export async function deleteProjectService(
       targetType: "PROJECT",
       targetId: projectId,
       metadata: {},
-    });
+    }, tx);
 
     return result;
-  } catch {
-    throw badRequest("Project not found");
-  }
+  });
 }
 
 export async function setProjectOutcomeService(projectId: string, workspaceId: string, outcomeId: string | null) {

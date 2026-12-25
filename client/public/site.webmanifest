@@ -1,0 +1,16 @@
+{
+  "name": "GitCollab",
+  "short_name": "GitCollab",
+  "description": "Understand repositories. Discover opportunities. Contribute better.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07081a",
+  "theme_color": "#07081a",
+  "icons": [
+    {
+      "src": "/gitcollab-g-favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

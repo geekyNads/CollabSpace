@@ -18,6 +18,7 @@ import { badRequest, forbidden } from "../lib/AppError.js";
 import type { Role } from "../types/role.js";
 import { canManageResource } from "../lib/resourceAuthorization.js";
 import { writeAuditLog } from "./audit.service.js";
+import { prisma } from "../db/prisma.js";
 
 async function verifyWorkspaceMember(
   workspaceId: string,
@@ -103,31 +104,32 @@ export async function createTaskService(
   };
 
   try {
-    const createdTask = await createTask(
-      task.projectId,
-      workspaceId,
-      task.title,
-      String(task.completed),
-      task.id,
-      status ?? (task.completed ? "DONE" : "TODO"),
-      userId,
-    );
+    return await prisma.$transaction(async (tx) => {
+      const createdTask = await createTask(
+        task.projectId,
+        workspaceId,
+        task.title,
+        String(task.completed),
+        task.id,
+        status ?? (task.completed ? "DONE" : "TODO"),
+        userId,
+        tx,
+      );
 
+      await writeAuditLog({
+        workspaceId,
+        actorId: userId,
+        action: "TASK_CREATED",
+        targetType: "TASK",
+        targetId: createdTask.id,
+        metadata: {
+          projectId: task.projectId,
+          title: task.title,
+        },
+      }, tx);
 
-    await writeAuditLog({
-      workspaceId,
-      actorId: userId,
-      action: "TASK_CREATED",
-      targetType: "TASK",
-      targetId: createdTask.id,
-      metadata: {
-        projectId: task.projectId,
-        title: task.title,
-      },
+      return createdTask;
     });
-
-
-    return createdTask;
   } catch (error) {
     if (
       error instanceof Error &&

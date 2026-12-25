@@ -79,9 +79,9 @@ app.use("/api", recoveryRouter);
 app.use("/api", agentRouter);
 app.use("/api", knowledgeRouter);
 app.use("/api", integrationRouter);
+app.use("/api", repoAtlasRouter);
 app.use("/api", githubPlatformRouter);
 app.use("/api", githubDiscoveryRouter);
-app.use("/api", repoAtlasRouter);
 app.use("/api/workspaces", workspaceRouter);
 app.use("/api/workspaces/:workspaceId/projects", projectRouter);
 app.use("/api/projects/:projectId/tasks", taskRouter)
