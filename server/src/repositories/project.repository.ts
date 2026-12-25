@@ -1,4 +1,6 @@
 import { prisma } from "../db/prisma.js";
+import type { Prisma } from "../generated/client.js";
+import { notFound } from "../lib/AppError.js";
 
 export async function findProjectByWorkspace(
   projectId: string,
@@ -67,8 +69,9 @@ export async function createProject(
 export async function deleteProject(
   projectId: string,
   workspaceId: string,
+  client: Prisma.TransactionClient = prisma,
 ) {
-  const deleted = await prisma.projects.deleteMany({
+  const deleted = await client.projects.deleteMany({
     where: {
       id: projectId,
       workspace_id: workspaceId,
@@ -76,7 +79,7 @@ export async function deleteProject(
   });
 
   if (deleted.count === 0) {
-    throw new Error("Project not found");
+    throw notFound("Project not found");
   }
 
   return {

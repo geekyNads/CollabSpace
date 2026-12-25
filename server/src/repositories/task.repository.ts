@@ -1,4 +1,5 @@
 import { prisma } from "../db/prisma.js";
+import type { Prisma } from "../generated/client.js";
 import { randomUUID } from "node:crypto";
 import {
   decodeTaskCursor,
@@ -90,8 +91,9 @@ export async function createTask(
   _id: string,
   status: "TODO" | "IN_PROGRESS" | "DONE" = "TODO",
   assignedTo?: string,
+  client: Prisma.TransactionClient = prisma,
 ) {
-  const project = await prisma.projects.findFirst({
+  const project = await client.projects.findFirst({
     where: {
       id: projectId,
       workspace_id: workspaceId,
@@ -107,7 +109,7 @@ export async function createTask(
 
   const taskId = randomUUID();
 
-  const task = await prisma.tasks.create({
+  const task = await client.tasks.create({
     data: {
       id: taskId,
       task_key: `CS-${taskId.replaceAll("-", "").slice(0, 12).toUpperCase()}`,

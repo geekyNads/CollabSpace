@@ -1,4 +1,5 @@
 import { prisma } from "../db/prisma.js";
+import type { Prisma } from "../generated/client.js";
 
 const SENSITIVE_KEY_PATTERN =
   /(password|passwd|token|secret|authorization|cookie|jwt|refresh|access|api[_-]?key|credential)/i;
@@ -46,12 +47,15 @@ export type AuditEntry = {
   metadata?: Record<string, unknown>;
 };
 
-export async function writeAuditLog(entry: AuditEntry) {
+export async function writeAuditLog(
+  entry: AuditEntry,
+  client: Prisma.TransactionClient = prisma,
+) {
   const metadata = sanitizeMetadataValue(
     entry.metadata ?? {},
   ) as object;
 
-  return prisma.audit_log.create({
+  return client.audit_log.create({
     data: {
       workspace_id: entry.workspaceId ?? null,
       actor_id: entry.actorId ?? null,
