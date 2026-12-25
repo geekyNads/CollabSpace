@@ -133,12 +133,11 @@ export function placeDiagramFlow(
         }
       }
     }
-    // Each route has its own horizontal lane. Use it as a fallback for
-    // labels on short connections so the label remains visible and readable.
     const fallback = anchors.get(edge.id) ?? { x: anchor.x - w / 2, y: anchor.y - h / 2, w, h };
     const reserved = [...anchors].filter(([id]) => id !== edge.id).map(([, box]) => box);
-    const box = candidates.find((candidate) =>
-      candidate.x >= 0 && candidate.x + candidate.w <= width && ![...occupied, ...reserved].some((other) => intersects(candidate, other))) ?? fallback;
+    const placedBox = candidates.find((candidate) =>
+      candidate.x >= 0 && candidate.x + candidate.w <= width && ![...occupied, ...reserved].some((other) => intersects(candidate, other)));
+    const box = placedBox ?? (![...occupied].some((other) => intersects(fallback, other)) ? fallback : null);
     if (box) occupied.push(box);
     return { id: edge.id, source: edge.source, target: edge.target, path: roundedPath(points), label,
       labelX: box ? box.x + w / 2 : -1, labelY: box ? box.y + h / 2 : -1 };
