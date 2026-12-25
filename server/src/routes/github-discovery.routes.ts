@@ -14,17 +14,14 @@ import {
 
 const router = Router();
 
-// All discovery endpoints require an authenticated user
-router.use(requireAuth);
-
-router.get("/github/discovery/issues", getDiscoveryIssues);
-router.get("/github/discovery/profile", getContributorProfile);
-router.put("/github/discovery/profile", putContributorProfile);
-router.post("/github/discovery/profile/sync", postContributorProfileSync);
-router.get("/github/discovery/issues/:owner/:repo/:number", getIssueDetail);
-router.get("/github/discovery/saved", getSavedIssues);
-router.post("/github/discovery/saved", postSaveIssue);
-router.delete("/github/discovery/saved/:issueKey", deleteSaveIssue);
-router.post("/github/discovery/feedback", postIssueFeedback);
+router.get("/github/discovery/issues", requireAuth, getDiscoveryIssues);
+router.get("/github/discovery/profile", requireAuth, getContributorProfile);
+router.put("/github/discovery/profile", requireAuth, putContributorProfile);
+router.post("/github/discovery/profile/sync", requireAuth, postContributorProfileSync);
+router.get("/github/discovery/issues/:owner/:repo/:number", requireAuth, getIssueDetail);
+router.get("/github/discovery/saved", requireAuth, getSavedIssues);
+router.post("/github/discovery/saved", requireAuth, postSaveIssue);
+router.delete("/github/discovery/saved/:issueKey", requireAuth, deleteSaveIssue);
+router.post("/github/discovery/feedback", requireAuth, postIssueFeedback);
 
 export default router;

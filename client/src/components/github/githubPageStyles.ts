@@ -1,7 +1,7 @@
-export const panel = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
-export const button = "inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50";
-export const secondaryButton = "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50";
-export const field = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-100";
+export const panel = "rounded-2xl border border-[#EAE7F2] bg-white p-5 shadow-sm shadow-[#17152B]/[0.02]";
+export const button = "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#9333EA] to-[#3B82F6] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#9333EA]/20 transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50";
+export const secondaryButton = "inline-flex items-center justify-center gap-2 rounded-xl border border-[#EAE7F2] bg-white px-3 py-2 text-sm font-semibold text-[#17152B] transition hover:border-[#9333EA]/30 hover:bg-[#F8F7FC] disabled:cursor-not-allowed disabled:opacity-50";
+export const field = "w-full rounded-xl border border-[#EAE7F2] bg-white px-3 py-2.5 text-sm text-[#17152B] outline-none transition placeholder:text-[#68677A]/70 focus:border-[#9333EA] focus:ring-2 focus:ring-[#9333EA]/15";
 
 export function dateTime(value?: string | null) {
   if (!value) return "—";

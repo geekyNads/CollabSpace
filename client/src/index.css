@@ -28,11 +28,34 @@
 }
 
 :root {
-  --cs-flow-grid: #cbd5e1;
+  --gc-bg: #F8F7FC;
+  --gc-card: #FFFFFF;
+  --gc-border: #EAE7F2;
+  --gc-text: #17152B;
+  --gc-muted: #68677A;
+  --gc-purple: #9333EA;
+  --gc-magenta: #D946EF;
+  --gc-blue: #3B82F6;
+  --gc-cyan: #06B6D4;
+  --cs-flow-grid: #EAE7F2;
   --cs-flow-link: #94a3b8;
-  --cs-flow-critical: #7c3aed;
+  --cs-flow-critical: #9333EA;
   --cs-flow-label-bg: #ffffff;
-  --cs-flow-label: #475569;
+  --cs-flow-label: #17152B;
+}
+
+body {
+  background-color: var(--gc-bg);
+  color: var(--gc-text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 html.dark {

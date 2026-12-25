@@ -1,11 +1,8 @@
 import {
-  Home,
+  FileCode2,
   ListChecks,
-  FolderGit2,
-  GitPullRequest,
-  UsersRound,
-  Radio,
   Network,
+  UserRound,
 } from "lucide-react";
 
 import type { LucideIcon } from "lucide-react";
@@ -17,11 +14,8 @@ export interface NavItem {
 }
 
 export const NavItems: NavItem[] = [
-  { label: "Overview", icon: Home, path: "/" },
-  { label: "Repositories", icon: FolderGit2, path: "/repositories" },
-  { label: "Codebase guide", icon: Network, path: "/codebase" },
-  { label: "Tasks", icon: ListChecks, path: "/tasks" },
-  { label: "Pull Requests", icon: GitPullRequest, path: "/pull-requests" },
-  { label: "Contributors", icon: UsersRound, path: "/contributors" },
-  { label: "Activity", icon: Radio, path: "/activity" },
+  { label: "Architecture", icon: Network, path: "/" },
+  { label: "Context", icon: FileCode2, path: "/context" },
+  { label: "Issues", icon: ListChecks, path: "/issues" },
+  { label: "Profile", icon: UserRound, path: "/profile" },
 ];

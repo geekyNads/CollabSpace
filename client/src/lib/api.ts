@@ -96,7 +96,8 @@ export async function apiFetch<T>(
   const isAuthRoute =
     path.startsWith("/auth/login") ||
     path.startsWith("/auth/register") ||
-    path.startsWith("/auth/refresh");
+    path.startsWith("/auth/refresh") ||
+    path.startsWith("/api/github/public/");
 
   if (response.status === 401 && !options._isRetry && !isAuthRoute) {
     const hasRefreshToken = Boolean(getRefreshToken());

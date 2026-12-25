@@ -15,14 +15,63 @@ export type RepoAtlasGraph = { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6; overview: s
   analysis?: { parserVersion: string; supportedLanguages: string[]; indexedFiles: number; unresolvedImports: Array<{ file: string; specifier: string }> } };
 export type RepoAtlasJob = { id: string; status: string; stage: string; error_message: string | null; commit_sha: string | null; created_at: string; finished_at: string | null };
 export type RepoAtlasSnapshot = { id: string; owner_login: string; repository_name: string; commit_sha: string; graph: RepoAtlasGraph; analysis_mode: string; created_at: string };
-export type RepoAtlasResponse = { repository: { id?: string; owner?: string; name?: string; fullName: string; defaultBranch: string | null }; snapshot: RepoAtlasSnapshot | null; job: RepoAtlasJob | null };
+export type RepoAtlasResponse = { repository: { id?: string; owner?: string; name?: string; fullName: string; defaultBranch: string | null; branch?: string }; snapshot: RepoAtlasSnapshot | null; job: RepoAtlasJob | null };
 
 const base = (workspaceId: string, repositoryId: string) => `/api/workspaces/${encodeURIComponent(workspaceId)}/github/repositories/${encodeURIComponent(repositoryId)}/architecture`;
 export const getRepoAtlas = (workspaceId: string, repositoryId: string) => apiFetch<RepoAtlasResponse>(base(workspaceId, repositoryId));
 export const generateRepoAtlas = (workspaceId: string, repositoryId: string) => apiFetch<{ job: RepoAtlasJob; reused: boolean }>(`${base(workspaceId, repositoryId)}/generate`, { method: "POST" });
-export const getPublicRepoAtlas = (owner: string, name: string) => apiFetch<RepoAtlasResponse>(`/api/github/public/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/architecture`);
-export const generatePublicRepoAtlas = (owner: string, name: string) => apiFetch<{ job: RepoAtlasJob; reused: boolean }>(`/api/github/public/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/architecture/generate`, { method: "POST" });
+export const getPublicRepoAtlas = (owner: string, name: string, branch?: string) => {
+  const qs = branch ? `?branch=${encodeURIComponent(branch)}` : "";
+  return apiFetch<RepoAtlasResponse>(`/api/github/public/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/architecture${qs}`);
+};
+export const generatePublicRepoAtlas = (owner: string, name: string, branch?: string) =>
+  apiFetch<{ job: RepoAtlasJob; reused: boolean }>(
+    `/api/github/public/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/architecture/generate`,
+    { method: "POST", ...(branch ? { body: JSON.stringify({ branch }) } : {}) },
+  );
 export type RepoAtlasCodeLink = { id?: string; module_id: string; file_path: string };
 export const getTaskCodeLinks = (workspaceId: string, repositoryId: string, issueNumber: number) => apiFetch<{ links: RepoAtlasCodeLink[] }>(`/api/workspaces/${encodeURIComponent(workspaceId)}/github/repositories/${encodeURIComponent(repositoryId)}/issues/${issueNumber}/code-links`).then((result) => result.links);
 export const saveTaskCodeLinks = (workspaceId: string, repositoryId: string, issueNumber: number, links: Array<{ moduleId: string; filePath: string }>) => apiFetch<{ links: RepoAtlasCodeLink[] }>(`/api/workspaces/${encodeURIComponent(workspaceId)}/github/repositories/${encodeURIComponent(repositoryId)}/issues/${issueNumber}/code-links`, { method: "PUT", body: JSON.stringify({ links }) }).then((result) => result.links);
 export const exportRepositoryContext = (workspaceId: string, repositoryId: string, paths: string[]) => apiFetch<{ repository: string; commit: string; totalBytes: number; files: Array<{ path: string; content: string }> }>(`/api/workspaces/${encodeURIComponent(workspaceId)}/github/repositories/${encodeURIComponent(repositoryId)}/architecture/export`, { method: "POST", body: JSON.stringify({ paths }) });
+
+export type PublicIssueContextResponse = {
+  repository: {
+    owner: string;
+    name: string;
+    fullName: string;
+    htmlUrl: string;
+    description: string | null;
+    language: string | null;
+    defaultBranch: string | null;
+  };
+  issue: {
+    number: number;
+    title: string;
+    body: string | null;
+    state: string;
+    htmlUrl: string;
+    labels: Array<{ name: string; color: string | null }>;
+    author: { login: string; avatarUrl: string | null } | null;
+    commentsCount: number;
+    createdAt: string;
+    updatedAt: string;
+  };
+  architecture: {
+    hasSnapshot: boolean;
+    commitSha: string | null;
+    overview: string | null;
+    suggestedModules: Array<{
+      moduleId: string;
+      label: string;
+      description: string;
+      matchedTerms: string[];
+      relevantFiles: string[];
+      score: number;
+    }>;
+  };
+};
+
+export const getPublicIssueContext = (owner: string, name: string, issueNumber: number) =>
+  apiFetch<PublicIssueContextResponse>(
+    `/api/github/public/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/issues/${issueNumber}`,
+  );
