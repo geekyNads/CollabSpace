@@ -6,7 +6,27 @@ import { listProjectEvidence, reconcileWorkspaceTruth } from "../services/execut
 import { getProjectDeliveryHealth } from "../services/delivery-health.service.js";
 
 export async function getHealth(req: Request, res: Response) {
-  res.json({ health: await getProjectDeliveryHealth(req.workspace!.id, routeParam(req, "projectId"), req.user!.id) });
+  const rawReferenceDate = req.query.referenceDate;
+  let referenceDate: Date | undefined;
+  if (rawReferenceDate !== undefined) {
+    if (typeof rawReferenceDate !== "string" || !rawReferenceDate.trim()) {
+      throw badRequest("Invalid referenceDate query parameter");
+    }
+    const parsed = new Date(rawReferenceDate.trim());
+    if (Number.isNaN(parsed.getTime())) {
+      throw badRequest("Invalid referenceDate query parameter");
+    }
+    referenceDate = parsed;
+  }
+
+  res.json({
+    health: await getProjectDeliveryHealth(
+      req.workspace!.id,
+      routeParam(req, "projectId"),
+      req.user!.id,
+      referenceDate ? { referenceDate } : undefined,
+    ),
+  });
 }
 
 export async function getTimeline(req: Request, res: Response) {
