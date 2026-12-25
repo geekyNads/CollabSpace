@@ -30,7 +30,7 @@ import {
   type DiscoveryTab,
   type SearchIssuesParams,
 } from "../api/githubDiscovery";
-import { Actor, GithubEmpty, PageHeader, StatePill } from "../components/github/GithubPageParts";
+import { Actor, GithubEmpty, LiveStatus, PageHeader, StatePill } from "../components/github/GithubPageParts";
 import { button, dateTime, field, panel, secondaryButton } from "../components/github/githubPageStyles";
 import { IssueCard } from "../components/github/IssueCard";
 import { IssueDetailDrawer } from "../components/github/IssueDetailDrawer";
@@ -244,7 +244,8 @@ export default function GithubTasksPage() {
         title="Issue Discovery & Tasks"
         detail="AI-matched GitHub issues tailored to your skills, experience, and learning goals across open source."
         action={
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
+            {currentTab === "workspace-tasks" && <LiveStatus />}
             <button
               onClick={() => setIsProfileModalOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2 text-xs font-semibold text-violet-800 hover:bg-violet-100 transition-colors shadow-2xs"

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Code2, ExternalLink } from "lucide-react";
+import { useWorkspace } from "../../context/WorkspaceContext";
 import { panel } from "./githubPageStyles";
 
 export function StatePill({ value }: { value: string }) {
@@ -16,6 +17,12 @@ export function Actor({ login, avatarUrl, profileUrl, compact = false }: { login
 
 export function GithubEmpty({ title, detail, action }: { title: string; detail: string; action?: ReactNode }) {
   return <div className={`${panel} flex min-h-64 flex-col items-center justify-center text-center`}><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500"><Code2 size={23} /></span><h2 className="mt-4 text-lg font-bold text-slate-900">{title}</h2><p className="mt-2 max-w-md text-sm leading-6 text-slate-500">{detail}</p>{action && <div className="mt-5">{action}</div>}</div>;
+}
+
+export function LiveStatus() {
+  const { realtimeStatus } = useWorkspace();
+  const live = realtimeStatus === "live";
+  return <span role="status" title={live ? "New repository activity appears automatically" : "Reload the page to see new activity"} className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500"><span className={`h-2 w-2 rounded-full ${live ? "bg-emerald-500" : "bg-amber-500"}`} />{live ? "Live" : realtimeStatus === "connecting" ? "Connecting…" : "Reconnecting…"}</span>;
 }
 
 export function PageHeader({ eyebrow, title, detail, action }: { eyebrow?: string; title: string; detail: string; action?: ReactNode }) {

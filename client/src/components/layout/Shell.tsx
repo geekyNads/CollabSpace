@@ -6,6 +6,7 @@ import { WorkspaceContext } from "../../context/WorkspaceContext";
 import type { Workspace } from "../../types/workspace";
 import { useWorkspaces } from "../../hooks/useWorkspaces";
 import { useWorkspaceRole } from "../../hooks/useWorkspaceRole";
+import { useWorkspaceRealtime } from "../../hooks/useWorkspaceRealtime";
 import {
   useAppDispatch,
   useAppSelector,
@@ -96,6 +97,8 @@ export default function Shell({ children }: ShellProps) {
   const { data: currentRole } = useWorkspaceRole(
     currentWorkspace?.id ?? null,
   );
+
+  const realtimeStatus = useWorkspaceRealtime(currentWorkspace?.id ?? null);
 
   const workspaceForUi = useMemo<Workspace | null>(() => {
     if (!currentWorkspace) {
@@ -232,6 +235,7 @@ export default function Shell({ children }: ShellProps) {
         currentWorkspace: workspaceForUi,
         setCurrentWorkspace,
         workspaces,
+        realtimeStatus,
       }}
     >
       {permissionMessage && (

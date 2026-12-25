@@ -1,12 +1,15 @@
 import "dotenv/config";
 import { Worker } from "bullmq";
 import { Redis } from "ioredis";
+import { Server } from "socket.io";
+import { createAdapter } from "@socket.io/redis-adapter";
 import { prisma } from "../db/prisma.js";
 import { redisUrl } from "../lib/redis.js";
 import { GITHUB_EVENTS_QUEUE } from "../queues/github-events.js";
 import { classifyGithubEvidence, reconcileWorkspaceTruth, reconcileTaskTruth } from "../services/execution-truth.service.js";
 import { syncGithubWebhookNative } from "../services/github-webhook-sync.service.js";
 import { scheduleRepoAtlasFromPush } from "../services/repo-atlas.service.js";
+import { publishExecutionEvent, setRealtimeServer } from "../realtime/server.js";
 
 type Obj = Record<string, unknown>;
 const obj = (value: unknown): Obj => value && typeof value === "object" && !Array.isArray(value) ? value as Obj : {};
@@ -76,6 +79,16 @@ const redis = redisUrl();
 if (!redis) throw new Error("REDIS_URL is required to run the GitHub webhook worker");
 const connection = new Redis(redis, { maxRetriesPerRequest: null });
 const worker = new Worker(GITHUB_EVENTS_QUEUE, async (job) => processDelivery(String(job.data.deliveryId)), { connection, concurrency: 5 });
+
+// Browsers connect to the API process, so this server only sends events to it through Redis.
+const publisher = connection.duplicate();
+const subscriber = connection.duplicate();
+const realtime = new Server();
+realtime.adapter(createAdapter(publisher, subscriber));
+setRealtimeServer(realtime);
+worker.on("completed", (_job, result) => {
+  if (result?.repositoryId) void publishExecutionEvent(result.workspaceId, "repository", "updated", result.repositoryId).catch(() => null);
+});
 worker.on("failed", async (job) => {
   if (!job?.data?.deliveryId) return;
   const attempts = job.attemptsMade;
@@ -102,6 +115,7 @@ console.log("GitHub event worker ready; truth reconciliation runs every 15 minut
 async function shutdown() {
   clearInterval(reconciliationTimer);
   await worker.close();
+  await Promise.all([publisher.quit(), subscriber.quit()]);
   await connection.quit();
   await prisma.$disconnect();
 }

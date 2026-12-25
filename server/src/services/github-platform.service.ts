@@ -4,6 +4,7 @@ import { badRequest, conflict, forbidden, notFound, serviceUnavailable } from ".
 import { writeAuditLog } from "./audit.service.js";
 import { githubJSON } from "./github-api.service.js";
 import { githubClosingIssueNumbers } from "../lib/github-links.js";
+import { publishExecutionEvent } from "../realtime/server.js";
 
 type GithubActor = { id?: number | null; login?: string | null; name?: string | null; avatar_url?: string | null; html_url?: string | null };
 type GithubRepository = { id: number; name: string; full_name: string; owner: GithubActor; description: string | null; default_branch: string | null; visibility?: string; private: boolean; html_url: string; permissions?: { push?: boolean; admin?: boolean; maintain?: boolean } };
@@ -286,6 +287,7 @@ export async function syncGithubRepository(userId: string, workspaceId: string, 
       });
     }
     const updated = await prisma.github_repositories.update({ where: { id: repository.id }, data: { sync_state: "READY", last_synced_at: new Date(), last_sync_error: null } });
+    await publishExecutionEvent(workspaceId, "repository", "updated", updated.id).catch(() => null);
     return { repositoryId: updated.id, issuesSynced: issues.length, pullRequestsSynced: pulls.length, contributorsSynced: contributors.length };
   } catch (error) {
     await prisma.github_repositories.update({ where: { id: repository.id }, data: { sync_state: "ERROR", last_sync_error: error instanceof Error ? error.message.slice(0, 120) : "SYNC_FAILED" } });
