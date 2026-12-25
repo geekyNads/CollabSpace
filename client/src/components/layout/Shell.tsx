@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Outlet, Navigate } from "react-router-dom";
-import SideBar from "./SideBar";
 import TopBar from "./TopBar";
 import PermissionNotice from "../PermissionNotice";
 import { WorkspaceContext } from "../../context/WorkspaceContext";
@@ -242,19 +241,15 @@ export default function Shell({ children }: ShellProps) {
         />
       )}
 
-      <div className="flex h-screen overflow-hidden">
-        <SideBar />
+      <div className="flex h-screen flex-col overflow-hidden">
+        <TopBar
+          isDarkMode={isDarkMode}
+          onToggleTheme={toggleTheme}
+        />
 
-        <div className="flex flex-1 flex-col">
-          <TopBar
-            isDarkMode={isDarkMode}
-            onToggleTheme={toggleTheme}
-          />
-
-          <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-[#f6f7fb] px-4 py-5 sm:px-6 sm:py-7">
-            {children ?? <Outlet />}
-          </main>
-        </div>
+        <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-[#f6f7fb] px-4 py-5 sm:px-6 sm:py-7">
+          {children ?? <Outlet />}
+        </main>
       </div>
     </WorkspaceContext.Provider>
   );
