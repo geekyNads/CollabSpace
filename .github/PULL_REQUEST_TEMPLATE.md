@@ -8,6 +8,9 @@ Closes #
 
 ## Verification
 
+- [ ] I was assigned to the linked issue before starting implementation.
+- [ ] I have no more than two open issues assigned to me.
+- [ ] I selected `develop` as the base branch (contributor PRs must not target `main`).
 - [ ] I ran the relevant checks and listed the results below.
 - [ ] I updated documentation or configuration instructions if needed.
 - [ ] I reviewed workspace authorization and tenant isolation for server-side changes.
