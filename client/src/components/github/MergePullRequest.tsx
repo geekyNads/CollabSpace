@@ -51,7 +51,7 @@ export default function MergePullRequest({
         onCancel={(event) => {
           if (merge.isPending) event.preventDefault();
         }}
-        className="m-auto w-[min(28rem,92vw)] rounded-2xl p-6 text-slate-900 shadow-xl backdrop:bg-slate-950/50"
+        className="m-auto w-[min(28rem,92vw)] rounded-2xl bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-950/50"
       >
         <h2 id={titleId} className="text-lg font-bold">
           Merge pull request #{pull.number}?

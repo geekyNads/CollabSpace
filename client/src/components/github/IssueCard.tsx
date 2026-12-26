@@ -52,13 +52,13 @@ export function IssueCard({
       case "BEST_MATCH":
         return { label: "Best Match", color: "bg-violet-600 text-white", icon: Award };
       case "GOOD_FIRST_ISSUE":
-        return { label: "Good First Issue", color: "bg-emerald-600 text-white", icon: CheckCircle2 };
+        return { label: "Good First Issue", color: "bg-emerald-700 text-white", icon: CheckCircle2 };
       case "BEGINNER_FRIENDLY":
-        return { label: "Beginner Friendly", color: "bg-teal-600 text-white", icon: Sparkles };
+        return { label: "Beginner Friendly", color: "bg-teal-700 text-white", icon: Sparkles };
       case "STRETCH_GOAL":
         return { label: "Stretch Goal", color: "bg-indigo-600 text-white", icon: Flame };
       case "LEARN_NEW":
-        return { label: "Learn Something New", color: "bg-amber-600 text-white", icon: BookOpen };
+        return { label: "Learn Something New", color: "bg-amber-700 text-white", icon: BookOpen };
       default:
         return { label: "Recommended", color: "bg-slate-700 text-white", icon: Sparkles };
     }
