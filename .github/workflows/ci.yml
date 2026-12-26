@@ -17,11 +17,11 @@ jobs:
         env:
           POSTGRES_USER: ci
           POSTGRES_PASSWORD: ci
-          POSTGRES_DB: collabspace_test
+          POSTGRES_DB: gitcollab_it_20261226_01
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U ci -d collabspace_test"
+          --health-cmd "pg_isready -U ci -d gitcollab_it_20261226_01"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -29,8 +29,8 @@ jobs:
       run:
         working-directory: server
     env:
-      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/collabspace_test
-      DATABASE_URL_TEST: postgresql://ci:ci@127.0.0.1:5432/collabspace_test
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/gitcollab_it_20261226_01
+      DATABASE_URL_TEST: postgresql://ci:ci@127.0.0.1:5432/gitcollab_it_20261226_01
       JWT_SECRET: ci-test-jwt-secret-that-is-long-enough
     steps:
       - uses: actions/checkout@v4
