@@ -3,6 +3,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Expand, ExternalLink, Minus, Plu
 import type { RepoAtlasDiagram as DiagramData } from "../../api/repoAtlas";
 import { buildDiagramLayout, FILE_HEIGHT, FILE_WIDTH } from "./diagram-layout";
 import { mappedFilePages } from "./mapped-file-pages";
+import { getNodeRoleStyle } from "./node-role-style";
 import "./repo-atlas-diagram.css";
 
 export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: DiagramData; sourceUrl: (path: string) => string }) {
@@ -220,20 +221,24 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
               </g>;
             })}
           </svg>
-          {layout.files.map(({ file, x, y, tone }) => <div key={file.id} className={"atlas-node-wrap atlas-tone-" + tone + (active === file.id ? " atlas-node-active" : "") + (active && !highlights.ids.has(file.id) ? " atlas-node-muted" : "")}
-            style={{ left: x, top: y, width: FILE_WIDTH, height: FILE_HEIGHT }}
-            onMouseEnter={() => setHovered(file.id)} onMouseLeave={() => setHovered("")}
-            onFocusCapture={() => setHovered(file.id)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHovered(""); }}>
-            <button className={"atlas-node" + (file.entryPoint ? " atlas-node-entry" : "")} aria-pressed={selected === file.id}
-              onClick={() => setSelected((current) => current === file.id ? "" : file.id)}>
-              <strong>{file.title}</strong><span>{file.path.split("/").at(-1)}</span>
-            </button>
-            <label className="atlas-node-pin" title="Keep connections highlighted">
-              <input type="checkbox" checked={pinned === file.id} aria-label={"Keep " + file.title + " highlighted"}
-                onChange={(event) => setPinned(event.target.checked ? file.id : "")}/>
-            </label>
-            <a className="atlas-node-source" href={sourceUrl(file.path)} target="_blank" rel="noreferrer" aria-label={"Open " + file.path + " on GitHub"} title={file.path}><ExternalLink size={13}/></a>
-          </div>)}
+          {layout.files.map(({ file, x, y, tone }) => {
+            const roleStyle = getNodeRoleStyle(file.entryPoint ? file.role ?? "entry" : file.role);
+            return <div key={file.id} className={"atlas-node-wrap atlas-tone-" + tone + (roleStyle ? " " + roleStyle.className : "") + (active === file.id ? " atlas-node-active" : "") + (active && !highlights.ids.has(file.id) ? " atlas-node-muted" : "")}
+              style={{ left: x, top: y, width: FILE_WIDTH, height: FILE_HEIGHT }}
+              onMouseEnter={() => setHovered(file.id)} onMouseLeave={() => setHovered("")}
+              onFocusCapture={() => setHovered(file.id)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHovered(""); }}>
+              <button className={"atlas-node" + (file.entryPoint ? " atlas-node-entry" : "")} aria-pressed={selected === file.id}
+                onClick={() => setSelected((current) => current === file.id ? "" : file.id)}>
+                <strong>{file.title}</strong>
+                <span className="atlas-node-meta"><span>{file.path.split("/").at(-1)}</span>{roleStyle && <span className="atlas-node-role">{roleStyle.label}</span>}</span>
+              </button>
+              <label className="atlas-node-pin" title="Keep connections highlighted">
+                <input type="checkbox" checked={pinned === file.id} aria-label={"Keep " + file.title + " highlighted"}
+                  onChange={(event) => setPinned(event.target.checked ? file.id : "")}/>
+              </label>
+              <a className="atlas-node-source" href={sourceUrl(file.path)} target="_blank" rel="noreferrer" aria-label={"Open " + file.path + " on GitHub"} title={file.path}><ExternalLink size={13}/></a>
+            </div>;
+          })}
         </div>
       </div>
     </div>
