@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { Navigate, useLocation, useSearchParams } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { useWorkspaces } from "../../hooks/useWorkspaces";
 import { Loader2 } from "lucide-react";
@@ -10,13 +10,12 @@ interface OnboardingRouteProps {
 
 /**
  * OnboardingRoute guard:
- * - Unauthenticated user -> /login
+ * - Unauthenticated user -> GitHub OAuth entry
  * - Authenticated user with existing workspaces (and no join token) -> / (Shell)
  * - Authenticated user with 0 workspaces (or accepting an invite) -> allow to /onboarding
  */
 export default function OnboardingRoute({ children }: OnboardingRouteProps) {
   const { isAuthenticated, isInitializing } = useAuth();
-  const location = useLocation();
   const [searchParams] = useSearchParams();
   const hasToken = Boolean(searchParams.get("token"));
   const { data: workspaces = [], isLoading } = useWorkspaces();
@@ -33,7 +32,7 @@ export default function OnboardingRoute({ children }: OnboardingRouteProps) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return <Navigate to="/" replace />;
   }
 
   // If user already belongs to workspaces and is not trying to accept an invitation token,

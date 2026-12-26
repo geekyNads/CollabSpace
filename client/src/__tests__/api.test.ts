@@ -47,13 +47,13 @@ describe("apiFetch client and interceptor", () => {
       ok: false,
       status: 400,
       headers: new Headers({ "content-type": "application/json" }),
-      json: async () => ({ message: "Email is already registered" }),
+      json: async () => ({ message: "GitHub authorization is unavailable" }),
     });
 
-    await expect(apiFetch("/auth/register")).rejects.toThrowError(ApiError);
-    await expect(apiFetch("/auth/register")).rejects.toMatchObject({
+    await expect(apiFetch("/auth/github/start")).rejects.toThrowError(ApiError);
+    await expect(apiFetch("/auth/github/start")).rejects.toMatchObject({
       status: 400,
-      message: "Email is already registered",
+      message: "GitHub authorization is unavailable",
     });
   });
 

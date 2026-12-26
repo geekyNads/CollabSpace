@@ -8,7 +8,7 @@ RepoAtlas creates a commit-pinned architecture map for a GitHub repository. It r
 2. The API checks repository membership for connected repositories and persists a job record.
 3. BullMQ sends the job to `repo-atlas-worker`.
 4. The worker calls only `api.github.com`, reads repository metadata, resolves the default branch to a commit SHA, downloads a bounded source archive, then runs deterministic analysis.
-5. The worker optionally asks Gemini to summarize the verified graph. Gemini may refine only the overview and existing module descriptions. Unknown module ids or invalid JSON fall back to the deterministic graph.
+5. When configured, the worker asks DeepSeek V4.1 Flash to summarize the verified graph. DeepSeek may refine only the overview and existing module descriptions. Unknown module ids or invalid JSON fall back to the deterministic graph.
 6. The graph snapshot and job state are persisted in PostgreSQL. Repeated analysis at the same commit reuses the cached snapshot when its schema version matches.
 
 ## Static analysis and bounds
@@ -21,9 +21,9 @@ Source links include the exact analyzed commit. Regenerate older snapshots to ob
 
 The Codebase Guide links repositories to overview, task, pull-request, contributor, activity and architecture views. Connected issue detail can persist selected module/file links in PostgreSQL. Context export retrieves explicitly selected connected-repository files at the analyzed commit; limits are 30 files, 32 KB per file, and 512 KB total. Secret-like paths, generated/dependency folders and non-text extensions are blocked. Private export requires a connected GitHub token and `INTEGRATION_ENCRYPTION_KEY`.
 
-## Optional Gemini summary
+## Optional DeepSeek summary
 
-Set `GEMINI_API_KEY` to enable enhancement. The worker sends compact node/edge data, bounded manifest excerpts and at most 6 KB of README text. It does not upload source files. Response JSON is schema-validated, module IDs are checked against the static graph, and the model cannot add paths, nodes or edges. Any timeout, provider error or validation failure keeps the static result and adds a warning. Gemini use may incur provider charges.
+Set `ARCHITECTURE_AI_API_KEY` on the server to enable enhancement. Architecture uses DeepSeek V4.1 Flash through `https://api.deepseek.com/chat/completions` with model ID `deepseek-flash`. The worker sends compact node/edge data, bounded manifest excerpts and at most 6 KB of README text. It does not upload source files. Response JSON is schema-validated, module IDs are checked against the static graph, and the model cannot add paths, nodes or edges. Invalid model output keeps the static result and adds a warning. Provider/network errors fail the job so the existing queue retries it; exhausted jobs can be retried from the UI. There is no Gemini fallback. DeepSeek API usage is billed according to its current pricing.
 
 ## Data and cache
 
@@ -53,7 +53,7 @@ Redis is required for RepoAtlas generation. Jobs retry transient failures up to 
 
 ## Configuration and commands
 
-`REDIS_URL` is required for generation. `GEMINI_API_KEY` and `GEMINI_MODEL` are optional; no additional RepoAtlas-specific secret is needed.
+`REDIS_URL` is required for generation. `ARCHITECTURE_AI_PROVIDER` defaults to `deepseek`, `ARCHITECTURE_AI_MODEL` defaults to `deepseek-flash`, and `ARCHITECTURE_AI_API_KEY` is the server-only DeepSeek secret. Keep `GEMINI_API_KEY` and `GEMINI_MODEL` for the separate AI analysis feature; neither is used by Architecture.
 
 ```powershell
 # Apply the versioned schema migration and generate Prisma types
@@ -72,7 +72,7 @@ The app Docker Compose profile includes `repo-atlas-worker`. Render's `start:dem
 
 ## Testing
 
-`server/tests/unit/repo-atlas.test.ts` covers filtering, framework recognition, local import resolution, aliases, cycles, grounded paths, Gemini response validation, and the deterministic fallback. The three fixture directories under `server/tests/fixtures/repo-atlas/` contain real sample files and expected module/edge/exclusion outputs. `server/tests/repo-atlas.test.ts` covers member access boundaries and public cached-snapshot reads. The Playwright journey mocks the generated diagram and requires login credentials plus `E2E_REPO_ATLAS_REPOSITORY_ID`.
+`server/tests/unit/repo-atlas.test.ts` covers filtering, framework recognition, local import resolution, aliases, cycles, grounded paths, DeepSeek model routing, response validation, and the deterministic fallback. The three fixture directories under `server/tests/fixtures/repo-atlas/` contain sample files and expected module/edge/exclusion outputs. `server/tests/repo-atlas.test.ts` covers member access boundaries and public cached-snapshot reads. The Playwright journey mocks the generated diagram and requires login credentials plus `E2E_REPO_ATLAS_REPOSITORY_ID`.
 
 Run the unit and API tests against the local isolated test database:
 

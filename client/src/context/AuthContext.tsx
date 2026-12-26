@@ -13,9 +13,9 @@ import {
   onSessionExpired,
   setSession,
 } from "../lib/authSession";
-import { login as loginApi, logout as logoutApi, register as registerApi } from "../api/auth";
+import { logout as logoutApi } from "../api/auth";
 import { runGithubOAuth } from "../lib/githubOAuth";
-import type { AuthUser, LoginPayload, RegisterPayload } from "../types/auth";
+import type { AuthUser } from "../types/auth";
 import { workspaceKeys } from "../hooks/useWorkspaces";
 import { projectKeys } from "../hooks/useProjects";
 import { taskKeys } from "../hooks/useTasks";
@@ -27,7 +27,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const user = useAppSelector((state) => state.auth.user);
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
-
   const performLocalLogout = useCallback(() => {
     clearSession();
     dispatch(clearCredentials());
@@ -50,16 +49,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [performLocalLogout]);
 
-  const login = useCallback(
-    async (payload: LoginPayload): Promise<AuthUser> => {
-      const result = await loginApi(payload);
-      setSession(result);
-      dispatch(setCredentials({ user: result.user }));
-      return result.user;
-    },
-    [dispatch],
-  );
-
   const loginWithGithub = useCallback(async (): Promise<AuthUser> => {
     const result = await runGithubOAuth("LOGIN");
     if (!result.session) throw new Error("GitHub sign-in did not return a session.");
@@ -68,13 +57,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return result.session.user;
   }, [dispatch]);
 
-  const register = useCallback(
-    async (payload: RegisterPayload): Promise<AuthUser> => {
-      const newUser = await registerApi(payload);
-      return newUser;
-    },
-    [],
-  );
+  const connectGithub = useCallback(async () => {
+    const result = await runGithubOAuth("LINK");
+    if (result.intent !== "LINK" || !result.connected) throw new Error("GitHub account connection did not complete.");
+  }, []);
 
   const logout = useCallback(async (): Promise<void> => {
     const refreshToken = getRefreshToken();
@@ -91,9 +77,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         isAuthenticated,
         isInitializing: false,
-        login,
         loginWithGithub,
-        register,
+        connectGithub,
         logout,
       }}
     >

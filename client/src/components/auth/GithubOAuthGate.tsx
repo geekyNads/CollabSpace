@@ -61,7 +61,7 @@ export default function GithubOAuthGate({ title, description, children }: Github
           className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#9333EA] to-[#3B82F6] px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-[#9333EA]/20 transition hover:-translate-y-0.5 hover:shadow-md disabled:opacity-50"
         >
           {connecting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Code2 className="h-4 w-4" />}
-          <span>Connect GitHub to continue</span>
+          <span>Continue with GitHub</span>
         </button>
 
         <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-[#68677A]">

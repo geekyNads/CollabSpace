@@ -1,9 +1,11 @@
 export class AppError extends Error {
   status: number;
+  code?: string;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, code?: string) {
     super(message);
     this.status = status;
+    if (code) this.code = code;
   }
 }
 export function badRequest(message: string) {
@@ -14,8 +16,8 @@ export function notFound(message: string) {
   return new AppError(message, 404);
 }
 
-export function conflict(message: string) {
-  return new AppError(message, 409);
+export function conflict(message: string, code?: string) {
+  return new AppError(message, 409, code);
 }
 
 export function serviceUnavailable(message: string) {

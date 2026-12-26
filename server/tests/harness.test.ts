@@ -7,6 +7,7 @@ describe("test harness", () => {
       SELECT current_database()
     `;
 
-    expect(result[0]?.current_database).toBe("collabspace_test");
+    const configuredDatabase = new URL(process.env.DATABASE_URL_TEST!).pathname.replace(/^\/+/, "");
+    expect(result[0]?.current_database).toBe(configuredDatabase);
   });
 });

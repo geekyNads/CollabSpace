@@ -135,7 +135,7 @@ export async function completeGithubAuthorization(code: string, rawState: string
   const verifiedPrimary = emailRecords.find((item) => item.primary && item.verified)?.email?.trim().toLowerCase();
   if (!verifiedPrimary) throw unauthorized("Add and verify a primary email in GitHub, then try again.");
   const emailOwner = await prisma.users.findUnique({ where: { email: verifiedPrimary } });
-  if (emailOwner) throw conflict("This email belongs to an existing CollabSpace account. Sign in to that account and connect GitHub from settings; accounts are never linked by email alone.");
+  if (emailOwner) throw conflict("An existing GitCollab account needs administrator-assisted resolution before GitHub can be connected. No account was linked.", "GITHUB_ACCOUNT_ADMIN_RESOLUTION_REQUIRED");
 
   const passwordHash = await bcrypt.hash(randomBytes(48).toString("base64url"), 12);
   const created = await prisma.users.create({

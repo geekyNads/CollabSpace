@@ -6,7 +6,6 @@ import PublicIssueContextPage from "./pages/PublicIssueContextPage";
 import ContextPage from "./pages/ContextPage";
 import IssuesPage from "./pages/IssuesPage";
 import ProfilePage from "./pages/ProfilePage";
-import ConnectGithubPage from "./pages/ConnectGithubPage";
 import { isReservedAppSegment, isValidGithubSegment } from "./lib/repoRoute";
 
 function PublicRepoRoute() {
@@ -48,8 +47,8 @@ const App = () => {
           {/* Personalized OAuth-gated experiences */}
           <Route path="/issues" element={<IssuesPage />} />
           <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/connect/github" element={<ConnectGithubPage />} />
-          <Route path="/auth/callback" element={<ConnectGithubPage />} />
+          <Route path="/connect/github" element={<Navigate to="/" replace />} />
+          <Route path="/auth/callback" element={<Navigate to="/" replace />} />
 
           {/* Compatibility redirects */}
           <Route path="/tasks" element={<Navigate to="/issues" replace />} />
@@ -62,8 +61,8 @@ const App = () => {
           <Route path="/contributors" element={<Navigate to="/" replace />} />
           <Route path="/contributors/*" element={<Navigate to="/" replace />} />
           <Route path="/activity" element={<Navigate to="/" replace />} />
-          <Route path="/login" element={<Navigate to="/connect/github" replace />} />
-          <Route path="/signup" element={<Navigate to="/connect/github" replace />} />
+          <Route path="/login" element={<Navigate to="/" replace />} />
+          <Route path="/signup" element={<Navigate to="/" replace />} />
           <Route path="/onboarding" element={<Navigate to="/" replace />} />
           <Route path="/workspaces" element={<Navigate to="/" replace />} />
           <Route path="/projects" element={<Navigate to="/" replace />} />

@@ -1,45 +1,5 @@
 import { apiFetch } from "../lib/api";
-import type {
-  AuthUser,
-  BackendApiResponse,
-  LoginPayload,
-  LoginResult,
-  RefreshResult,
-  RegisterPayload,
-} from "../types/auth";
-
-export async function register(payload: RegisterPayload): Promise<AuthUser> {
-  const response = await apiFetch<BackendApiResponse<AuthUser>>("/auth/register", {
-    method: "POST",
-    body: JSON.stringify({
-      name: payload.name.trim(),
-      email: payload.email.trim(),
-      password: payload.password,
-    }),
-  });
-
-  if (!response.data) {
-    throw new Error(response.message || "Registration failed");
-  }
-
-  return response.data;
-}
-
-export async function login(payload: LoginPayload): Promise<LoginResult> {
-  const response = await apiFetch<BackendApiResponse<LoginResult>>("/auth/login", {
-    method: "POST",
-    body: JSON.stringify({
-      email: payload.email.trim(),
-      password: payload.password,
-    }),
-  });
-
-  if (!response.data) {
-    throw new Error(response.message || "Login failed");
-  }
-
-  return response.data;
-}
+import type { BackendApiResponse, RefreshResult } from "../types/auth";
 
 export async function refreshSession(refreshToken: string): Promise<RefreshResult> {
   const response = await apiFetch<BackendApiResponse<RefreshResult>>("/auth/refresh", {
