@@ -31,6 +31,26 @@ export const LogoIcon: React.FC<{ size?: "sm" | "md" | "lg"; className?: string 
   );
 };
 
+export const MascotLogo: React.FC<{ size?: "sm" | "md" | "lg"; className?: string }> = ({
+  size = "sm",
+  className = "",
+}) => {
+  const sizes = {
+    sm: "h-8 w-8",
+    md: "h-10 w-10",
+    lg: "h-12 w-12",
+  };
+
+  return (
+    <img
+      src="/brand/gitcollab-mascot.png"
+      alt=""
+      aria-hidden="true"
+      className={`shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 ${sizes[size]} ${className}`}
+    />
+  );
+};
+
 export const LogoWordmark: React.FC<{ size?: "sm" | "md" | "lg"; className?: string }> = ({
   size = "md",
   className = "",
@@ -65,7 +85,7 @@ export const Logo: React.FC<LogoProps> = ({
       <div className={`group flex items-center gap-2.5 ${className}`}>
         <LogoIcon size={size} />
         {showText && (
-          <span className="text-[16px] font-bold tracking-tight text-[#17152B]">
+          <span className="text-[16px] font-bold tracking-tight text-[#21180F]">
             GitCollab
           </span>
         )}

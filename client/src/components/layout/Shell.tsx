@@ -21,14 +21,7 @@ interface ShellProps {
 export default function Shell({ children }: ShellProps) {
   const dispatch = useAppDispatch();
   const { logout } = useAuth();
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    try {
-      const savedTheme = localStorage.getItem("collabspace-theme");
-      return savedTheme ? savedTheme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    } catch {
-      return false;
-    }
-  });
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDarkMode);
@@ -168,7 +161,7 @@ export default function Shell({ children }: ShellProps) {
     return (
       <div className="flex h-screen items-center justify-center bg-zinc-50">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-purple-600" />
+          <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
           <p className="text-sm font-medium text-zinc-600">Loading repository access...</p>
         </div>
       </div>
@@ -215,7 +208,7 @@ export default function Shell({ children }: ShellProps) {
       return (
         <div className="flex h-screen items-center justify-center bg-zinc-50">
           <div className="flex flex-col items-center gap-3">
-            <Loader2 className="h-8 w-8 animate-spin text-purple-600" />
+            <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
             <p className="text-sm font-medium text-zinc-600">Preparing repository access...</p>
           </div>
         </div>
@@ -247,7 +240,7 @@ export default function Shell({ children }: ShellProps) {
           onToggleTheme={toggleTheme}
         />
 
-        <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-[#f6f7fb] px-4 py-5 sm:px-6 sm:py-7">
+        <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-[#fff9ed] px-4 py-5 sm:px-6 sm:py-7">
           {children ?? <Outlet />}
         </main>
       </div>

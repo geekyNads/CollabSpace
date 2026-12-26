@@ -31,24 +31,28 @@
 }
 
 :root {
-  --gc-bg: #F8F7FC;
+  --gc-bg: #FFF9ED;
   --gc-card: #FFFFFF;
-  --gc-border: #EAE7F2;
-  --gc-text: #17152B;
-  --gc-muted: #68677A;
-  --gc-purple: #9333EA;
-  --gc-magenta: #D946EF;
-  --gc-blue: #3B82F6;
-  --gc-cyan: #06B6D4;
-  --cs-flow-grid: #EAE7F2;
+  --gc-border: #F1DFBD;
+  --gc-text: #21180F;
+  --gc-muted: #6E6254;
+  --gc-orange: #C2410C;
+  --gc-coral: #F97316;
+  --gc-gold: #F2B600;
+  --gc-amber: #D97706;
+  --cs-flow-grid: #F1DFBD;
   --cs-flow-link: #94a3b8;
-  --cs-flow-critical: #9333EA;
+  --cs-flow-critical: #C2410C;
   --cs-flow-label-bg: #ffffff;
-  --cs-flow-label: #17152B;
+  --cs-flow-label: #21180F;
 }
 
 body {
   background-color: var(--gc-bg);
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(242 182 0 / 0.12), transparent 30rem),
+    radial-gradient(ellipse at 100% 8%, rgb(194 65 12 / 0.08), transparent 26rem);
+  background-attachment: fixed;
   color: var(--gc-text);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
@@ -73,9 +77,9 @@ html.dark {
   --cs-text-primary: #f3f6fc;
   --cs-text-secondary: #c3cede;
   --cs-text-muted: #93a2b6;
-  --cs-violet-wash: #251d3e;
-  --cs-violet-border: #4b3b73;
-  --cs-violet-text: #c4b2ff;
+  --cs-orange-wash: #3a2519;
+  --cs-orange-border: #714327;
+  --cs-orange-text: #ffd29d;
   --cs-blue-wash: #152a47;
   --cs-blue-border: #29456a;
   --cs-blue-text: #9bcaff;
@@ -88,8 +92,8 @@ html.dark {
   --cs-red-wash: #3b2029;
   --cs-red-border: #713b49;
   --cs-red-text: #ffa1b0;
-  --cs-primary-button: #684bd4;
-  --cs-primary-button-hover: #775be5;
+  --cs-primary-button: #c2410c;
+  --cs-primary-button-hover: #ea580c;
   --cs-shadow: rgb(0 0 0 / 0.28);
   --cs-ring-offset: #0b1120;
   --cs-flow-grid: #25324a;
@@ -106,7 +110,7 @@ html.dark body {
 }
 
 html.dark main,
-html.dark [class~="bg-[#f6f7fb]"] {
+html.dark [class~="bg-[#fff9ed]"] {
   background-color: var(--cs-canvas);
 }
 
@@ -170,16 +174,24 @@ html.dark [class~="bg-violet-100"],
 html.dark [class~="bg-violet-300"],
 html.dark [class~="bg-purple-50"],
 html.dark [class~="bg-purple-100"],
-html.dark [class~="bg-purple-300"] {
-  background-color: var(--cs-violet-wash);
+html.dark [class~="bg-purple-300"],
+html.dark [class~="bg-orange-50"],
+html.dark [class~="bg-orange-50/60"],
+html.dark [class~="bg-orange-50/70"],
+html.dark [class~="bg-orange-100"],
+html.dark [class~="bg-orange-300"],
+html.dark [class~="bg-amber-50"],
+html.dark [class~="bg-amber-100"],
+html.dark [class~="bg-amber-300"] {
+  background-color: var(--cs-orange-wash);
 }
 
-html.dark [class~="from-violet-50"] {
-  --tw-gradient-from: var(--cs-violet-wash);
+html.dark [class~="from-orange-50"] {
+  --tw-gradient-from: var(--cs-orange-wash);
 }
 
-html.dark [class~="to-purple-50"] {
-  --tw-gradient-to: var(--cs-violet-wash);
+html.dark [class~="to-orange-50"] {
+  --tw-gradient-to: var(--cs-orange-wash);
 }
 
 html.dark [class~="bg-blue-50/70"],
@@ -237,8 +249,12 @@ html.dark [class~="border-purple-200"],
 html.dark [class~="border-violet-100"],
 html.dark [class~="border-violet-200"],
 html.dark [class~="border-violet-300"],
-html.dark [class~="border-violet-400"] {
-  border-color: var(--cs-violet-border);
+html.dark [class~="border-violet-400"],
+html.dark [class~="border-orange-100"],
+html.dark [class~="border-orange-200"],
+html.dark [class~="border-orange-300"],
+html.dark [class~="border-orange-400"] {
+  border-color: var(--cs-orange-border);
 }
 
 html.dark [class~="border-blue-100"],
@@ -310,8 +326,15 @@ html.dark [class~="text-violet-600"],
 html.dark [class~="text-violet-600/90"],
 html.dark [class~="text-violet-500"],
 html.dark [class~="text-purple-700"],
-html.dark [class~="text-purple-600"] {
-  color: var(--cs-violet-text);
+html.dark [class~="text-purple-600"],
+html.dark [class~="text-orange-950"],
+html.dark [class~="text-orange-900"],
+html.dark [class~="text-orange-800"],
+html.dark [class~="text-orange-800/90"],
+html.dark [class~="text-orange-500"],
+html.dark [class~="text-amber-700"],
+html.dark [class~="text-amber-600"] {
+  color: var(--cs-orange-text);
 }
 
 html.dark [class~="text-blue-950"],
@@ -372,8 +395,11 @@ html.dark [class~="hover:bg-zinc-200"]:hover {
 html.dark [class~="hover:bg-violet-200"]:hover,
 html.dark [class~="hover:bg-violet-50"]:hover,
 html.dark [class~="hover:bg-violet-100"]:hover,
-html.dark [class~="hover:bg-purple-100"]:hover {
-  background-color: #302751;
+html.dark [class~="hover:bg-purple-100"]:hover,
+html.dark [class~="hover:bg-orange-50"]:hover,
+html.dark [class~="hover:bg-orange-100"]:hover,
+html.dark [class~="hover:bg-amber-100"]:hover {
+  background-color: #4a2d1b;
 }
 
 html.dark [class~="hover:bg-red-50"]:hover,
@@ -420,18 +446,18 @@ html.dark [class~="hover:border-violet-300"]:hover {
 }
 
 html.dark [class~="ring-white"],
-html.dark [class~="ring-violet-100"],
-html.dark [class~="ring-violet-200"] {
+html.dark [class~="ring-orange-100"],
+html.dark [class~="ring-orange-200"] {
   --tw-ring-color: #32415b;
 }
 
-html.dark [class~="ring-violet-400"] {
-  --tw-ring-color: #8b73da;
+html.dark [class~="ring-orange-400"] {
+  --tw-ring-color: #fb923c;
 }
 
-html.dark [class~="focus:ring-violet-100"]:focus,
-html.dark [class~="focus:ring-violet-200"]:focus {
-  --tw-ring-color: #48366e;
+html.dark [class~="focus:ring-orange-100"]:focus,
+html.dark [class~="focus:ring-orange-200"]:focus {
+  --tw-ring-color: #6f3d1e;
 }
 
 html.dark input:not([type="checkbox"]):not([type="radio"]),
@@ -489,7 +515,7 @@ html.dark .shadow-2xl {
 
 html.dark .theme-toggle-thumb {
   background-color: #f8fafc;
-  color: #6d28d9;
+  color: #c2410c;
 }
 
 /* React Flow ships a few inline light colors, so theme its graph controls and labels here. */

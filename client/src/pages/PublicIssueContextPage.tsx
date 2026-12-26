@@ -25,7 +25,7 @@ export default function PublicIssueContextPage() {
   if (query.isLoading) {
     return (
       <div className="mx-auto flex max-w-3xl flex-col items-center justify-center py-20 text-center">
-        <Loader2 className="h-7 w-7 animate-spin text-violet-600" />
+        <Loader2 className="h-7 w-7 animate-spin text-orange-800" />
         <p className="mt-3 text-sm text-slate-500">Loading issue context…</p>
       </div>
     );
@@ -54,7 +54,7 @@ export default function PublicIssueContextPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link to={repoPath} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-violet-700 dark:text-slate-300">
+        <Link to={repoPath} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-orange-800 dark:text-slate-300">
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to {repository.fullName} Architecture</span>
         </Link>
@@ -70,7 +70,7 @@ export default function PublicIssueContextPage() {
             href={issue.htmlUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-violet-600"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-orange-700"
           >
             <span>View on GitHub</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -114,7 +114,7 @@ export default function PublicIssueContextPage() {
       {/* Architecture Context */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center gap-2">
-          <FileCode2 className="h-5 w-5 text-violet-600" />
+          <FileCode2 className="h-5 w-5 text-orange-800" />
           <h2 className="text-lg font-semibold text-slate-950 dark:text-white">Code Context</h2>
         </div>
 
@@ -125,7 +125,7 @@ export default function PublicIssueContextPage() {
             </p>
             <Link
               to={repoPath}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-violet-600"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-orange-700"
             >
               <Network className="h-3.5 w-3.5" />
               Generate Architecture first
@@ -136,14 +136,14 @@ export default function PublicIssueContextPage() {
             <p className="text-sm text-slate-700 dark:text-slate-300">
               No reliable file or module mapping was found from the current Architecture snapshot ({architecture.commitSha?.slice(0, 7)}). Explore the full repository Architecture to locate starting points manually.
             </p>
-            <Link to={repoPath} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-violet-700 hover:underline dark:text-violet-400">
+            <Link to={repoPath} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-orange-800 hover:underline dark:text-orange-400">
               Open Architecture
             </Link>
           </div>
         ) : (
           <div className="mt-4 space-y-4">
             <p className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-              <Info className="h-3.5 w-3.5 text-violet-600" />
+              <Info className="h-3.5 w-3.5 text-orange-800" />
               Suggested starting points below are heuristic matches against commit{" "}
               <code>{architecture.commitSha?.slice(0, 7)}</code> and should be verified manually.
             </p>
@@ -164,7 +164,7 @@ export default function PublicIssueContextPage() {
                         href={`${repository.htmlUrl}/blob/${encodeURIComponent(architecture.commitSha || "HEAD")}/${filePath}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 hover:bg-violet-50 hover:text-violet-700 dark:bg-slate-950 dark:text-slate-300"
+                        className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 hover:bg-orange-50 hover:text-orange-800 dark:bg-slate-950 dark:text-slate-300"
                       >
                         <code className="truncate">{filePath}</code>
                         <ExternalLink className="h-3 w-3 shrink-0" />

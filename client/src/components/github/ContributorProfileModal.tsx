@@ -132,7 +132,7 @@ function ContributorProfileModalContent({ onClose }: { onClose: () => void }) {
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-800">
               <Sparkles size={18} />
             </div>
             <div>
@@ -167,7 +167,7 @@ function ContributorProfileModalContent({ onClose }: { onClose: () => void }) {
             disabled={syncMutation.isPending}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs"
           >
-            <RefreshCw size={13} className={syncMutation.isPending ? "animate-spin text-violet-600" : ""} />
+            <RefreshCw size={13} className={syncMutation.isPending ? "animate-spin text-orange-800" : ""} />
             <span>{syncMutation.isPending ? "Analyzing GitHub..." : "Re-sync from GitHub"}</span>
           </button>
         </div>
@@ -181,7 +181,7 @@ function ContributorProfileModalContent({ onClose }: { onClose: () => void }) {
 
         {isLoading ? (
           <div className="py-12 text-center text-slate-500">
-            <Loader2 size={24} className="animate-spin mx-auto text-violet-600 mb-2" />
+            <Loader2 size={24} className="animate-spin mx-auto text-orange-800 mb-2" />
             <p className="text-xs">Loading contributor profile...</p>
           </div>
         ) : (
@@ -189,7 +189,7 @@ function ContributorProfileModalContent({ onClose }: { onClose: () => void }) {
             {/* Preferred Difficulty */}
             <div>
               <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-                <Award size={14} className="text-violet-600" />
+                <Award size={14} className="text-orange-800" />
                 Target Contribution Difficulty
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -204,7 +204,7 @@ function ContributorProfileModalContent({ onClose }: { onClose: () => void }) {
                     onClick={() => setDraftExperienceLevel(tier.id)}
                     className={`rounded-2xl p-3 text-left border transition-all ${
                       experienceLevel === tier.id
-                        ? "border-violet-600 bg-violet-50/60 ring-1 ring-violet-600 shadow-xs"
+                        ? "border-orange-700 bg-orange-50/60 ring-1 ring-orange-600 shadow-xs"
                         : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/50"
                     }`}
                   >
@@ -218,20 +218,20 @@ function ContributorProfileModalContent({ onClose }: { onClose: () => void }) {
             {/* Known Technologies */}
             <div>
               <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-                <Layers size={14} className="text-violet-600" />
+                <Layers size={14} className="text-orange-800" />
                 Known Technologies & Languages
               </label>
               <div className="flex flex-wrap gap-1.5 mb-2.5">
                 {technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="inline-flex items-center gap-1 rounded-full bg-violet-100 text-violet-800 px-3 py-1 text-xs font-semibold"
+                    className="inline-flex items-center gap-1 rounded-full bg-orange-100 text-orange-800 px-3 py-1 text-xs font-semibold"
                   >
                     {tech}
                     <button
                       type="button"
                       onClick={() => handleRemoveTech(tech)}
-                      className="hover:text-violet-950 p-0.5"
+                      className="hover:text-orange-950 p-0.5"
                     >
                       <X size={12} />
                     </button>
@@ -247,7 +247,7 @@ function ContributorProfileModalContent({ onClose }: { onClose: () => void }) {
                   onChange={(e) => setNewTech(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddTech(newTech))}
                   placeholder="Add technology (e.g. Next.js, Rust)..."
-                  className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-violet-500 focus:outline-none"
+                  className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-orange-700 focus:outline-none"
                 />
                 <button
                   type="button"
@@ -277,7 +277,7 @@ function ContributorProfileModalContent({ onClose }: { onClose: () => void }) {
             {/* Learning Goals */}
             <div>
               <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-                <BookOpen size={14} className="text-violet-600" />
+                <BookOpen size={14} className="text-orange-800" />
                 Areas or Technologies You Want to Learn
               </label>
               <div className="flex flex-wrap gap-1.5 mb-2.5">
@@ -305,7 +305,7 @@ function ContributorProfileModalContent({ onClose }: { onClose: () => void }) {
                   onChange={(e) => setNewGoal(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleAddGoal(newGoal))}
                   placeholder="e.g. WebAssembly, Distributed Systems, Go..."
-                  className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-violet-500 focus:outline-none"
+                  className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-orange-700 focus:outline-none"
                 />
                 <button
                   type="button"
@@ -370,7 +370,7 @@ function ContributorProfileModalContent({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={() => updateMutation.mutate()}
             disabled={updateMutation.isPending}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-5 py-2 text-xs font-semibold text-white hover:bg-violet-700 shadow-xs transition-all active:scale-95 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-700 px-5 py-2 text-xs font-semibold text-white hover:bg-orange-800 shadow-xs transition-all active:scale-95 disabled:opacity-50"
           >
             {updateMutation.isPending ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
             <span>Save Profile</span>

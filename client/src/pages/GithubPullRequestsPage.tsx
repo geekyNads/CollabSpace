@@ -45,7 +45,7 @@ export default function GithubPullRequestsPage() {
       {notice && (
         <div
           role="status"
-          className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm text-violet-800"
+          className="rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-orange-800"
         >
           {notice}
         </div>
@@ -112,7 +112,7 @@ export default function GithubPullRequestsPage() {
                         href={pull.html_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-semibold text-slate-800 hover:text-violet-700"
+                        className="font-semibold text-slate-800 hover:text-orange-800"
                       >
                         #{pull.number} {pull.title}
                       </a>

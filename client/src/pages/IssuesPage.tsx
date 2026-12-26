@@ -13,7 +13,7 @@ export default function IssuesPage() {
       <Suspense
         fallback={
           <div className="py-16 text-center text-sm text-slate-500">
-            <Loader2 className="mx-auto h-6 w-6 animate-spin text-violet-600" />
+            <Loader2 className="mx-auto h-6 w-6 animate-spin text-orange-800" />
             <p className="mt-2">Loading Issues…</p>
           </div>
         }
