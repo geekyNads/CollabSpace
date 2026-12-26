@@ -8,6 +8,9 @@ import { getConnectedGithubRepositories, getGithubPullRequests } from "../api/gi
 import { Actor, GithubEmpty, PageHeader, StatePill } from "../components/github/GithubPageParts";
 import { button, dateTime, field, panel } from "../components/github/githubPageStyles";
 
+import { useGithubFeed } from "../hooks/useGithubFeed";
+import { LoadMore } from "../components/github/GithubFeed";
+
 export default function GithubPullRequestsPage() {
   const { currentWorkspace } = useWorkspace();
   const workspaceId = currentWorkspace?.id ?? "";
@@ -24,16 +27,14 @@ export default function GithubPullRequestsPage() {
     repositories.data?.some(
       (repository) => repository.id === id && (repository.role === "MAINTAINER" || repository.can_manage_settings),
     ) ?? false;
-  const pulls = useQuery({
-    queryKey: ["github-pull-requests", workspaceId, repositoryId, state, search],
-    queryFn: () =>
-      getGithubPullRequests(workspaceId, {
-        repositoryId: repositoryId || undefined,
-        state,
-        search: search || undefined,
-      }),
-    enabled: Boolean(workspaceId),
-  });
+  const pulls = useGithubFeed("github-pull-requests", workspaceId, { repositoryId, state }, search, (page, term) =>
+    getGithubPullRequests(workspaceId, {
+      repositoryId: repositoryId || undefined,
+      state,
+      search: term || undefined,
+      page,
+    }),
+  );
   return (
     <div className="mx-auto max-w-7xl space-y-6 pb-8">
       <PageHeader
@@ -151,6 +152,7 @@ export default function GithubPullRequestsPage() {
           )}
         </section>
       )}
+      {repositories.data?.length ? <LoadMore query={pulls} filtering={pulls.filtering} /> : null}
     </div>
   );
 }
