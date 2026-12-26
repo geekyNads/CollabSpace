@@ -65,7 +65,7 @@ export const Logo: React.FC<LogoProps> = ({
       <div className={`group flex items-center gap-2.5 ${className}`}>
         <LogoIcon size={size} />
         {showText && (
-          <span className="text-[16px] font-bold tracking-tight text-[#17152B]">
+          <span className="text-[16px] font-bold tracking-tight text-[#21180F]">
             GitCollab
           </span>
         )}

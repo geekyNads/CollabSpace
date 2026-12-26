@@ -247,9 +247,9 @@ export default function GithubTasksPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsProfileModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2 text-xs font-semibold text-violet-800 hover:bg-violet-100 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-2 text-xs font-semibold text-orange-800 hover:bg-orange-100 transition-colors shadow-2xs"
             >
-              <Sparkles size={14} className="text-violet-600" />
+              <Sparkles size={14} className="text-orange-800" />
               <span>AI Contributor Profile</span>
             </button>
 
@@ -270,12 +270,12 @@ export default function GithubTasksPage() {
       {notice && (
         <div
           role="status"
-          className="flex items-center justify-between rounded-2xl border border-violet-200 bg-violet-50/80 px-4 py-3 text-xs text-violet-900 font-medium animate-in fade-in"
+          className="flex items-center justify-between rounded-2xl border border-orange-200 bg-orange-50/80 px-4 py-3 text-xs text-orange-900 font-medium animate-in fade-in"
         >
           <span>{notice}</span>
           <button
             onClick={() => setNotice("")}
-            className="text-violet-600 hover:text-violet-900 font-bold ml-2"
+            className="text-orange-800 hover:text-orange-900 font-bold ml-2"
           >
             ×
           </button>
@@ -452,7 +452,7 @@ export default function GithubTasksPage() {
                             <StatePill value={task.state} />
                             <Link
                               to={`/tasks/${task.id}`}
-                              className="font-semibold text-slate-800 hover:text-violet-700"
+                              className="font-semibold text-slate-800 hover:text-orange-800"
                             >
                               #{task.number} {task.title}
                             </Link>
@@ -460,7 +460,7 @@ export default function GithubTasksPage() {
                               href={task.html_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-slate-400 hover:text-violet-700"
+                              className="text-slate-400 hover:text-orange-800"
                               aria-label={`Open task #${task.number} on GitHub`}
                             >
                               <ExternalLink size={13} />
@@ -538,7 +538,7 @@ export default function GithubTasksPage() {
                     <div className="h-4 w-20 bg-slate-100 rounded-full" />
                   </div>
                   <div className="h-5 w-4/5 bg-slate-100 rounded" />
-                  <div className="h-16 w-full bg-violet-50/50 rounded-xl" />
+                  <div className="h-16 w-full bg-orange-50/50 rounded-xl" />
                   <div className="flex gap-2">
                     <div className="h-4 w-16 bg-slate-100 rounded" />
                     <div className="h-4 w-16 bg-slate-100 rounded" />

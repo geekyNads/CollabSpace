@@ -1,7 +1,7 @@
 .atlas-page {
-  --atlas-page-ink: #17152b;
-  --atlas-page-muted: #68677a;
-  --atlas-page-line: #eae7f2;
+  --atlas-page-ink: #21180f;
+  --atlas-page-muted: #6e6254;
+  --atlas-page-line: #f1dfbd;
   --atlas-page-key: #ffffff;
   max-width: 1440px;
   margin: 0 auto;
@@ -9,7 +9,7 @@
   color: var(--atlas-page-ink);
   border: 1px solid var(--atlas-page-line);
   border-radius: 20px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8f7fc 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #fff9ed 100%);
   box-shadow: 0 2px 12px rgb(23 21 43 / 4%);
 }
 .atlas-page-header, .atlas-page-actions, .atlas-search-row, .atlas-related {
@@ -43,9 +43,9 @@
   text-decoration: none;
   transition: border-color .15s, background .15s, transform .15s, box-shadow .15s;
 }
-.atlas-action:hover { background: #f8f7fc; border-color: #d6ccef; transform: translateY(-1px); }
+.atlas-action:hover { background: #fff9ed; border-color: #d6ccef; transform: translateY(-1px); }
 .atlas-action:disabled { opacity: .6; cursor: wait; }
-.atlas-primary { background: linear-gradient(135deg, #9333ea, #3b82f6); border-color: transparent; color: #ffffff; box-shadow: 0 2px 8px rgb(147 51 234 / 22%); }
+.atlas-primary { background: linear-gradient(135deg, #c2410c, #f2b600); border-color: transparent; color: #ffffff; box-shadow: 0 2px 8px rgb(147 51 234 / 22%); }
 .atlas-primary:hover { background: linear-gradient(135deg, #7e22ce, #2563eb); color: #ffffff; }
 .atlas-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 190px; padding: 5px; border: 1px solid var(--atlas-page-line); border-radius: 14px; background: var(--atlas-page-key); box-shadow: 0 10px 25px rgb(54 31 83 / 18%); }
 .atlas-menu button { width: 100%; justify-content: flex-start; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; }

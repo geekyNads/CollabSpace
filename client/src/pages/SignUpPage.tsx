@@ -204,7 +204,7 @@ export default function SignUpPage() {
                 }}
                 disabled={isSubmitting}
                 placeholder="Alex Rivera"
-                className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
+                className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-orange-700 focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
                   nameError
                     ? "border-red-400 focus:border-red-500"
                     : "border-zinc-300"
@@ -239,7 +239,7 @@ export default function SignUpPage() {
                 }}
                 disabled={isSubmitting}
                 placeholder="alex@company.com"
-                className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
+                className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-orange-700 focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
                   emailError
                     ? "border-red-400 focus:border-red-500"
                     : "border-zinc-300"
@@ -275,7 +275,7 @@ export default function SignUpPage() {
                   }}
                   disabled={isSubmitting}
                   placeholder="Min. 8 characters"
-                  className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 pr-11 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
+                  className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 pr-11 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-orange-700 focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
                     passwordError
                       ? "border-red-400 focus:border-red-500"
                       : "border-zinc-300"
@@ -325,7 +325,7 @@ export default function SignUpPage() {
                   }}
                   disabled={isSubmitting}
                   placeholder="Re-enter password"
-                  className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 pr-11 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
+                  className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 pr-11 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-orange-700 focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
                     confirmPasswordError
                       ? "border-red-400 focus:border-red-500"
                       : "border-zinc-300"
@@ -368,7 +368,7 @@ export default function SignUpPage() {
                     if (termsError) setTermsError("");
                   }}
                   disabled={isSubmitting}
-                  className="mt-0.5 h-4 w-4 rounded border-zinc-300 text-purple-600 focus:ring-purple-500/20"
+                  className="mt-0.5 h-4 w-4 rounded border-zinc-300 text-amber-600 focus:ring-amber-500/20"
                 />
                 <span className="text-xs text-zinc-600 leading-relaxed">
                   I agree to the CollabSpace Terms of Service and Privacy Policy.
@@ -384,7 +384,7 @@ export default function SignUpPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-purple-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-purple-300 mt-2"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-amber-300 mt-2"
             >
               {isSubmitting ? (
                 <>
@@ -401,7 +401,7 @@ export default function SignUpPage() {
             Already have an account?{" "}
             <Link
               to="/login"
-              className="font-semibold text-purple-600 hover:text-purple-700 hover:underline"
+              className="font-semibold text-amber-600 hover:text-amber-700 hover:underline"
             >
               Sign in
             </Link>

@@ -30,9 +30,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const Icon = project.icon;
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-300 hover:shadow-xl">
+    <article className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-xl">
       <div className="flex items-start justify-between">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br from-violet-100 to-purple-200 text-violet-700">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br from-orange-100 to-amber-200 text-orange-800">
           <Icon size={24} />
         </div>
         <Badge color={statusColors[project.status]}>
@@ -62,7 +62,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <Link
           to={`/tasks?projectId=${encodeURIComponent(project.id)}`}
           aria-label={`Open ${project.name}`}
-          className="mt-5 flex w-full items-center justify-between rounded-lg bg-zinc-100 px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-violet-600 hover:text-white"
+          className="mt-5 flex w-full items-center justify-between rounded-lg bg-zinc-100 px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-orange-800 hover:text-white"
         >
           Open Project
           <ArrowRight

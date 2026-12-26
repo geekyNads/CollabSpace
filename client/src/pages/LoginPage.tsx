@@ -216,7 +216,7 @@ export default function LoginPage() {
                 }}
                 disabled={isSubmitting}
                 placeholder="name@company.com"
-                className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
+                className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-orange-700 focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
                   emailError
                     ? "border-red-400 focus:border-red-500"
                     : "border-zinc-300"
@@ -252,7 +252,7 @@ export default function LoginPage() {
                   }}
                   disabled={isSubmitting}
                   placeholder="••••••••"
-                  className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 pr-11 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
+                  className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 pr-11 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-orange-700 focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
                     passwordError
                       ? "border-red-400 focus:border-red-500"
                       : "border-zinc-300"
@@ -286,7 +286,7 @@ export default function LoginPage() {
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
                   disabled={isSubmitting}
-                  className="h-4 w-4 rounded border-zinc-300 text-purple-600 focus:ring-purple-500/20"
+                  className="h-4 w-4 rounded border-zinc-300 text-amber-600 focus:ring-amber-500/20"
                 />
                 <span className="text-xs text-zinc-600 font-medium">Remember my email</span>
               </label>
@@ -295,7 +295,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-purple-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-purple-300"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-amber-300"
             >
               {isSubmitting ? (
                 <>
@@ -313,7 +313,7 @@ export default function LoginPage() {
             <Link
               to="/signup"
               state={{ from: (location.state as { from?: { pathname?: string; search?: string } })?.from }}
-              className="font-semibold text-purple-600 hover:text-purple-700 hover:underline"
+              className="font-semibold text-amber-600 hover:text-amber-700 hover:underline"
             >
               Create account
             </Link>

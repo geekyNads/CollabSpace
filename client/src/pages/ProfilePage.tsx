@@ -64,7 +64,7 @@ function ProfileEditor() {
   if (isLoading) {
     return (
       <div className="py-16 text-center text-sm text-slate-500">
-        <Loader2 className="mx-auto h-6 w-6 animate-spin text-violet-600" />
+        <Loader2 className="mx-auto h-6 w-6 animate-spin text-orange-800" />
         <p className="mt-2">Loading your developer Profile…</p>
       </div>
     );
@@ -102,7 +102,7 @@ function ProfileEditor() {
         </button>
       </header>
 
-      <p className="flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-xs text-violet-800 dark:border-violet-900 dark:bg-violet-950/50 dark:text-violet-200">
+      <p className="flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-xs text-orange-800 dark:border-orange-900 dark:bg-orange-950/50 dark:text-orange-200">
         <Sparkles className="h-4 w-4 shrink-0" />
         <span>
           Skills below are inferred from public GitHub metadata ({profile?.githubUsername ? `@${profile.githubUsername}` : "connected account"}) and represent contribution interests, not verified certifications.
@@ -122,7 +122,7 @@ function ProfileEditor() {
                   onClick={() => toggleTech(tech)}
                   className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                     active
-                      ? "border-violet-500 bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-200"
+                      ? "border-orange-500 bg-orange-50 text-orange-800 dark:bg-orange-950 dark:text-orange-200"
                       : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
                   }`}
                 >
@@ -144,7 +144,7 @@ function ProfileEditor() {
                 }
               }}
               placeholder="Add another technology…"
-              className="w-full max-w-xs rounded-xl border border-slate-200 px-3 py-2 text-xs outline-none focus:border-violet-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="w-full max-w-xs rounded-xl border border-slate-200 px-3 py-2 text-xs outline-none focus:border-orange-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
             <button
               type="button"
@@ -166,7 +166,7 @@ function ProfileEditor() {
                 onClick={() => setDraftLevel(level)}
                 className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                   experienceLevel === level
-                    ? "border-violet-500 bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-200"
+                    ? "border-orange-500 bg-orange-50 text-orange-800 dark:bg-orange-950 dark:text-orange-200"
                     : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
                 }`}
               >
@@ -188,7 +188,7 @@ function ProfileEditor() {
             type="button"
             onClick={() => updateMutation.mutate()}
             disabled={updateMutation.isPending}
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50 dark:bg-violet-600"
+            className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50 dark:bg-orange-700"
           >
             {updateMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
             Save Profile
