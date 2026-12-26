@@ -16,6 +16,7 @@ export default function HomePage() {
   const { isAuthenticated, loginWithGithub } = useAuth();
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
+  const [authError, setAuthError] = useState("");
   const [connecting, setConnecting] = useState(false);
 
   const handleSubmit = (event: FormEvent) => {
@@ -31,10 +32,11 @@ export default function HomePage() {
 
   const handleConnect = async () => {
     setConnecting(true);
+    setAuthError("");
     try {
       await loginWithGithub();
-    } catch {
-      // Handled via TopBar or Connect page
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : "GitHub sign-in could not be completed.");
     } finally {
       setConnecting(false);
     }
@@ -160,10 +162,11 @@ export default function HomePage() {
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[#17152B] hover:text-[#9333EA]"
               >
                 <Code2 className="h-3.5 w-3.5" />
-                Connect GitHub
+                Continue with GitHub
               </button>
             )}
           </div>
+          {authError && <p role="alert" className="mt-3 text-xs text-rose-700">{authError}</p>}
         </article>
       </section>
     </div>

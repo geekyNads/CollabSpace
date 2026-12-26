@@ -5,17 +5,6 @@ export interface AuthUser {
   createdAt?: string;
 }
 
-export interface RegisterPayload {
-  name: string;
-  email: string;
-  password: string;
-}
-
-export interface LoginPayload {
-  email: string;
-  password: string;
-}
-
 export interface LoginResult {
   accessToken: string;
   refreshToken: string;

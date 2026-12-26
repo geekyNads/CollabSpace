@@ -94,8 +94,6 @@ export async function apiFetch<T>(
 
   // Handle 401 Unauthorized for authenticated endpoints
   const isAuthRoute =
-    path.startsWith("/auth/login") ||
-    path.startsWith("/auth/register") ||
     path.startsWith("/auth/refresh") ||
     path.startsWith("/api/github/public/");
 

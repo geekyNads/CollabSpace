@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { Code2, Loader2, LogOut, Menu, User, X } from "lucide-react";
+import { Code2, Link2, Loader2, LogOut, Menu, User, X } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { NavItems } from "../../types/navigation";
 import { LogoIcon } from "../Logo";
@@ -11,7 +11,7 @@ interface TopBarProps {
 }
 
 const TopBar: React.FC<TopBarProps> = () => {
-  const { user, isAuthenticated, loginWithGithub, logout } = useAuth();
+  const { user, isAuthenticated, loginWithGithub, connectGithub, logout } = useAuth();
   const [accountOpen, setAccountOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [connecting, setConnecting] = useState(false);
@@ -44,7 +44,8 @@ const TopBar: React.FC<TopBarProps> = () => {
     setConnecting(true);
     setAuthError("");
     try {
-      await loginWithGithub();
+      if (isAuthenticated) await connectGithub();
+      else await loginWithGithub();
     } catch (error) {
       setAuthError(error instanceof Error ? error.message : "Could not connect GitHub.");
     } finally {
@@ -138,6 +139,15 @@ const TopBar: React.FC<TopBarProps> = () => {
                   )}
                   <button
                     type="button"
+                    onClick={() => { setAccountOpen(false); void handleConnectGithub(); }}
+                    disabled={connecting}
+                    className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-[#68677A] transition hover:bg-violet-50 hover:text-violet-700 disabled:opacity-50"
+                  >
+                    {connecting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Link2 className="h-3.5 w-3.5" />}
+                    <span>Continue with GitHub</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={handleLogout}
                     className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-[#68677A] transition hover:bg-rose-50 hover:text-rose-700"
                   >
@@ -155,7 +165,7 @@ const TopBar: React.FC<TopBarProps> = () => {
               className="inline-flex h-9 items-center gap-2 rounded-xl bg-gradient-to-r from-[#9333EA] to-[#3B82F6] px-4 text-xs font-semibold text-white shadow-sm shadow-[#9333EA]/20 transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#9333EA]/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9333EA]/40 disabled:opacity-50"
             >
               {connecting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Code2 className="h-3.5 w-3.5" />}
-              <span>Connect GitHub</span>
+              <span>Continue with GitHub</span>
             </button>
           )}
         </div>

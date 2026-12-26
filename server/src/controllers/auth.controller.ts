@@ -1,49 +1,11 @@
 import type { RequestHandler } from "express";
+import type { ApiResponse } from "../types/apiResponse.js";
 import {
-  registerUser,
-  loginUser,
   refreshAccessToken,
   logoutUser,
 } from "../services/auth.service.js";
-import type { ApiResponse } from "../types/apiResponse.js";
-import type { RegisterBody, LoginBody } from "../schemas/auth.schema.js";
 import type { RefreshTokenBody } from "../schemas/auth.schema.js";
 import { createGithubAuthorizationUrl, completeGithubAuthorization, disconnectGithubAccount, getLinkedGithubAccount } from "../services/github-oauth.service.js";
-
-export const register: RequestHandler<{}, any, RegisterBody> = async (
-  req,
-  res,
-) => {
-  const { name, email, password } = req.body;
-
-  const user = await registerUser(name, email, password);
-
-  const response: ApiResponse<typeof user> = {
-    success: true,
-    message: "User registered successfully",
-    data: user,
-  };
-
-  res.status(201).json(response);
-};
-
-export const login: RequestHandler<
-  {},
-  any,
-  LoginBody
-> = async (req, res) => {
-  const { email, password } = req.body;
-
-  const result = await loginUser(email, password);
-
-  const response: ApiResponse<typeof result> = {
-    success: true,
-    message: "Login successful",
-    data: result,
-  };
-
-  res.json(response);
-};
 
 export const refresh: RequestHandler<
   {},
@@ -107,7 +69,11 @@ export const githubAuthorizationCallback: RequestHandler = async (req, res) => {
       const result = await completeGithubAuthorization(code, state);
       payload = { type: "COLLABSPACE_GITHUB_OAUTH_RESULT", ...result };
     } catch (error) {
-      payload = { type: "COLLABSPACE_GITHUB_OAUTH_RESULT", error: error instanceof Error ? error.message : "GitHub authorization failed." };
+      payload = {
+        type: "COLLABSPACE_GITHUB_OAUTH_RESULT",
+        error: error instanceof Error ? error.message : "GitHub authorization failed.",
+        ...(error && typeof error === "object" && "code" in error && typeof error.code === "string" ? { code: error.code } : {}),
+      };
     }
   }
   res.setHeader("Content-Security-Policy", "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");

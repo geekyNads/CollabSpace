@@ -1,10 +1,12 @@
 import "dotenv/config";
 import { beforeEach, afterAll } from "vitest";
+import { isIP } from "node:net";
 
-const developmentUrl = process.env.DATABASE_URL_TEST ?? process.env.DATABASE_URL;
+const integrationDatabaseName = "gitcollab_it_20261226_01";
+const developmentUrl = process.env.DATABASE_URL_TEST;
 
 if (!developmentUrl) {
-  throw new Error("DATABASE_URL is missing.");
+  throw new Error("DATABASE_URL_TEST is required for database-backed tests; refusing to fall back to DATABASE_URL.");
 }
 
 const testUrl = new URL(developmentUrl);
@@ -14,19 +16,45 @@ const databaseName = decodeURIComponent(
 
 if (![
   "localhost", "127.0.0.1", "::1",
-].includes(testUrl.hostname) || !["collabspace", "collabspace_test", "collabspace_repoatlas_test"].includes(databaseName)) {
+].includes(testUrl.hostname) || databaseName !== integrationDatabaseName) {
   throw new Error(
-    "Refusing to run tests: expected a local DATABASE_URL or DATABASE_URL_TEST pointing to an approved CollabSpace test database."
+    `Refusing to run tests: DATABASE_URL_TEST must point to local database ${integrationDatabaseName}.`
   );
 }
-
-if (databaseName === "collabspace") testUrl.pathname = "/collabspace_test";
 
 process.env.DATABASE_URL_TEST = testUrl.toString();
 process.env.DATABASE_URL = testUrl.toString();
 process.env.JWT_SECRET ??= "test-jwt-secret-with-sufficient-length";
 
 const { prisma } = await import("../src/db/prisma.js");
+
+const connectionIdentity = await prisma.$queryRaw<Array<{
+  database_name: string;
+  server_address: string | null;
+  client_address: string | null;
+}>>`
+  SELECT
+    current_database() AS database_name,
+    host(inet_server_addr()) AS server_address,
+    host(inet_client_addr()) AS client_address
+`;
+const identity = connectionIdentity[0];
+const isLoopbackAddress = (address: string | null | undefined) => {
+  if (!address) return false;
+  if (isIP(address) === 4) return address.startsWith("127.");
+  return isIP(address) === 6 && address.toLowerCase() === "::1";
+};
+
+if (
+  identity?.database_name !== integrationDatabaseName ||
+  !isLoopbackAddress(identity.server_address) ||
+  !isLoopbackAddress(identity.client_address)
+) {
+  await prisma.$disconnect();
+  throw new Error(
+    `Refusing integration tests: PostgreSQL identity check failed (database=${identity?.database_name ?? "unknown"}, server=${identity?.server_address ?? "unknown"}, client=${identity?.client_address ?? "unknown"}). Expected ${integrationDatabaseName} over TCP loopback.`,
+  );
+}
 
 beforeEach(async () => {
   await prisma.$transaction([
@@ -56,7 +84,7 @@ beforeEach(async () => {
     prisma.projects.deleteMany(),
     prisma.workspaces.deleteMany(),
     prisma.users.deleteMany(),
-  ]);
+  ], { maxWait: 30_000, timeout: 30_000 });
 });
 
 afterAll(async () => {
