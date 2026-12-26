@@ -46,6 +46,10 @@
 
 body {
   background-color: var(--gc-bg);
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(242 182 0 / 0.12), transparent 30rem),
+    radial-gradient(ellipse at 100% 8%, rgb(194 65 12 / 0.08), transparent 26rem);
+  background-attachment: fixed;
   color: var(--gc-text);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;

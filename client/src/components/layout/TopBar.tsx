@@ -3,7 +3,8 @@ import { NavLink } from "react-router-dom";
 import { Code2, Loader2, LogOut, Menu, User, X } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { NavItems } from "../../types/navigation";
-import { LogoWordmark } from "../Logo";
+import { MascotLogo } from "../Logo";
+
 
 interface TopBarProps {
   isDarkMode?: boolean;
@@ -80,7 +81,8 @@ const TopBar: React.FC<TopBarProps> = () => {
             className="group flex items-center gap-2.5 rounded-xl py-1 pr-1.5 transition hover:opacity-90"
             aria-label="GitCollab home"
           >
-            <LogoWordmark size="sm" />
+            <MascotLogo size="sm" />
+            <span className="text-base font-extrabold tracking-tight text-[#21180F]">Git<span className="bg-gradient-to-r from-[#C2410C] to-[#F2B600] bg-clip-text text-transparent">Collab</span></span>
           </NavLink>
         </div>
 

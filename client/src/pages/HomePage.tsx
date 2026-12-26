@@ -43,18 +43,13 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-10 py-6 sm:py-12">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#F1DFBD] bg-white p-7 shadow-sm shadow-[#21180F]/[0.03] sm:p-12">
+      <section className="relative overflow-hidden rounded-3xl border border-[#F1DFBD] bg-gradient-to-br from-white via-[#FFFDF8] to-[#FFF1D5] p-7 shadow-lg shadow-[#C2410C]/[0.06] sm:p-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gradient-to-br from-[#C2410C]/12 via-[#F97316]/10 to-[#F2B600]/12 blur-3xl"
         />
-        <img
-          src="/brand/gitcollab-mascot.png"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 right-5 hidden h-32 w-32 object-contain xl:block"
-        />
-        <div className="relative">
+        <div className="relative grid items-center gap-6 xl:grid-cols-[minmax(0,1fr)_160px]">
+        <div className="min-w-0">
           <LogoWordmark size="lg" />
           <h1 className="mt-6 max-w-3xl text-3xl font-bold tracking-tight text-[#21180F] sm:text-5xl sm:leading-[1.12]">
             Understand repositories.{" "}
@@ -118,6 +113,12 @@ export default function HomePage() {
               <span>Lookup issue context</span>
             </Link>
           </div>
+        </div>
+          <img
+            src="/brand/gitcollab-mascot.png"
+            alt="GitCollab cat mascot"
+            className="hidden w-40 object-contain drop-shadow-sm xl:block"
+          />
         </div>
       </section>
 
