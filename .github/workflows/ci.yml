@@ -11,20 +11,6 @@ permissions:
 jobs:
   server:
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_USER: ci
-          POSTGRES_PASSWORD: ci
-          POSTGRES_DB: gitcollab_it_20261226_01
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U ci -d gitcollab_it_20261226_01"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     defaults:
       run:
         working-directory: server
@@ -39,6 +25,21 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: server/package-lock.json
+      - name: Start isolated PostgreSQL on loopback
+        run: |
+          docker run --detach --rm --name gitcollab-ci-postgres --network host \
+            --env POSTGRES_USER=ci \
+            --env POSTGRES_PASSWORD=ci \
+            --env POSTGRES_DB=gitcollab_it_20261226_01 \
+            postgres:16-alpine postgres -c listen_addresses=127.0.0.1
+          for attempt in $(seq 1 30); do
+            if docker exec gitcollab-ci-postgres pg_isready -U ci -d gitcollab_it_20261226_01; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs gitcollab-ci-postgres
+          exit 1
       - run: npm ci
       - run: npx prisma generate
       - run: npx prisma migrate deploy
