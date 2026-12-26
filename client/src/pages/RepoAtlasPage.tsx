@@ -30,8 +30,9 @@ function downloadText(content: string, filename: string, type: string) {
 
 export default function RepoAtlasPage() {
   const { currentWorkspace } = useWorkspace();
-  const { repositoryId = "", owner = "", name = "" } = useParams();
-  const isPublic = Boolean(owner && name);
+  const { repositoryId = "", owner = "", name = "", repo = "", branch = "" } = useParams();
+  const repoParam = name || repo;
+  const isPublic = Boolean(owner && repoParam);
   const workspaceId = currentWorkspace?.id ?? "";
   const queryClient = useQueryClient();
   const [exportOpen, setExportOpen] = useState(false);
@@ -41,10 +42,10 @@ export default function RepoAtlasPage() {
   const [cooldownUntil, setCooldownUntil] = useState(0);
   const [now, setNow] = useState(Date.now);
   const handledRateErrors = useRef(new WeakSet<Error>());
-  const queryKey = useMemo(() => isPublic ? ["repo-atlas-public", owner, name] : ["repo-atlas", workspaceId, repositoryId], [isPublic, owner, name, workspaceId, repositoryId]);
+  const queryKey = useMemo(() => isPublic ? ["repo-atlas-public", owner, repoParam, branch || "default"] : ["repo-atlas", workspaceId, repositoryId], [isPublic, owner, repoParam, branch, workspaceId, repositoryId]);
   const query = useQuery({
     queryKey,
-    queryFn: () => isPublic ? getPublicRepoAtlas(owner, name) : getRepoAtlas(workspaceId, repositoryId),
+    queryFn: () => isPublic ? getPublicRepoAtlas(owner, repoParam, branch || undefined) : getRepoAtlas(workspaceId, repositoryId),
     enabled: isPublic || Boolean(workspaceId && repositoryId),
     retry: (count, error) => !(error instanceof ApiError && error.status === 429) && count < 2,
     refetchOnReconnect: false,
@@ -52,7 +53,7 @@ export default function RepoAtlasPage() {
       ? false : active(q.state.data?.job?.status) ? 10_000 : false,
   });
   const generate = useMutation({
-    mutationFn: () => isPublic ? generatePublicRepoAtlas(owner, name) : generateRepoAtlas(workspaceId, repositoryId),
+    mutationFn: () => isPublic ? generatePublicRepoAtlas(owner, repoParam, branch || undefined) : generateRepoAtlas(workspaceId, repositoryId),
     onSuccess: ({ job }) => {
       queryClient.setQueryData<RepoAtlasResponse>(queryKey, (previous) => previous ? { ...previous, job } : previous);
     },
@@ -106,7 +107,7 @@ export default function RepoAtlasPage() {
       while (next < paths.length) {
         const path = paths[next++];
         if (!path) continue;
-        const url = "https://raw.githubusercontent.com/" + encodeURIComponent(owner) + "/" + encodeURIComponent(name) + "/" + encodeURIComponent(snapshot.commit_sha) + "/" + path.split("/").map(encodeURIComponent).join("/");
+        const url = "https://raw.githubusercontent.com/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repoParam) + "/" + encodeURIComponent(snapshot.commit_sha) + "/" + path.split("/").map(encodeURIComponent).join("/");
         const result = await fetch(url);
         if (!result.ok) continue;
         const bytes = new Uint8Array(await result.arrayBuffer());
@@ -131,11 +132,11 @@ export default function RepoAtlasPage() {
   const repoQuery = isPublic ? "" : "?repository=" + encodeURIComponent(repositoryId);
   return <div className="atlas-page">
     <header className="atlas-page-header">
-      <div className="min-w-0"><Link to="/repositories" className="atlas-back"><ArrowLeft size={13}/>Repositories</Link>
-        <h1><span>{repoOwner} / </span>{repoName}</h1></div>
+      <div className="min-w-0"><Link to={isPublic ? "/" : "/repositories"} className="atlas-back"><ArrowLeft size={13}/>{isPublic ? "Architecture home" : "Repositories"}</Link>
+        <h1><span>{repoOwner} / </span>{repoName}{branch ? <span> ({branch})</span> : null}</h1></div>
       <div className="atlas-page-actions">
         <a className="atlas-action" href="#repository-overview"><Info size={16}/>Info</a>
-        <button className="atlas-action" disabled={!graph || !snapshot} onClick={() => setContextOpen(true)}><FileDown size={16}/>Code context</button>
+        <button className="atlas-action" disabled={!graph || !snapshot} onClick={() => setContextOpen(true)}><FileDown size={16}/>Context</button>
         <div className="relative"><button className="atlas-action" onClick={() => setExportOpen((value) => !value)} aria-expanded={exportOpen}><Download size={16}/>Export<ChevronDown size={14}/></button>
           {exportOpen && <div className="atlas-menu">
             <button onClick={() => { if (graph) downloadText(mermaidSource(graph), repoName + "-architecture.mmd", "text/plain"); setExportOpen(false); }}><Download size={15}/>Download Mermaid</button>

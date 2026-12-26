@@ -171,14 +171,53 @@ describe("RepoAtlas deterministic analysis", () => {
     expect(graph.overview).toContain("Static structure map");
   });
 
-  it("rejects AI module ids that are not present in the verified graph", async () => {
-    vi.stubEnv("GEMINI_API_KEY", "test-key");
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ overview: "Added mystery module", modules: [{ id: "hallucinated", description: "new code" }] }) }] } }] }), { status: 200 })));
+  it("routes Architecture to the configured DeepSeek model and keeps its key server-side", async () => {
+    vi.stubEnv("ARCHITECTURE_AI_PROVIDER", "deepseek");
+    vi.stubEnv("ARCHITECTURE_AI_MODEL", "deepseek-flash");
+    vi.stubEnv("ARCHITECTURE_AI_API_KEY", "architecture-secret");
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ overview: "A small source module.", modules: [{ id: "src", description: "Main source module." }] }) } }] }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
+    const result = await enhanceArchitecture(graph, { manifests: [] });
+    expect(result.mode).toBe("AI_ENHANCED");
+    expect(result.graph.overview).toBe("A small source module.");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, options] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("https://api.deepseek.com/chat/completions");
+    expect(new Headers(options.headers).get("authorization")).toBe("Bearer architecture-secret");
+    const request = JSON.parse(String(options.body)) as { model: string; messages: Array<{ content: string }>; response_format: { type: string } };
+    expect(request.model).toBe("deepseek-flash");
+    expect(request.response_format).toEqual({ type: "json_object" });
+    expect(JSON.stringify(request)).not.toContain("architecture-secret");
+  });
+
+  it("rejects DeepSeek module ids that are not present in the verified graph", async () => {
+    vi.stubEnv("ARCHITECTURE_AI_API_KEY", "test-key");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ overview: "Added mystery module", modules: [{ id: "hallucinated", description: "new code" }] }) } }] }), { status: 200 })));
     const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
     const result = await enhanceArchitecture(graph, { manifests: [] });
     expect(result.mode).toBe("STATIC_FALLBACK");
     expect(result.graph.nodes.map((node) => node.id)).toEqual(["src"]);
     expect(result.graph.edges).toEqual([]);
-    expect(result.graph.warnings[0]).toContain("AI enhancement was unavailable");
+    expect(result.graph.warnings[0]).toContain("DeepSeek returned Architecture data that failed validation");
+  });
+
+  it("does not use Gemini when Architecture credentials are missing", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "legacy-gemini-key");
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
+    const result = await enhanceArchitecture(graph, { manifests: [] });
+    expect(result.mode).toBe("STATIC");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("surfaces DeepSeek rate limits to the queue retry path without a paid fallback", async () => {
+    vi.stubEnv("ARCHITECTURE_AI_API_KEY", "test-key");
+    const fetchMock = vi.fn(async () => new Response("rate limited", { status: 429 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
+    await expect(enhanceArchitecture(graph, { manifests: [] })).rejects.toThrow("HTTP 429");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

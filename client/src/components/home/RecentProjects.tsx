@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { Folder, Clock, ListChecks, ArrowRight } from "lucide-react";
 import { useWorkspace } from "../../context/WorkspaceContext";
 import { useProjects } from "../../hooks/useProjects";
@@ -45,7 +45,7 @@ const RecentProjects: React.FC = () => {
           Recent Projects
         </h2>
 
-        <button className="flex items-center gap-1 text-sm font-medium text-violet-600 transition hover:text-violet-700">
+        <button className="flex items-center gap-1 text-sm font-medium text-orange-800 transition hover:text-orange-800">
           View All
           <ArrowRight size={16} />
         </button>
@@ -59,7 +59,7 @@ const RecentProjects: React.FC = () => {
           >
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
-                <Folder className="h-4 w-4 text-violet-500" />
+                <Folder className="h-4 w-4 text-orange-500" />
 
                 <h3 className="text-md font-semibold text-zinc-800">
                   {project.name}
@@ -77,7 +77,7 @@ const RecentProjects: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-1">
-                  <Clock className="h-3 w-3 text-blue-600" />
+                  <Clock className="h-3 w-3 text-amber-700" />
                   Updated{" "}
                   {project.updatedAt
                     ? new Date(
@@ -93,7 +93,7 @@ const RecentProjects: React.FC = () => {
 
             <button
               aria-label={`View ${project.name}`}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-violet-600 transition hover:bg-purple-100 hover:text-violet-700"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-orange-800 transition hover:bg-amber-100 hover:text-orange-800"
             >
               <ArrowRight size={18} />
             </button>

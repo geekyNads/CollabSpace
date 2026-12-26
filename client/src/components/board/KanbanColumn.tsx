@@ -56,8 +56,8 @@ export default function KanbanColumn({
       className={`flex min-h-150 h-fit flex-col rounded-2xl border p-4 transition-colors duration-200 ease-in-out
     ${
       isOver
-        ? "ring-2 ring-violet-400 bg-violet-50 border-violet-400"
-        : "border-zinc-200 bg-zinc-50 hover:border-violet-200 hover:bg-violet-50"
+        ? "ring-2 ring-orange-400 bg-orange-50 border-orange-400"
+        : "border-zinc-200 bg-zinc-50 hover:border-orange-200 hover:bg-orange-50"
     }`}
     >
       <div className=" p-3 flex items-center justify-between">

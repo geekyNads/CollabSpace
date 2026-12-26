@@ -103,19 +103,19 @@ export function IssueFiltersBar({
               }}
               className={`group flex shrink-0 items-center gap-2 border-b-2 px-3.5 py-2.5 text-xs font-semibold transition-all ${
                 isActive
-                  ? "border-violet-600 text-violet-700 font-bold"
+                  ? "border-orange-700 text-orange-800 font-bold"
                   : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800"
               }`}
             >
               <Icon
                 size={15}
-                className={isActive ? "text-violet-600" : "text-slate-400 group-hover:text-slate-600"}
+                className={isActive ? "text-orange-800" : "text-slate-400 group-hover:text-slate-600"}
               />
               <span>{tab.label}</span>
               {typeof tab.count === "number" && tab.count > 0 && (
                 <span
                   className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
-                    isActive ? "bg-violet-100 text-violet-700" : "bg-slate-100 text-slate-600"
+                    isActive ? "bg-orange-100 text-orange-800" : "bg-slate-100 text-slate-600"
                   }`}
                 >
                   {tab.count}
@@ -140,7 +140,7 @@ export function IssueFiltersBar({
                 onChange={(e) => setSearchInput(e.target.value)}
                 onBlur={() => onChangeFilters({ query: searchInput, page: 1 })}
                 placeholder="Search issues across GitHub by keyword, topic, label..."
-                className="w-full rounded-xl border border-slate-200/90 bg-slate-50/50 pl-10 pr-4 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-violet-500 focus:bg-white focus:outline-none transition-all"
+                className="w-full rounded-xl border border-slate-200/90 bg-slate-50/50 pl-10 pr-4 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-orange-700 focus:bg-white focus:outline-none transition-all"
               />
             </form>
 
@@ -148,7 +148,7 @@ export function IssueFiltersBar({
             <select
               value={filters.language || ""}
               onChange={(e) => onChangeFilters({ language: e.target.value, page: 1 })}
-              className="rounded-xl border border-slate-200/90 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 focus:border-violet-500 focus:bg-white focus:outline-none lg:col-span-2 cursor-pointer"
+              className="rounded-xl border border-slate-200/90 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 focus:border-orange-700 focus:bg-white focus:outline-none lg:col-span-2 cursor-pointer"
             >
               <option value="">All Languages</option>
               {LANGUAGES.map((lang) => (
@@ -162,7 +162,7 @@ export function IssueFiltersBar({
             <select
               value={filters.difficulty || "ALL"}
               onChange={(e) => onChangeFilters({ difficulty: e.target.value as NonNullable<SearchIssuesParams["difficulty"]>, page: 1 })}
-              className="rounded-xl border border-slate-200/90 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 focus:border-violet-500 focus:bg-white focus:outline-none lg:col-span-2 cursor-pointer"
+              className="rounded-xl border border-slate-200/90 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 focus:border-orange-700 focus:bg-white focus:outline-none lg:col-span-2 cursor-pointer"
             >
               <option value="ALL">All Difficulties</option>
               <option value="BEGINNER">Beginner Friendly</option>
@@ -174,7 +174,7 @@ export function IssueFiltersBar({
             <select
               value={filters.sort || "best-match"}
               onChange={(e) => onChangeFilters({ sort: e.target.value as NonNullable<SearchIssuesParams["sort"]>, page: 1 })}
-              className="rounded-xl border border-slate-200/90 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 focus:border-violet-500 focus:bg-white focus:outline-none lg:col-span-2 cursor-pointer"
+              className="rounded-xl border border-slate-200/90 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 focus:border-orange-700 focus:bg-white focus:outline-none lg:col-span-2 cursor-pointer"
             >
               {SORTS.map((sort) => (
                 <option key={sort.value} value={sort.value}>
@@ -189,7 +189,7 @@ export function IssueFiltersBar({
               onClick={() => setShowMoreFilters((prev) => !prev)}
               className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors lg:col-span-1 ${
                 showMoreFilters
-                  ? "border-violet-300 bg-violet-50 text-violet-700"
+                  ? "border-orange-300 bg-orange-50 text-orange-800"
                   : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
               }`}
               title="More filter options"
@@ -210,7 +210,7 @@ export function IssueFiltersBar({
                 <select
                   value={filters.assignment || "all"}
                   onChange={(e) => onChangeFilters({ assignment: e.target.value as NonNullable<SearchIssuesParams["assignment"]>, page: 1 })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 bg-slate-50 focus:outline-none focus:border-violet-500"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 bg-slate-50 focus:outline-none focus:border-orange-700"
                 >
                   <option value="all">All Issues</option>
                   <option value="unassigned">Unassigned Only (Available)</option>
@@ -226,7 +226,7 @@ export function IssueFiltersBar({
                 <select
                   value={filters.relationship || "all"}
                   onChange={(e) => onChangeFilters({ relationship: e.target.value as NonNullable<SearchIssuesParams["relationship"]>, page: 1 })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 bg-slate-50 focus:outline-none focus:border-violet-500"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 bg-slate-50 focus:outline-none focus:border-orange-700"
                 >
                   <option value="all">All GitHub Repositories</option>
                   <option value="my-repos">My Repositories</option>
@@ -243,7 +243,7 @@ export function IssueFiltersBar({
                 <select
                   value={filters.label || ""}
                   onChange={(e) => onChangeFilters({ label: e.target.value, page: 1 })}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 bg-slate-50 focus:outline-none focus:border-violet-500"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-700 bg-slate-50 focus:outline-none focus:border-orange-700"
                 >
                   <option value="">Any Label</option>
                   {LABELS.map((label) => (
@@ -321,7 +321,7 @@ export function IssueFiltersBar({
                   setSearchInput("");
                   onResetFilters();
                 }}
-                className="ml-auto text-[11px] font-semibold text-violet-600 hover:text-violet-800 hover:underline"
+                className="ml-auto text-[11px] font-semibold text-orange-800 hover:text-orange-800 hover:underline"
               >
                 Reset filters
               </button>

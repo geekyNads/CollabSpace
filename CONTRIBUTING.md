@@ -5,8 +5,9 @@ Thanks for considering a contribution. This guide explains how to find work, run
 ## Find a piece of work
 
 - Browse the open issues and choose one with a clear scope. Issues marked “good first issue” or “help wanted” are good starting points.
-- Comment on an issue before beginning a substantial change so contributors do not duplicate work. Small typo and documentation fixes can go straight to a pull request.
-- For a new feature or a broad design change, open an issue first and describe the user problem and proposed behavior.
+- Before doing implementation work, comment on the issue to request it. Wait until a maintainer assigns the issue to you; an open issue or an unassigned pull request does not reserve the work.
+- You may have at most two open issues assigned to you at a time. Finish or ask a maintainer to unassign one before requesting a third.
+- If no issue covers the work, open an issue describing the user problem and proposed behavior, then wait for assignment before starting. Small typo and documentation fixes follow the same assignment rule.
 - Check the current code and issue acceptance criteria before starting; a roadmap item may describe planned work rather than an existing feature.
 
 ## Set up the project
@@ -52,8 +53,9 @@ For work involving Redis or the notification worker, start Redis from the reposi
 
 ## Make and verify a change
 
-- Create a focused branch from main. Use a prefix such as feat/, fix/, docs/, or test/.
-- Keep the change limited to one issue when possible. Include the issue number in the pull request description.
+- Create a focused branch from upstream `develop`. Use a prefix such as `feat/`, `fix/`, `docs/`, or `test/`.
+- Keep each pull request limited to one assigned issue. Include the issue number in the pull request description.
+- Do not open a pull request until the related issue is assigned to you. Keep no more than two open assigned issues at once.
 - Preserve workspace isolation and permission checks on every server-side resource path. Do not trust a workspace or user ID supplied by the client as authorization.
 - If a change affects API input, database structure, or user-visible behavior, update the relevant validation, migration, documentation, and UI together.
 - Run the checks relevant to your change before opening a pull request:
@@ -75,8 +77,9 @@ If a check cannot run because a local service or credential is unavailable, say 
 
 ## Open a pull request
 
+- Open contributor pull requests against `develop`; do not target `main`. Maintainers promote reviewed changes from `develop` to `main` through the release process.
 - Explain the user problem and the change.
-- Link the related issue with “Closes #123” when the pull request completes it.
+- Link the issue assigned to you with “Closes #123” when the pull request completes it.
 - Include relevant test results and screenshots for user-interface changes.
 - Call out database migrations, configuration changes, security impact, and follow-up work.
 - Keep the pull request focused and update it in response to review.

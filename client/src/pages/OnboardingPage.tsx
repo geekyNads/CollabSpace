@@ -120,7 +120,7 @@ export default function OnboardingPage() {
         <div className="flex items-center gap-4">
           {user && (
             <div className="hidden sm:flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-100 text-purple-700 font-semibold text-xs">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-amber-700 font-semibold text-xs">
                 {user.name ? user.name.charAt(0).toUpperCase() : "U"}
               </div>
               <span className="text-xs text-zinc-500">
@@ -160,9 +160,9 @@ export default function OnboardingPage() {
                   setActivePanel("create");
                   createWorkspaceMutation.reset();
                 }}
-                className="group flex flex-col items-start gap-4 rounded-2xl border border-zinc-200 bg-white p-6 text-left shadow-sm transition hover:border-violet-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2"
+                className="group flex flex-col items-start gap-4 rounded-2xl border border-zinc-200 bg-white p-6 text-left shadow-sm transition hover:border-orange-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-purple-600 transition group-hover:bg-purple-100">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600 transition group-hover:bg-amber-100">
                   <Building2 className="h-5 w-5" />
                 </div>
                 <div>
@@ -173,7 +173,7 @@ export default function OnboardingPage() {
                     Start a new workspace for your organization. You will be assigned as the workspace owner.
                   </p>
                 </div>
-                <span className="mt-auto flex items-center gap-1.5 text-xs font-semibold text-purple-600">
+                <span className="mt-auto flex items-center gap-1.5 text-xs font-semibold text-amber-600">
                   Get started <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </button>
@@ -184,7 +184,7 @@ export default function OnboardingPage() {
                   setActivePanel("join");
                   acceptInvitationMutation.reset();
                 }}
-                className="group flex flex-col items-start gap-4 rounded-2xl border border-zinc-200 bg-white p-6 text-left shadow-sm transition hover:border-violet-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2"
+                className="group flex flex-col items-start gap-4 rounded-2xl border border-zinc-200 bg-white p-6 text-left shadow-sm transition hover:border-orange-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 transition group-hover:bg-zinc-200">
                   <Link2 className="h-5 w-5" />
@@ -209,7 +209,7 @@ export default function OnboardingPage() {
             <div className="mt-8 rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
                     <Building2 className="h-5 w-5" />
                   </div>
                   <h2 className="text-base font-bold text-zinc-900">
@@ -266,7 +266,7 @@ export default function OnboardingPage() {
                     placeholder="e.g. Acme Engineering"
                     aria-invalid={Boolean(workspaceNameError)}
                     aria-describedby={workspaceNameError ? "workspace-name-error" : undefined}
-                    className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
+                    className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-orange-700 focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
                       workspaceNameError
                         ? "border-red-400 focus:border-red-500"
                         : "border-zinc-300"
@@ -287,7 +287,7 @@ export default function OnboardingPage() {
                   <button
                     type="submit"
                     disabled={createWorkspaceMutation.isPending}
-                    className="flex items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-purple-300"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-amber-300"
                   >
                     {createWorkspaceMutation.isPending ? (
                       <>
@@ -381,7 +381,7 @@ export default function OnboardingPage() {
                     placeholder="e.g. 4f3b89e2..."
                     aria-invalid={Boolean(inviteTokenError)}
                     aria-describedby={inviteTokenError ? "token-error" : undefined}
-                    className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm font-mono text-zinc-900 placeholder:text-zinc-400 placeholder:font-sans outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
+                    className={`block w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm font-mono text-zinc-900 placeholder:text-zinc-400 placeholder:font-sans outline-none transition focus:border-orange-700 focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:bg-zinc-100 ${
                       inviteTokenError
                         ? "border-red-400 focus:border-red-500"
                         : "border-zinc-300"
@@ -402,7 +402,7 @@ export default function OnboardingPage() {
                   <button
                     type="submit"
                     disabled={acceptInvitationMutation.isPending}
-                    className="flex items-center justify-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-purple-300"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-amber-300"
                   >
                     {acceptInvitationMutation.isPending ? (
                       <>
@@ -452,7 +452,7 @@ export default function OnboardingPage() {
                 <Link
                   to="/login"
                   onClick={handleLogout}
-                  className="font-medium text-purple-600 hover:text-purple-700 hover:underline"
+                  className="font-medium text-amber-600 hover:text-amber-700 hover:underline"
                 >
                   Sign out
                 </Link>

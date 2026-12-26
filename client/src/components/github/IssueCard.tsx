@@ -50,15 +50,15 @@ export function IssueCard({
   const getCategoryBadge = (category: DiscoveryIssue["recommendationCategory"]) => {
     switch (category) {
       case "BEST_MATCH":
-        return { label: "Best Match", color: "bg-violet-600 text-white", icon: Award };
+        return { label: "Best Match", color: "bg-orange-700 text-white", icon: Award };
       case "GOOD_FIRST_ISSUE":
-        return { label: "Good First Issue", color: "bg-emerald-600 text-white", icon: CheckCircle2 };
+        return { label: "Good First Issue", color: "bg-emerald-700 text-white", icon: CheckCircle2 };
       case "BEGINNER_FRIENDLY":
-        return { label: "Beginner Friendly", color: "bg-teal-600 text-white", icon: Sparkles };
+        return { label: "Beginner Friendly", color: "bg-teal-700 text-white", icon: Sparkles };
       case "STRETCH_GOAL":
         return { label: "Stretch Goal", color: "bg-indigo-600 text-white", icon: Flame };
       case "LEARN_NEW":
-        return { label: "Learn Something New", color: "bg-amber-600 text-white", icon: BookOpen };
+        return { label: "Learn Something New", color: "bg-amber-700 text-white", icon: BookOpen };
       default:
         return { label: "Recommended", color: "bg-slate-700 text-white", icon: Sparkles };
     }
@@ -67,9 +67,9 @@ export function IssueCard({
   const getRelationshipBadge = (relationship: DiscoveryIssue["repositoryRelationship"]) => {
     switch (relationship) {
       case "OWNED_BY_YOU":
-        return { label: "Your Repository", className: "bg-purple-100 text-purple-800 border-purple-200" };
+        return { label: "Your Repository", className: "bg-amber-100 text-amber-800 border-amber-200" };
       case "COLLABSPACE_MEMBER":
-        return { label: "You Contribute Here", className: "bg-violet-100 text-violet-800 border-violet-200" };
+        return { label: "You Contribute Here", className: "bg-orange-100 text-orange-800 border-orange-200" };
       case "CONTRIBUTED_PREVIOUSLY":
         return { label: "Prior Contributor", className: "bg-blue-100 text-blue-800 border-blue-200" };
       default:
@@ -87,7 +87,7 @@ export function IssueCard({
   });
 
   return (
-    <article className="group relative rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-all duration-200 hover:border-violet-300 hover:shadow-md">
+    <article className="group relative rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-all duration-200 hover:border-orange-300 hover:shadow-md">
       {/* Header bar: Repository info & Category/Match badges */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -113,8 +113,8 @@ export function IssueCard({
 
         <div className="flex items-center gap-2">
           {/* Match Score */}
-          <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-bold text-violet-700 border border-violet-200/60">
-            <Sparkles size={11} className="text-violet-600" />
+          <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-bold text-orange-800 border border-orange-200/60">
+            <Sparkles size={11} className="text-orange-800" />
             {issue.matchScore}% Match
           </span>
 
@@ -130,10 +130,10 @@ export function IssueCard({
 
       {/* Title & Issue Number */}
       <div className="mt-3">
-        <h3 className="text-base font-semibold text-slate-900 group-hover:text-violet-900 transition-colors">
+        <h3 className="text-base font-semibold text-slate-900 group-hover:text-orange-900 transition-colors">
           <button
             onClick={() => onSelect(issue)}
-            className="text-left hover:underline focus:outline-none focus:ring-2 focus:ring-violet-500 rounded"
+            className="text-left hover:underline focus:outline-none focus:ring-2 focus:ring-orange-500 rounded"
           >
             <span className="text-slate-400 font-mono mr-1.5 font-normal">#{issue.number}</span>
             {issue.title}
@@ -142,16 +142,16 @@ export function IssueCard({
       </div>
 
       {/* "Why This Matches You" Grounded Explainability Box */}
-      <div className="mt-3.5 rounded-xl border border-violet-100/90 bg-violet-50/50 p-3 text-xs text-slate-700">
+      <div className="mt-3.5 rounded-xl border border-orange-100/90 bg-orange-50/50 p-3 text-xs text-slate-700">
         <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-1.5 font-semibold text-violet-900">
-            <Sparkles size={13} className="text-violet-600 shrink-0" />
+          <div className="flex items-center gap-1.5 font-semibold text-orange-900">
+            <Sparkles size={13} className="text-orange-800 shrink-0" />
             <span>Why this matches you</span>
           </div>
 
           <button
             onClick={() => setShowFullWhy((prev) => !prev)}
-            className="text-[11px] font-medium text-violet-700 hover:text-violet-950 flex items-center gap-0.5"
+            className="text-[11px] font-medium text-orange-800 hover:text-orange-950 flex items-center gap-0.5"
             aria-label={showFullWhy ? "Collapse match reason" : "Expand match reason"}
           >
             {showFullWhy ? "Less" : "Details"}
@@ -164,10 +164,10 @@ export function IssueCard({
         </p>
 
         {showFullWhy && (
-          <div className="mt-2.5 pt-2.5 border-t border-violet-100 space-y-1.5 text-[11px]">
+          <div className="mt-2.5 pt-2.5 border-t border-orange-100 space-y-1.5 text-[11px]">
             {issue.learningValue && (
               <p>
-                <strong className="text-violet-900">Learning Value:</strong> {issue.learningValue}
+                <strong className="text-orange-900">Learning Value:</strong> {issue.learningValue}
               </p>
             )}
             {issue.blockers && issue.blockers.length > 0 && (
@@ -257,19 +257,19 @@ export function IssueCard({
             disabled={isSaving}
             className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition-colors ${
               issue.isSaved
-                ? "bg-violet-100 text-violet-800 hover:bg-violet-200"
+                ? "bg-orange-100 text-orange-800 hover:bg-orange-200"
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
             }`}
             title={issue.isSaved ? "Remove from saved" : "Save issue"}
           >
-            {issue.isSaved ? <BookmarkCheck size={14} className="text-violet-700" /> : <Bookmark size={14} />}
+            {issue.isSaved ? <BookmarkCheck size={14} className="text-orange-800" /> : <Bookmark size={14} />}
             <span>{issue.isSaved ? "Saved" : "Save"}</span>
           </button>
 
           {/* Contribution Prep / Detail */}
           <button
             onClick={() => onSelect(issue)}
-            className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-1 font-semibold text-white hover:bg-violet-700 active:scale-95 transition-all shadow-xs"
+            className="inline-flex items-center gap-1 rounded-lg bg-orange-700 px-3 py-1 font-semibold text-white hover:bg-orange-800 active:scale-95 transition-all shadow-xs"
           >
             <SlidersHorizontal size={13} />
             <span>Prepare</span>

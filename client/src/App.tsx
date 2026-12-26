@@ -1,88 +1,77 @@
 import { Routes, Route, Navigate, useParams } from "react-router-dom";
-import Shell from "./components/layout/Shell";
+import AppLayout from "./components/layout/AppLayout";
 import HomePage from "./pages/HomePage";
-import GithubRepositoriesPage from "./pages/GithubRepositoriesPage";
-import GithubTasksPage from "./pages/GithubTasksPage";
-import GithubTaskDetailPage from "./pages/GithubTaskDetailPage";
-import GithubPullRequestsPage from "./pages/GithubPullRequestsPage";
-import GithubContributorsPage from "./pages/GithubContributorsPage";
-import GithubContributorProfilePage from "./pages/GithubContributorProfilePage";
 import RepoAtlasPage from "./pages/RepoAtlasPage";
-import GithubActivityPage from "./pages/GithubActivityPage";
-import CodebaseGuidePage from "./pages/CodebaseGuidePage";
-import LoginPage from "./pages/LoginPage";
-import SignUpPage from "./pages/SignUpPage";
-import OnboardingPage from "./pages/OnboardingPage";
-import ProtectedRoute from "./components/auth/ProtectedRoute";
-import GuestRoute from "./components/auth/GuestRoute";
-import OnboardingRoute from "./components/auth/OnboardingRoute";
+import PublicIssueContextPage from "./pages/PublicIssueContextPage";
+import ContextPage from "./pages/ContextPage";
+import IssuesPage from "./pages/IssuesPage";
+import ProfilePage from "./pages/ProfilePage";
+import { isReservedAppSegment, isValidGithubSegment } from "./lib/repoRoute";
 
-function RepositoryMapRedirect() {
-  const { repositoryId } = useParams();
-  return <Navigate to={repositoryId ? "/repositories/" + encodeURIComponent(repositoryId) + "/architecture" : "/repositories"} replace />;
+function PublicRepoRoute() {
+  const { owner, repo } = useParams();
+  if (isReservedAppSegment(owner) || !isValidGithubSegment(owner) || !isValidGithubSegment(repo)) {
+    return <Navigate to="/" replace />;
+  }
+  return <RepoAtlasPage />;
+}
+
+function PublicIssueRoute() {
+  const { owner, repo, number } = useParams();
+  const issueNum = Number(number);
+  if (
+    isReservedAppSegment(owner) ||
+    !isValidGithubSegment(owner) ||
+    !isValidGithubSegment(repo) ||
+    !Number.isSafeInteger(issueNum) ||
+    issueNum < 1
+  ) {
+    return <Navigate to="/" replace />;
+  }
+  return <PublicIssueContextPage />;
 }
 
 const App = () => {
   return (
-    <div className="h-screen">
+    <div className="min-h-screen">
       <Routes>
-        {/* Guest routes: accessible only to unauthenticated users */}
-        <Route
-          path="/login"
-          element={
-            <GuestRoute>
-              <LoginPage />
-            </GuestRoute>
-          }
-        />
-        <Route
-          path="/signup"
-          element={
-            <GuestRoute>
-              <SignUpPage />
-            </GuestRoute>
-          }
-        />
+        <Route element={<AppLayout />}>
+          {/* Public GitCollab routes — no login, OAuth, or workspace required */}
+          <Route path="/" element={<HomePage />} />
+          <Route path="/context" element={<ContextPage />} />
+          <Route path="/repositories/public/:owner/:name/architecture" element={<RepoAtlasPage />} />
+          <Route path="/:owner/:repo" element={<PublicRepoRoute />} />
+          <Route path="/:owner/:repo/tree/:branch" element={<PublicRepoRoute />} />
+          <Route path="/:owner/:repo/issues/:number" element={<PublicIssueRoute />} />
 
-        {/* Protected routes: requires valid authenticated session */}
-        <Route
-          path="/"
-          element={
-            <ProtectedRoute>
-              <Shell>
-                <HomePage />
-              </Shell>
-            </ProtectedRoute>
-          }
-        />
-        <Route path="/repositories" element={<ProtectedRoute><Shell><GithubRepositoriesPage /></Shell></ProtectedRoute>} />
-        <Route path="/codebase" element={<ProtectedRoute><Shell><CodebaseGuidePage /></Shell></ProtectedRoute>} />
-        <Route path="/repositories/:repositoryId" element={<RepositoryMapRedirect />} />
-        <Route path="/repositories/:repositoryId/architecture" element={<ProtectedRoute><Shell><RepoAtlasPage /></Shell></ProtectedRoute>} />
-        <Route path="/repositories/public/:owner/:name/architecture" element={<ProtectedRoute><Shell><RepoAtlasPage /></Shell></ProtectedRoute>} />
-        <Route path="/tasks" element={<ProtectedRoute><Shell><GithubTasksPage /></Shell></ProtectedRoute>} />
-        <Route path="/tasks/:taskId" element={<ProtectedRoute><Shell><GithubTaskDetailPage /></Shell></ProtectedRoute>} />
-        <Route path="/pull-requests" element={<ProtectedRoute><Shell><GithubPullRequestsPage /></Shell></ProtectedRoute>} />
-        <Route path="/contributors" element={<ProtectedRoute><Shell><GithubContributorsPage /></Shell></ProtectedRoute>} />
-        <Route path="/contributors/:contributorId" element={<ProtectedRoute><Shell><GithubContributorProfilePage /></Shell></ProtectedRoute>} />
-        <Route path="/activity" element={<ProtectedRoute><Shell><GithubActivityPage /></Shell></ProtectedRoute>} />
-        <Route path="/workspaces" element={<Navigate to="/repositories" replace />} />
-        <Route path="/projects" element={<Navigate to="/repositories" replace />} />
-        <Route path="/execution" element={<Navigate to="/tasks" replace />} />
-        <Route path="/delivery-health" element={<Navigate to="/activity" replace />} />
-        <Route path="/insights" element={<Navigate to="/activity" replace />} />
+          {/* Personalized OAuth-gated experiences */}
+          <Route path="/issues" element={<IssuesPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/connect/github" element={<Navigate to="/" replace />} />
+          <Route path="/auth/callback" element={<Navigate to="/" replace />} />
 
-        {/* Onboarding: authenticated users without a workspace land here */}
-        <Route
-          path="/onboarding"
-          element={
-            <OnboardingRoute>
-              <OnboardingPage />
-            </OnboardingRoute>
-          }
-        />
+          {/* Compatibility redirects */}
+          <Route path="/tasks" element={<Navigate to="/issues" replace />} />
+          <Route path="/tasks/*" element={<Navigate to="/issues" replace />} />
+          <Route path="/repositories" element={<Navigate to="/" replace />} />
+          <Route path="/repositories/:repositoryId" element={<Navigate to="/" replace />} />
+          <Route path="/repositories/:repositoryId/architecture" element={<Navigate to="/" replace />} />
+          <Route path="/codebase" element={<Navigate to="/" replace />} />
+          <Route path="/pull-requests" element={<Navigate to="/" replace />} />
+          <Route path="/contributors" element={<Navigate to="/" replace />} />
+          <Route path="/contributors/*" element={<Navigate to="/" replace />} />
+          <Route path="/activity" element={<Navigate to="/" replace />} />
+          <Route path="/login" element={<Navigate to="/" replace />} />
+          <Route path="/signup" element={<Navigate to="/" replace />} />
+          <Route path="/onboarding" element={<Navigate to="/" replace />} />
+          <Route path="/workspaces" element={<Navigate to="/" replace />} />
+          <Route path="/projects" element={<Navigate to="/" replace />} />
+          <Route path="/execution" element={<Navigate to="/" replace />} />
+          <Route path="/delivery-health" element={<Navigate to="/" replace />} />
+          <Route path="/insights" element={<Navigate to="/" replace />} />
+        </Route>
 
-        {/* Catch-all redirect */}
+        {/* Catch-all */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>

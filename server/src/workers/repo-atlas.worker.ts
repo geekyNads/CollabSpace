@@ -12,13 +12,18 @@ import { completeJob, createSnapshot, snapshotForCommit, updateJob } from "../re
 import { scheduleRepoAtlasFromPush } from "../services/repo-atlas.service.js";
 import { getGithubAccessToken } from "../services/github-oauth.service.js";
 
-type JobPayload = { jobId: string; owner: string; name: string; userId: string | null; repositoryId: string | null; workspaceId: string | null };
+type JobPayload = { jobId: string; owner: string; name: string; branch?: string | null; userId: string | null; repositoryId: string | null; workspaceId: string | null };
 const api = "https://api.github.com";
+const MAX_ARCHIVE_BYTES = 256 * 1024 * 1024;
 
-async function request(path: string, token?: string) {
+async function request(path: string, token?: string, timeoutMs = 30_000) {
   const url = new URL(path, api);
   if (url.origin !== api) throw new Error("UNSAFE_GITHUB_API_URL");
-  const response = await fetch(url, { headers: { accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "CollabSpace-RepoAtlas", ...(token ? { authorization: `Bearer ${token}` } : {}) } });
+  const response = await fetch(url, {
+    headers: { accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "GitCollab-Architecture", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    redirect: "follow",
+    signal: AbortSignal.timeout(timeoutMs),
+  });
   if (!response.ok) {
     if (response.status === 404) throw new Error("REPOSITORY_UNAVAILABLE_OR_NOT_ACCESSIBLE");
     if (response.status === 429 || (response.status === 403 && (response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after")))) {
@@ -48,7 +53,7 @@ async function processArchitecture(job: JobPayload) {
   const repoPath = `/repos/${encodeURIComponent(job.owner)}/${encodeURIComponent(job.name)}`;
   const metadata = await (await request(repoPath, token)).json() as { private?: boolean; default_branch?: string; full_name?: string; owner?: { login?: string } };
   if (!job.repositoryId && metadata.private) throw new Error("PUBLIC_REPOSITORY_ONLY");
-  const branch = metadata.default_branch;
+  const branch = job.branch || metadata.default_branch;
   if (!branch) throw new Error("DEFAULT_BRANCH_NOT_FOUND");
   const branchInfo = await (await request(`${repoPath}/branches/${encodeURIComponent(branch)}`, token)).json() as { commit?: { sha?: string } };
   const commitSha = branchInfo.commit?.sha;
@@ -61,7 +66,11 @@ async function processArchitecture(job: JobPayload) {
     if (rerun && job.repositoryId) await scheduleRepoAtlasFromPush(job.repositoryId);
     return;
   }
-  const archive = await request(`${repoPath}/tarball/${encodeURIComponent(commitSha)}`, token);
+  const archive = await request(`${repoPath}/tarball/${encodeURIComponent(commitSha)}`, token, 60_000);
+  const contentLength = Number(archive.headers.get("content-length") || "0");
+  if (Number.isFinite(contentLength) && contentLength > MAX_ARCHIVE_BYTES) {
+    throw new UnrecoverableError("Repository archive exceeds the 256 MB analysis limit.");
+  }
   if (!archive.body) throw new Error("GitHub returned an empty repository archive.");
   const source = await readRepositoryArchive(archive.body);
   const sourceFiles = source.files;

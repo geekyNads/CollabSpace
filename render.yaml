@@ -66,6 +66,12 @@ services:
         sync: false
       - key: GEMINI_EMBEDDING_MODEL
         value: gemini-embedding-001
+      - key: ARCHITECTURE_AI_PROVIDER
+        value: deepseek
+      - key: ARCHITECTURE_AI_MODEL
+        value: deepseek-flash
+      - key: ARCHITECTURE_AI_API_KEY
+        sync: false
 
   - type: keyvalue
     name: collabspace-redis

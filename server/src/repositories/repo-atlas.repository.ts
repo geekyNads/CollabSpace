@@ -32,22 +32,45 @@ export async function latestPublicJob(owner: string, name: string) {
   return prisma.repo_atlas_jobs.findFirst({ where: { repository_id: null, owner_login: { equals: owner, mode: "insensitive" }, repository_name: { equals: name, mode: "insensitive" } }, orderBy: { created_at: "desc" } });
 }
 
-export async function activePublicJob(owner: string, name: string) {
-  return prisma.repo_atlas_jobs.findFirst({ where: { repository_id: null, owner_login: { equals: owner, mode: "insensitive" }, repository_name: { equals: name, mode: "insensitive" }, status: { in: ["QUEUED", "RUNNING"] } }, orderBy: { created_at: "desc" } });
+function publicActiveKey(owner: string, name: string, branch?: string | null) {
+  const b = branch ? branch.trim() : "default";
+  return `public:${owner.toLowerCase()}/${name.toLowerCase()}:${b}`.slice(0, 512);
+}
+
+export async function activePublicJob(owner: string, name: string, branch?: string | null) {
+  return prisma.repo_atlas_jobs.findFirst({
+    where: {
+      active_key: publicActiveKey(owner, name, branch),
+      status: { in: ["QUEUED", "RUNNING"] },
+    },
+    orderBy: { created_at: "desc" },
+  });
 }
 
 export async function createConnectedJob(input: { repositoryId: string; workspaceId: string; userId: string; owner: string; name: string }) {
   return prisma.repo_atlas_jobs.create({ data: { active_key: `connected:${input.repositoryId}`, repository_id: input.repositoryId, workspace_id: input.workspaceId, requested_by: input.userId, owner_login: input.owner, repository_name: input.name } });
 }
 
-export async function createPublicJobUnderLimit(input: { userId: string; owner: string; name: string; since: Date; limit: number }) {
+export async function createPublicJobUnderLimit(input: { userId: string | null; rateLimitKey: string; owner: string; name: string; branch?: string | null; since: Date; limit: number }) {
+  const activeKey = publicActiveKey(input.owner, input.name, input.branch);
   return prisma.$transaction(async (tx) => {
-    await tx.$queryRaw<Array<{ locked: boolean }>>`SELECT pg_advisory_xact_lock(hashtextextended(${input.userId}, 0)) IS NULL AS locked`;
-    const activeJob = await tx.repo_atlas_jobs.findFirst({ where: { repository_id: null, owner_login: { equals: input.owner, mode: "insensitive" }, repository_name: { equals: input.name, mode: "insensitive" }, status: { in: ["QUEUED", "RUNNING"] } }, orderBy: { created_at: "desc" } });
+    await tx.$queryRaw<Array<{ locked: boolean }>>`SELECT pg_advisory_xact_lock(hashtextextended(${input.rateLimitKey}, 0)) IS NULL AS locked`;
+    if (!input.userId) {
+      await tx.$queryRaw<Array<{ locked: boolean }>>`SELECT pg_advisory_xact_lock(hashtextextended('public-repo-atlas:global', 0)) IS NULL AS locked`;
+    }
+    const activeJob = await tx.repo_atlas_jobs.findFirst({
+      where: { active_key: activeKey, status: { in: ["QUEUED", "RUNNING"] } },
+      orderBy: { created_at: "desc" },
+    });
     if (activeJob) return { job: activeJob, reused: true, rateLimited: false };
-    const recentCount = await tx.repo_atlas_jobs.count({ where: { requested_by: input.userId, repository_id: null, created_at: { gte: input.since } } });
-    if (recentCount >= input.limit) return { job: null, reused: false, rateLimited: true };
-    const job = await tx.repo_atlas_jobs.create({ data: { active_key: `public:${input.owner.toLowerCase()}/${input.name.toLowerCase()}`, requested_by: input.userId, owner_login: input.owner, repository_name: input.name } });
+    if (input.userId) {
+      const recentCount = await tx.repo_atlas_jobs.count({ where: { requested_by: input.userId, repository_id: null, created_at: { gte: input.since } } });
+      if (recentCount >= input.limit) return { job: null, reused: false, rateLimited: true };
+    } else {
+      const globalRecentCount = await tx.repo_atlas_jobs.count({ where: { repository_id: null, requested_by: null, created_at: { gte: input.since } } });
+      if (globalRecentCount >= input.limit * 6) return { job: null, reused: false, rateLimited: true };
+    }
+    const job = await tx.repo_atlas_jobs.create({ data: { active_key: activeKey, requested_by: input.userId, owner_login: input.owner, repository_name: input.name } });
     return { job, reused: false, rateLimited: false };
   });
 }

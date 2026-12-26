@@ -9,16 +9,17 @@ interface WorkspaceContextValue {
   realtimeStatus: RealtimeStatus;
 }
 
+const FALLBACK_WORKSPACE_CONTEXT: WorkspaceContextValue = {
+  currentWorkspace: null,
+  setCurrentWorkspace: () => {},
+  workspaces: [],
+  realtimeStatus: "connecting",
+};
+
 export const WorkspaceContext = createContext<WorkspaceContextValue | undefined>(
   undefined,
 );
 
 export function useWorkspace() {
-  const context = useContext(WorkspaceContext);
-
-  if (!context) {
-    throw new Error("useWorkspace must be used inside WorkspaceContext.Provider");
-  }
-
-  return context;
+  return useContext(WorkspaceContext) ?? FALLBACK_WORKSPACE_CONTEXT;
 }

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Follow the app's theme switch instead of the operating system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer utilities {
   /* Chrome, Edge, Safari */
   .scrollbar-thin::-webkit-scrollbar {
@@ -28,11 +31,38 @@
 }
 
 :root {
-  --cs-flow-grid: #cbd5e1;
+  --gc-bg: #FFF9ED;
+  --gc-card: #FFFFFF;
+  --gc-border: #F1DFBD;
+  --gc-text: #21180F;
+  --gc-muted: #6E6254;
+  --gc-orange: #C2410C;
+  --gc-coral: #F97316;
+  --gc-gold: #F2B600;
+  --gc-amber: #D97706;
+  --cs-flow-grid: #F1DFBD;
   --cs-flow-link: #94a3b8;
-  --cs-flow-critical: #7c3aed;
+  --cs-flow-critical: #C2410C;
   --cs-flow-label-bg: #ffffff;
-  --cs-flow-label: #475569;
+  --cs-flow-label: #21180F;
+}
+
+body {
+  background-color: var(--gc-bg);
+  background-image:
+    radial-gradient(ellipse at 8% 0%, rgb(242 182 0 / 0.12), transparent 30rem),
+    radial-gradient(ellipse at 100% 8%, rgb(194 65 12 / 0.08), transparent 26rem);
+  background-attachment: fixed;
+  color: var(--gc-text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 html.dark {
@@ -47,9 +77,9 @@ html.dark {
   --cs-text-primary: #f3f6fc;
   --cs-text-secondary: #c3cede;
   --cs-text-muted: #93a2b6;
-  --cs-violet-wash: #251d3e;
-  --cs-violet-border: #4b3b73;
-  --cs-violet-text: #c4b2ff;
+  --cs-orange-wash: #3a2519;
+  --cs-orange-border: #714327;
+  --cs-orange-text: #ffd29d;
   --cs-blue-wash: #152a47;
   --cs-blue-border: #29456a;
   --cs-blue-text: #9bcaff;
@@ -62,8 +92,8 @@ html.dark {
   --cs-red-wash: #3b2029;
   --cs-red-border: #713b49;
   --cs-red-text: #ffa1b0;
-  --cs-primary-button: #684bd4;
-  --cs-primary-button-hover: #775be5;
+  --cs-primary-button: #c2410c;
+  --cs-primary-button-hover: #ea580c;
   --cs-shadow: rgb(0 0 0 / 0.28);
   --cs-ring-offset: #0b1120;
   --cs-flow-grid: #25324a;
@@ -80,15 +110,17 @@ html.dark body {
 }
 
 html.dark main,
-html.dark [class~="bg-[#f6f7fb]"] {
+html.dark [class~="bg-[#fff9ed]"] {
   background-color: var(--cs-canvas);
 }
 
 /* Shared app surfaces */
+html.dark [class~="bg-white/80"],
 html.dark [class~="bg-white"] {
   background-color: var(--cs-surface);
 }
 
+html.dark [class~="bg-slate-50/50"],
 html.dark [class~="bg-slate-50"],
 html.dark [class~="bg-slate-50/70"],
 html.dark [class~="bg-slate-50/80"],
@@ -97,6 +129,7 @@ html.dark [class~="bg-sky-50"] {
   background-color: var(--cs-surface-muted);
 }
 
+html.dark [class~="bg-slate-200"],
 html.dark [class~="bg-slate-100"],
 html.dark [class~="bg-zinc-100"],
 html.dark [class~="bg-zinc-200"] {
@@ -131,6 +164,9 @@ html.dark section[class~="bg-slate-950"] {
 }
 
 /* Tinted surfaces keep their meaning without glowing against the dark canvas. */
+html.dark [class~="bg-violet-50/40"],
+html.dark [class~="bg-violet-50/50"],
+html.dark [class~="bg-violet-50/80"],
 html.dark [class~="bg-violet-50"],
 html.dark [class~="bg-violet-50/60"],
 html.dark [class~="bg-violet-50/70"],
@@ -138,10 +174,27 @@ html.dark [class~="bg-violet-100"],
 html.dark [class~="bg-violet-300"],
 html.dark [class~="bg-purple-50"],
 html.dark [class~="bg-purple-100"],
-html.dark [class~="bg-purple-300"] {
-  background-color: var(--cs-violet-wash);
+html.dark [class~="bg-purple-300"],
+html.dark [class~="bg-orange-50"],
+html.dark [class~="bg-orange-50/60"],
+html.dark [class~="bg-orange-50/70"],
+html.dark [class~="bg-orange-100"],
+html.dark [class~="bg-orange-300"],
+html.dark [class~="bg-amber-50"],
+html.dark [class~="bg-amber-100"],
+html.dark [class~="bg-amber-300"] {
+  background-color: var(--cs-orange-wash);
 }
 
+html.dark [class~="from-orange-50"] {
+  --tw-gradient-from: var(--cs-orange-wash);
+}
+
+html.dark [class~="to-orange-50"] {
+  --tw-gradient-to: var(--cs-orange-wash);
+}
+
+html.dark [class~="bg-blue-50/70"],
 html.dark [class~="bg-blue-50"],
 html.dark [class~="bg-blue-100"] {
   background-color: var(--cs-blue-wash);
@@ -153,6 +206,7 @@ html.dark [class~="bg-green-100"] {
   background-color: var(--cs-green-wash);
 }
 
+html.dark [class~="bg-amber-100"],
 html.dark [class~="bg-amber-50"],
 html.dark [class~="bg-amber-50/70"],
 html.dark [class~="bg-yellow-100"] {
@@ -167,6 +221,8 @@ html.dark [class~="bg-rose-300"] {
 }
 
 /* Borders and separators */
+html.dark [class~="border-slate-200/70"],
+html.dark [class~="border-slate-200/90"],
 html.dark [class~="border-slate-50"],
 html.dark [class~="border-slate-100"],
 html.dark [class~="border-slate-200"],
@@ -180,28 +236,40 @@ html.dark [class~="divide-zinc-200"] {
   border-color: var(--cs-border);
 }
 
-html.dark [class~="divide-slate-100"] > :not(:first-child),
-html.dark [class~="divide-zinc-200"] > :not(:first-child) {
+html.dark [class~="divide-slate-100"] > :not(:last-child),
+html.dark [class~="divide-zinc-200"] > :not(:last-child) {
   border-color: var(--cs-border);
 }
 
+html.dark [class~="border-violet-100/60"],
+html.dark [class~="border-violet-100/90"],
+html.dark [class~="border-violet-200/60"],
+html.dark [class~="border-violet-200/80"],
+html.dark [class~="border-purple-200"],
 html.dark [class~="border-violet-100"],
 html.dark [class~="border-violet-200"],
 html.dark [class~="border-violet-300"],
-html.dark [class~="border-violet-400"] {
-  border-color: var(--cs-violet-border);
+html.dark [class~="border-violet-400"],
+html.dark [class~="border-orange-100"],
+html.dark [class~="border-orange-200"],
+html.dark [class~="border-orange-300"],
+html.dark [class~="border-orange-400"] {
+  border-color: var(--cs-orange-border);
 }
 
+html.dark [class~="border-blue-100"],
 html.dark [class~="border-blue-200"] {
   border-color: var(--cs-blue-border);
 }
 
+html.dark [class~="border-emerald-200/80"],
 html.dark [class~="border-emerald-100"],
 html.dark [class~="border-emerald-200"],
 html.dark [class~="border-green-200"] {
   border-color: var(--cs-green-border);
 }
 
+html.dark [class~="border-amber-200/80"],
 html.dark [class~="border-amber-100"],
 html.dark [class~="border-amber-200"],
 html.dark [class~="border-amber-300"],
@@ -209,6 +277,7 @@ html.dark [class~="border-yellow-200"] {
   border-color: var(--cs-amber-border);
 }
 
+html.dark [class~="border-rose-200/80"],
 html.dark [class~="border-red-200"],
 html.dark [class~="border-red-300"],
 html.dark [class~="border-red-400"],
@@ -248,6 +317,7 @@ html.dark [class~="text-zinc-400"] {
   color: var(--cs-text-muted);
 }
 
+html.dark [class~="text-purple-800"],
 html.dark [class~="text-violet-950"],
 html.dark [class~="text-violet-900"],
 html.dark [class~="text-violet-800"],
@@ -256,10 +326,18 @@ html.dark [class~="text-violet-600"],
 html.dark [class~="text-violet-600/90"],
 html.dark [class~="text-violet-500"],
 html.dark [class~="text-purple-700"],
-html.dark [class~="text-purple-600"] {
-  color: var(--cs-violet-text);
+html.dark [class~="text-purple-600"],
+html.dark [class~="text-orange-950"],
+html.dark [class~="text-orange-900"],
+html.dark [class~="text-orange-800"],
+html.dark [class~="text-orange-800/90"],
+html.dark [class~="text-orange-500"],
+html.dark [class~="text-amber-700"],
+html.dark [class~="text-amber-600"] {
+  color: var(--cs-orange-text);
 }
 
+html.dark [class~="text-blue-950"],
 html.dark [class~="text-blue-800"],
 html.dark [class~="text-blue-700"],
 html.dark [class~="text-blue-600"],
@@ -277,6 +355,7 @@ html.dark [class~="text-green-600"] {
   color: var(--cs-green-text);
 }
 
+html.dark [class~="text-amber-600"],
 html.dark [class~="text-amber-900"],
 html.dark [class~="text-amber-800"],
 html.dark [class~="text-amber-700"],
@@ -286,6 +365,8 @@ html.dark [class~="text-yellow-600"] {
   color: var(--cs-amber-text);
 }
 
+html.dark [class~="text-rose-900"],
+html.dark [class~="text-rose-800"],
 html.dark [class~="text-red-900"],
 html.dark [class~="text-red-800"],
 html.dark [class~="text-red-700"],
@@ -298,6 +379,10 @@ html.dark [class~="text-rose-500"] {
 }
 
 /* Interactive states, focus indicators and form controls */
+html.dark [class~="hover:bg-slate-50/50"]:hover,
+html.dark [class~="hover:bg-slate-50/80"]:hover,
+html.dark [class~="hover:bg-slate-100/80"]:hover,
+html.dark [class~="hover:bg-slate-200"]:hover,
 html.dark [class~="hover:bg-slate-50"]:hover,
 html.dark [class~="hover:bg-zinc-50"]:hover,
 html.dark [class~="hover:bg-white"]:hover,
@@ -307,10 +392,14 @@ html.dark [class~="hover:bg-zinc-200"]:hover {
   background-color: var(--cs-surface-hover);
 }
 
+html.dark [class~="hover:bg-violet-200"]:hover,
 html.dark [class~="hover:bg-violet-50"]:hover,
 html.dark [class~="hover:bg-violet-100"]:hover,
-html.dark [class~="hover:bg-purple-100"]:hover {
-  background-color: #302751;
+html.dark [class~="hover:bg-purple-100"]:hover,
+html.dark [class~="hover:bg-orange-50"]:hover,
+html.dark [class~="hover:bg-orange-100"]:hover,
+html.dark [class~="hover:bg-amber-100"]:hover {
+  background-color: #4a2d1b;
 }
 
 html.dark [class~="hover:bg-red-50"]:hover,
@@ -324,19 +413,51 @@ html.dark [class~="hover:text-zinc-700"]:hover {
   color: var(--cs-text-primary);
 }
 
+html.dark [class~="hover:text-slate-800"]:hover {
+  color: var(--cs-text-primary);
+}
+
+html.dark [class~="hover:text-violet-700"]:hover,
+html.dark [class~="hover:text-violet-800"]:hover,
+html.dark [class~="hover:text-violet-900"]:hover,
+html.dark [class~="hover:text-violet-950"]:hover,
+html.dark .group:hover [class~="group-hover:text-violet-900"] {
+  color: #e0d6ff;
+}
+
+html.dark [class~="hover:text-blue-950"]:hover {
+  color: #cfe5ff;
+}
+
+html.dark [class~="hover:text-amber-950"]:hover {
+  color: #ffe6a8;
+}
+
+html.dark [class~="hover:text-rose-700"]:hover {
+  color: var(--cs-red-text);
+}
+
+html.dark [class~="hover:border-slate-300"]:hover {
+  border-color: #44536b;
+}
+
+html.dark [class~="hover:border-violet-300"]:hover {
+  border-color: #8b73da;
+}
+
 html.dark [class~="ring-white"],
-html.dark [class~="ring-violet-100"],
-html.dark [class~="ring-violet-200"] {
+html.dark [class~="ring-orange-100"],
+html.dark [class~="ring-orange-200"] {
   --tw-ring-color: #32415b;
 }
 
-html.dark [class~="ring-violet-400"] {
-  --tw-ring-color: #8b73da;
+html.dark [class~="ring-orange-400"] {
+  --tw-ring-color: #fb923c;
 }
 
-html.dark [class~="focus:ring-violet-100"]:focus,
-html.dark [class~="focus:ring-violet-200"]:focus {
-  --tw-ring-color: #48366e;
+html.dark [class~="focus:ring-orange-100"]:focus,
+html.dark [class~="focus:ring-orange-200"]:focus {
+  --tw-ring-color: #6f3d1e;
 }
 
 html.dark input:not([type="checkbox"]):not([type="radio"]),
@@ -346,6 +467,10 @@ html.dark select {
   border-color: var(--cs-border);
   color: var(--cs-text-primary);
   color-scheme: dark;
+}
+
+html.dark :is(input, textarea, select)[class*="focus:border-violet-"]:focus {
+  border-color: #8b73da;
 }
 
 html.dark input::placeholder,
@@ -390,7 +515,7 @@ html.dark .shadow-2xl {
 
 html.dark .theme-toggle-thumb {
   background-color: #f8fafc;
-  color: #6d28d9;
+  color: #c2410c;
 }
 
 /* React Flow ships a few inline light colors, so theme its graph controls and labels here. */

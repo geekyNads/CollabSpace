@@ -4,6 +4,7 @@ import type { LoginResult } from "../types/auth";
 type OAuthMessage = {
   type?: string;
   intent?: "LOGIN" | "LINK";
+  code?: string;
   session?: LoginResult;
   connected?: boolean;
   username?: string;
@@ -41,7 +42,8 @@ export async function runGithubOAuth(intent: GithubOAuthIntent): Promise<OAuthMe
 
     const onMessage = (event: MessageEvent<OAuthMessage>) => {
       if (event.origin !== origin || event.data?.type !== "COLLABSPACE_GITHUB_OAUTH_RESULT") return;
-      if (event.data.error) finish(new Error(event.data.error));
+      if (event.data.code === "GITHUB_ACCOUNT_ADMIN_RESOLUTION_REQUIRED") finish(new Error("An existing GitCollab account needs administrator-assisted resolution before GitHub can be connected. No account was linked."));
+      else if (event.data.error) finish(new Error(event.data.error));
       else finish(undefined, event.data);
     };
     const finish = (error?: Error, value?: OAuthMessage) => {
