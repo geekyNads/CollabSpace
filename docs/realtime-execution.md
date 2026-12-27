@@ -18,7 +18,11 @@ The client tracks a visible live/reconnecting state. If the socket is unavailabl
 
 The app shell keeps one subscription for the current workspace (`client/src/lib/realtime.ts`). Any event marks that workspace's cached GitHub activity, tasks, overview, pull requests, contributors, and repositories as out of date, and React Query refetches the ones on screen. Bursts are grouped into one refresh, and a reconnect triggers a refresh to cover missed events. GitHub-wide issue discovery is not refreshed because it uses the GitHub search quota.
 
-Webhooks are processed by a separate worker, which publishes through the Redis adapter. The API must also have `REDIS_URL` configured for those events to reach browsers.
+### Operator requirements
+
+- **Webhook-driven updates need Redis on both sides.** Webhooks are processed by a separate worker (`npm run worker:github`), which publishes through the Redis adapter. Set the same `REDIS_URL` for the API and the worker, or those events never reach browsers. The API logs `Socket.IO Redis adapter enabled.` when it is connected.
+- **Without Redis**, a manual repository sync still updates browsers connected to the same API instance. Webhook changes do not appear live.
+- **GitHub-wide issue discovery is never live.** Only data stored for a connected repository is refreshed.
 
 ## Operational boundary
 
