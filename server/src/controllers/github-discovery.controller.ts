@@ -19,6 +19,7 @@ import {
   recordIssueFeedback,
 } from "../services/github-saved-issues.service.js";
 import { getIssueDetailAndContributionPrep } from "../services/github-issue-detail.service.js";
+import { getContributionProgress as loadContributionProgress } from "../services/github-contribution-progress.service.js";
 import { badRequest } from "../lib/AppError.js";
 
 export async function getDiscoveryIssues(req: Request, res: Response) {
@@ -48,6 +49,10 @@ export async function putContributorProfile(req: Request, res: Response) {
 export async function postContributorProfileSync(req: Request, res: Response) {
   const profile = await syncContributorProfile(req.user!.id);
   res.json({ profile });
+}
+
+export async function getContributionProgress(req: Request, res: Response) {
+  res.json(await loadContributionProgress(req.user!.id));
 }
 
 export async function getIssueDetail(req: Request, res: Response) {

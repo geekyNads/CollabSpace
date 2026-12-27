@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Loader2, Plus, RefreshCw, Sparkles, X } from "lucide-react";
 import GithubOAuthGate from "../components/auth/GithubOAuthGate";
+import ContributionProgressPanel from "../components/github/ContributionProgressPanel";
 import {
   getContributorProfile,
   syncContributorProfile,
@@ -205,6 +206,7 @@ export default function ProfilePage() {
       title="Connect GitHub for your Profile"
       description="Sign in with GitHub OAuth to infer your technologies, customize your contribution preferences, and personalize Issue recommendations."
     >
+      <ContributionProgressPanel />
       <ProfileEditor />
     </GithubOAuthGate>
   );

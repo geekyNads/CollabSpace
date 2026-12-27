@@ -144,6 +144,35 @@ export async function getContributorProfile(): Promise<{ profile: ContributorPro
   return apiFetch<{ profile: ContributorProfile }>("/api/github/discovery/profile");
 }
 
+export interface ContributionProgress {
+  githubLogin: string | null;
+  assignedCount: number;
+  limit: number;
+  nextStep:
+    | "CONNECT_GITHUB"
+    | "NO_REPOSITORIES"
+    | "ADDRESS_REVIEW"
+    | "LIMIT_REACHED"
+    | "OPEN_PR"
+    | "WAIT_FOR_REVIEW"
+    | "WAIT_FOR_ASSIGNMENT"
+    | "REQUEST_ISSUE";
+  items: Array<{
+    id: string;
+    number: number;
+    title: string;
+    htmlUrl: string;
+    repository: string;
+    stage: "REQUESTED" | "ASSIGNED" | "PR_OPEN" | "CHANGES_REQUESTED" | "MERGED" | "CLOSED";
+    countsTowardLimit: boolean;
+    pullRequest: { number: number; htmlUrl: string } | null;
+  }>;
+}
+
+export async function getContributionProgress(): Promise<ContributionProgress> {
+  return apiFetch<ContributionProgress>("/api/github/discovery/progress");
+}
+
 export async function updateContributorProfile(input: {
   technologies: string[];
   topics: string[];
