@@ -1,16 +1,16 @@
 import "dotenv/config";
-import { UnrecoverableError, Worker } from "bullmq";
+import { UnrecoverableError, Worker, type Job } from "bullmq";
 import { Redis } from "ioredis";
 import { prisma } from "../db/prisma.js";
 import { analyzeRepository } from "../lib/repo-atlas/analyzer.js";
 import { readRepositoryArchive } from "../lib/repo-atlas/archive.js";
-import { ARCHITECTURE_SCHEMA_VERSION } from "../lib/repo-atlas/types.js";
 import { enhanceArchitecture } from "../lib/repo-atlas/enhance.js";
-import { redisUrl } from "../lib/redis.js";
+import { bullMqRedisOptions, observeBullMqRedis, redisUrl } from "../lib/redis.js";
+import { idempotentShutdown } from "../lib/idempotent-shutdown.js";
 import { REPO_ATLAS_QUEUE } from "../queues/repo-atlas.queue.js";
-import { completeJob, createSnapshot, snapshotForCommit, updateJob } from "../repositories/repo-atlas.repository.js";
-import { scheduleRepoAtlasFromPush } from "../services/repo-atlas.service.js";
+import { claimLegacyRepoAtlasJobForWorker, completeJob, createSnapshot, snapshotForCommit, updateJob } from "../repositories/repo-atlas.repository.js";
 import { getGithubAccessToken } from "../services/github-oauth.service.js";
+import { completedArchitectureStage, isReusableAiEnhancedSnapshot } from "../lib/repo-atlas/cache.js";
 
 type JobPayload = { jobId: string; owner: string; name: string; branch?: string | null; userId: string | null; repositoryId: string | null; workspaceId: string | null };
 const api = "https://api.github.com";
@@ -46,10 +46,14 @@ async function getToken(userId: string | null, isPublic: boolean) {
   }
 }
 
-async function processArchitecture(job: JobPayload) {
+async function processArchitecture(job: JobPayload, queueJob: Job<JobPayload>) {
+  if (!await claimLegacyRepoAtlasJobForWorker(job.jobId)) {
+    console.info("Skipped legacy RepoAtlas queue item because PostgreSQL processing owns the job", { jobId: job.jobId });
+    return;
+  }
   const userId = job.userId;
   const token = await getToken(userId, !job.repositoryId);
-  await updateJob(job.jobId, { status: "RUNNING", stage: "FETCHING_REPOSITORY" });
+  await queueJob.updateProgress({ stage: "FETCHING_REPOSITORY" });
   const repoPath = `/repos/${encodeURIComponent(job.owner)}/${encodeURIComponent(job.name)}`;
   const metadata = await (await request(repoPath, token)).json() as { private?: boolean; default_branch?: string; full_name?: string; owner?: { login?: string } };
   if (!job.repositoryId && metadata.private) throw new Error("PUBLIC_REPOSITORY_ONLY");
@@ -59,11 +63,10 @@ async function processArchitecture(job: JobPayload) {
   const commitSha = branchInfo.commit?.sha;
   if (!commitSha) throw new Error("DEFAULT_BRANCH_COMMIT_NOT_FOUND");
   await updateJob(job.jobId, { stage: "ANALYZING_FILES", commit_sha: commitSha });
+  await queueJob.updateProgress({ stage: "ANALYZING_FILES" });
   const cached = await snapshotForCommit({ repositoryId: job.repositoryId, owner: metadata.owner?.login ?? job.owner, name: job.name, commitSha });
-  const cachedSchemaVersion = cached?.graph && typeof cached.graph === "object" && !Array.isArray(cached.graph) ? (cached.graph as { schemaVersion?: unknown }).schemaVersion : undefined;
-  if (cached && cachedSchemaVersion === ARCHITECTURE_SCHEMA_VERSION) {
-    const rerun = await completeJob(job.jobId, { stage: "READY_FROM_CACHE", snapshot_id: cached.id, commit_sha: commitSha });
-    if (rerun && job.repositoryId) await scheduleRepoAtlasFromPush(job.repositoryId);
+  if (cached && isReusableAiEnhancedSnapshot(cached)) {
+    await completeJob(job.jobId, { stage: "READY_AI_ENHANCED_CACHE", snapshot_id: cached.id, commit_sha: commitSha });
     return;
   }
   const archive = await request(`${repoPath}/tarball/${encodeURIComponent(commitSha)}`, token, 60_000);
@@ -78,24 +81,47 @@ async function processArchitecture(job: JobPayload) {
   const safeManifestNames = new Set(["package.json", "pnpm-workspace.yaml", "tsconfig.json", "turbo.json", "nx.json", "pyproject.toml", "requirements.txt", "go.mod", "cargo.toml", "pom.xml", "build.gradle", "composer.json"]);
   const manifestFiles = sourceFiles.filter((file) => safeManifestNames.has(file.path.split("/").at(-1)?.toLowerCase() ?? ""));
   const readme = sourceFiles.find((file) => file.path.split("/").at(-1)?.toLowerCase() === "readme.md")?.content;
-  const enhanced = await enhanceArchitecture(graph, { ...(readme ? { readme } : {}), manifests: manifestFiles });
-  const snapshot = await createSnapshot({ repositoryId: job.repositoryId, workspaceId: job.workspaceId, owner: metadata.owner?.login ?? job.owner, name: job.name, commitSha, graph: enhanced.graph, analysisMode: enhanced.mode });
-  const rerun = await completeJob(job.jobId, { stage: "READY", commit_sha: commitSha, snapshot_id: snapshot.id });
-  if (rerun && job.repositoryId) await scheduleRepoAtlasFromPush(job.repositoryId);
+  await updateJob(job.jobId, { stage: "ENHANCING_AI" });
+  await queueJob.updateProgress({ stage: "ENHANCING_AI" });
+  const access = job.repositoryId ? await prisma.github_repositories.findUnique({ where: { id: job.repositoryId }, select: { visibility: true } }) : null;
+  const dbJob = await prisma.repo_atlas_jobs.findUnique({ where: { id: job.jobId }, select: { gemini_consent: true } });
+  const allowGemini = !job.repositoryId || access?.visibility?.toLowerCase() === "public" || dbJob?.gemini_consent === true;
+  const enhanced = allowGemini
+    ? await enhanceArchitecture(graph, { ...(readme ? { readme } : {}), manifests: manifestFiles })
+    : { graph, mode: "STATIC" as const };
+  const snapshot = await createSnapshot({ repositoryId: job.repositoryId, workspaceId: job.workspaceId, owner: metadata.owner?.login ?? job.owner, name: job.name, branchName: branch, commitSha, graph: enhanced.graph, analysisMode: enhanced.mode });
+  await completeJob(job.jobId, { stage: completedArchitectureStage(enhanced.mode), commit_sha: commitSha, snapshot_id: snapshot.id });
 }
 
 const redis = redisUrl();
 if (!redis) throw new Error("REDIS_URL is required to run RepoAtlas architecture analysis");
-const connection = new Redis(redis, { maxRetriesPerRequest: null });
-const worker = new Worker<JobPayload>(REPO_ATLAS_QUEUE, (job) => processArchitecture(job.data), { connection, concurrency: 2 });
+const connection = new Redis(redis, bullMqRedisOptions());
+observeBullMqRedis(connection, "RepoAtlas worker");
+const worker = new Worker<JobPayload>(REPO_ATLAS_QUEUE, (job) => processArchitecture(job.data, job), { connection, concurrency: 2 });
+worker.on("error", (error) => console.error("RepoAtlas worker error", error.name));
 worker.on("failed", async (job, error) => {
   if (!job) return;
   const final = error instanceof UnrecoverableError || job.attemptsMade >= (job.opts.attempts ?? 1);
-  await updateJob(job.data.jobId, { status: final ? "FAILED" : "QUEUED", stage: final ? "FAILED" : "RETRYING", ...(final ? { active_key: null, finished_at: new Date() } : {}), error_message: final ? (error.message || "ANALYSIS_FAILED").slice(0, 500) : null }).catch(() => undefined);
+  const failedDuringAi = typeof job.progress === "object" && job.progress !== null && "stage" in job.progress && job.progress.stage === "ENHANCING_AI";
+  await updateJob(job.data.jobId, { status: final ? "FAILED" : "QUEUED", stage: final ? (failedDuringAi ? "AI_FAILED" : "FAILED") : (failedDuringAi ? "AI_RETRYING" : "RETRYING"), ...(final ? { active_key: null, finished_at: new Date() } : {}), error_message: final ? (error.message || "ANALYSIS_FAILED").slice(0, 500) : null }).catch(() => undefined);
 });
 worker.on("completed", (job) => console.info("RepoAtlas snapshot created", { jobId: job.data.jobId }));
 console.info("RepoAtlas architecture worker ready.");
 
-async function shutdown() { await worker.close(); await connection.quit(); await prisma.$disconnect(); }
-process.once("SIGINT", () => { void shutdown().finally(() => process.exit(0)); });
-process.once("SIGTERM", () => { void shutdown().finally(() => process.exit(0)); });
+const shutdown = idempotentShutdown(async () => {
+  let firstFailure: unknown;
+  try { await worker.close(); } catch (error) { firstFailure = error; }
+  try { await connection.quit(); } catch (error) { connection.disconnect(); firstFailure ??= error; }
+  try { await prisma.$disconnect(); } catch (error) { firstFailure ??= error; }
+  if (firstFailure) throw firstFailure;
+});
+
+function handleShutdown(signal: NodeJS.Signals) {
+  console.info(`RepoAtlas worker received ${signal}; waiting for active analysis to finish.`);
+  void shutdown().catch((error: unknown) => {
+    console.error("RepoAtlas worker shutdown failed", error instanceof Error ? error.name : "UnknownError");
+    process.exitCode = 1;
+  });
+}
+process.once("SIGINT", handleShutdown);
+process.once("SIGTERM", handleShutdown);

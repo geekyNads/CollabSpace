@@ -1148,6 +1148,7 @@ model repo_atlas_snapshots {
   workspace_id    String?              @db.Uuid
   owner_login     String               @db.VarChar(255)
   repository_name String               @db.VarChar(255)
+    branch_name     String?              @db.VarChar(200)
   commit_sha      String               @db.VarChar(64)
   graph           Json
   analysis_mode   String               @default("STATIC") @db.VarChar(24)
@@ -1159,6 +1160,7 @@ model repo_atlas_snapshots {
 
   @@unique([repository_id, commit_sha], map: "uq_repo_atlas_snapshot_repository_commit")
   @@index([owner_login, repository_name, commit_sha], map: "idx_repo_atlas_public_snapshot")
+    @@index([owner_login, repository_name, branch_name, created_at(sort: Desc)], map: "idx_repo_atlas_public_snapshot_branch")
   @@index([workspace_id, created_at(sort: Desc)], map: "idx_repo_atlas_snapshot_workspace")
 }
 
@@ -1179,6 +1181,17 @@ model repo_atlas_task_links {
 model repo_atlas_jobs {
   id              String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   active_key      String?               @unique(map: "uq_repo_atlas_active_key") @db.VarChar(512)
+  idempotency_key String?               @unique(map: "uq_repo_atlas_idempotency_key") @db.VarChar(128)
+  processing_mode String                @default("LEGACY_REDIS") @db.VarChar(20)
+  branch_name     String?               @db.VarChar(200)
+  gemini_consent  Boolean               @default(false)
+  lease_owner     String?               @db.VarChar(128)
+  lease_token     String?               @db.Uuid
+  lease_expires_at DateTime?             @db.Timestamptz(6)
+  attempt_count   Int                   @default(0)
+  retry_limit     Int                   @default(3)
+  next_retry_at   DateTime?             @db.Timestamptz(6)
+  checkpoint      Json?
   rerun_requested Boolean               @default(false)
   repository_id   String?               @db.Uuid
   workspace_id    String?               @db.Uuid
@@ -1201,4 +1214,5 @@ model repo_atlas_jobs {
   @@index([repository_id, created_at(sort: Desc)], map: "idx_repo_atlas_job_repository_time")
   @@index([workspace_id, created_at(sort: Desc)], map: "idx_repo_atlas_job_workspace_time")
   @@index([status, updated_at], map: "idx_repo_atlas_job_status")
+  @@index([processing_mode, status, next_retry_at, lease_expires_at], map: "idx_repo_atlas_job_claim")
 }

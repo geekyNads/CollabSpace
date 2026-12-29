@@ -16,7 +16,7 @@ export default function PublicIssueContextPage() {
 
   if (!valid) {
     return (
-      <div className="mx-auto max-w-3xl rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">
+      <div className="gc-context-result-page rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-700">
         Invalid repository or issue number.
       </div>
     );
@@ -24,7 +24,7 @@ export default function PublicIssueContextPage() {
 
   if (query.isLoading) {
     return (
-      <div className="mx-auto flex max-w-3xl flex-col items-center justify-center py-20 text-center">
+      <div className="gc-context-result-page flex flex-col items-center justify-center py-20 text-center">
         <Loader2 className="h-7 w-7 animate-spin text-orange-800" />
         <p className="mt-3 text-sm text-slate-500">Loading issue context…</p>
       </div>
@@ -33,7 +33,7 @@ export default function PublicIssueContextPage() {
 
   if (query.isError || !query.data) {
     return (
-      <div className="mx-auto max-w-3xl rounded-2xl border border-rose-200 bg-white p-6 shadow-sm dark:border-rose-900 dark:bg-slate-900">
+      <div className="gc-context-result-page rounded-2xl border border-rose-200 bg-white p-6 shadow-sm dark:border-rose-900 dark:bg-slate-900">
         <p className="text-sm font-medium text-rose-700 dark:text-rose-400">
           {query.error instanceof Error ? query.error.message : "Could not load issue context."}
         </p>
@@ -52,7 +52,7 @@ export default function PublicIssueContextPage() {
   const repoPath = `/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 pb-10">
+    <div className="gc-context-result-page space-y-6 pb-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link to={repoPath} className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-orange-800 dark:text-slate-300">
           <ArrowLeft className="h-3.5 w-3.5" />

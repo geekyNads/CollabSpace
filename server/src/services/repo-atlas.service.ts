@@ -1,14 +1,15 @@
 import { AppError, notFound, serviceUnavailable, badRequest, forbidden } from "../lib/AppError.js";
+import { createHash, randomUUID } from "node:crypto";
 import { prisma } from "../db/prisma.js";
 import { decryptIntegrationCredentials } from "../lib/integration-crypto.js";
-import { getRepoAtlasQueue } from "../queues/repo-atlas.queue.js";
-import { activeConnectedJob, activePublicJob, createConnectedJob, createPublicJobUnderLimit, findAccessibleRepository, latestConnectedJob, latestConnectedSnapshot, latestPublicJob, latestPublicSnapshot, requestConnectedJobRerun, snapshotForCommit } from "../repositories/repo-atlas.repository.js";
+import { advanceRepoAtlasJob } from "./repo-atlas-durable.service.js";
+import { activeConnectedJob, activePublicJob, createConnectedJob, createPublicJobUnderLimit, expireStaleConnectedJobs, expireStalePublicJobs, findAccessibleRepository, latestConnectedJob, latestConnectedSnapshot, latestPublicJob, latestPublicSnapshot, recoverExpiredRepoAtlasLease } from "../repositories/repo-atlas.repository.js";
 
 const slug = /^[A-Za-z0-9_.-]{1,100}$/;
 const branchRe = /^[A-Za-z0-9_./-]{1,200}$/;
 const isUniqueConflict = (error: unknown) => Boolean(error && typeof error === "object" && "code" in error && error.code === "P2002");
-const jobView = (job: { id: string; status: string; stage: string; error_message: string | null; commit_sha: string | null; created_at: Date; finished_at: Date | null }) => ({ id: job.id, status: job.status, stage: job.stage, error_message: job.error_message, commit_sha: job.commit_sha, created_at: job.created_at, finished_at: job.finished_at });
-const snapshotView = (snapshot: { id: string; owner_login: string; repository_name: string; commit_sha: string; graph: unknown; analysis_mode: string; created_at: Date } | null) => snapshot ? ({ id: snapshot.id, owner_login: snapshot.owner_login, repository_name: snapshot.repository_name, commit_sha: snapshot.commit_sha, graph: snapshot.graph, analysis_mode: snapshot.analysis_mode, created_at: snapshot.created_at }) : null;
+const jobView = (job: { id: string; status: string; stage: string; error_message: string | null; commit_sha: string | null; created_at: Date; finished_at: Date | null; processing_mode?: string; gemini_consent?: boolean; next_retry_at?: Date | null }) => ({ id: job.id, status: job.status, stage: job.stage, error_message: job.error_message, commit_sha: job.commit_sha, created_at: job.created_at, finished_at: job.finished_at, ...(job.processing_mode ? { processing_mode: job.processing_mode } : {}), ...(typeof job.gemini_consent === "boolean" ? { gemini_consent: job.gemini_consent } : {}), ...(job.next_retry_at ? { next_retry_at: job.next_retry_at } : {}) });
+const snapshotView = (snapshot: { id: string; owner_login: string; repository_name: string; branch_name: string | null; commit_sha: string; graph: unknown; analysis_mode: string; created_at: Date } | null) => snapshot ? ({ id: snapshot.id, owner_login: snapshot.owner_login, repository_name: snapshot.repository_name, branch_name: snapshot.branch_name, commit_sha: snapshot.commit_sha, graph: snapshot.graph, analysis_mode: snapshot.analysis_mode, created_at: snapshot.created_at }) : null;
 
 function assertPublicRepositoryName(owner: string, name: string) {
   if (!slug.test(owner) || !slug.test(name) || owner === "." || owner === ".." || name === "." || name === "..") throw badRequest("Enter a valid GitHub owner and repository name.");
@@ -24,95 +25,90 @@ export function normalizeBranchName(branch?: string | null): string | null {
   return trimmed;
 }
 
-async function enqueue(job: { id: string; owner_login: string; repository_name: string; requested_by: string | null; repository_id: string | null; workspace_id: string | null }, branch?: string | null) {
-  const queue = getRepoAtlasQueue();
-  if (!queue) throw serviceUnavailable("RepoAtlas requires REDIS_URL and a running RepoAtlas worker.");
-  await queue.add("analyze", { jobId: job.id, owner: job.owner_login, name: job.repository_name, branch: branch ?? null, userId: job.requested_by, repositoryId: job.repository_id, workspaceId: job.workspace_id }, { jobId: job.id, attempts: 3, backoff: { type: "exponential", delay: 3000 }, removeOnComplete: { age: 86400, count: 1000 }, removeOnFail: { age: 7 * 86400, count: 1000 } });
+const durableIdempotencyKey = (scope: string, key?: string | null) => key ? createHash("sha256").update(`${scope}:${key}`).digest("hex") : null;
+type ArchitectureMode = "STATIC" | "AI_ENHANCED";
+function requestedMode(mode: unknown, legacyAiDefault: boolean): ArchitectureMode {
+  if (mode === undefined) return legacyAiDefault ? "AI_ENHANCED" : "STATIC";
+  if (mode !== "STATIC" && mode !== "AI_ENHANCED") throw badRequest("Choose Static or AI-enhanced analysis.");
+  return mode;
+}
+function validatePerRunGeminiKey(value: unknown, mode: ArchitectureMode) {
+  if (value === undefined || value === null || value === "") return undefined;
+  if (mode !== "AI_ENHANCED" || typeof value !== "string" || value.trim().length < 20 || value.length > 2048) throw badRequest("Enter a valid Gemini API key for AI-enhanced analysis.");
+  return value.trim();
 }
 
 export async function getConnectedArchitecture(workspaceId: string, userId: string, repositoryId: string) {
   const repository = await findAccessibleRepository(workspaceId, userId, repositoryId);
   if (!repository) throw notFound("Repository not found or you have not joined it.");
-  const [snapshot, job] = await Promise.all([latestConnectedSnapshot(repositoryId), latestConnectedJob(repositoryId)]);
-  return { repository: { id: repository.id, fullName: repository.full_name, defaultBranch: repository.default_branch }, snapshot: snapshotView(snapshot), job: job ? jobView(job) : null };
+  await expireStaleConnectedJobs(repositoryId);
+  const [snapshot, initialJob] = await Promise.all([latestConnectedSnapshot(repositoryId), latestConnectedJob(repositoryId)]);
+  if (initialJob?.processing_mode === "POSTGRES") await recoverExpiredRepoAtlasLease(initialJob.id);
+  const job = initialJob?.processing_mode === "POSTGRES" ? await latestConnectedJob(repositoryId) : initialJob;
+  return { repository: { id: repository.id, fullName: repository.full_name, defaultBranch: repository.default_branch, visibility: repository.visibility }, snapshot: snapshotView(snapshot), job: job ? jobView(job) : null };
 }
 
-export async function requestConnectedArchitecture(workspaceId: string, userId: string, repositoryId: string) {
+export async function requestConnectedArchitecture(workspaceId: string, userId: string, repositoryId: string, options: { mode?: unknown; allowGemini?: boolean; idempotencyKey?: string | null } = {}) {
   const repository = await findAccessibleRepository(workspaceId, userId, repositoryId);
   if (!repository) throw notFound("Repository not found or you have not joined it.");
+  const mode = requestedMode(options.mode, repository.visibility !== "private" || options.allowGemini === true);
+  if (mode === "AI_ENHANCED" && repository.visibility === "private" && options.allowGemini !== true) throw forbidden("Confirm that you want to send this private repository’s architecture data to Gemini.");
+  if (options.idempotencyKey) {
+    const prior = await prisma.repo_atlas_jobs.findUnique({ where: { idempotency_key: durableIdempotencyKey(`${workspaceId}:${userId}`, options.idempotencyKey)! } });
+    if (prior) return { job: jobView(prior), reused: true };
+  }
   const existing = await activeConnectedJob(repositoryId);
   if (existing) return { job: jobView(existing), reused: true };
   let job;
-  try { job = await createConnectedJob({ repositoryId, workspaceId, userId, owner: repository.owner_login, name: repository.name }); }
-  catch (error) { if (isUniqueConflict(error)) { const current = await activeConnectedJob(repositoryId); if (current) return { job: jobView(current), reused: true }; } throw error; }
-  try { await enqueue(job); } catch (error) {
-    await import("../repositories/repo-atlas.repository.js").then(({ updateJob }) => updateJob(job.id, { status: "FAILED", stage: "QUEUE_UNAVAILABLE", active_key: null, error_message: error instanceof Error ? error.message.slice(0, 500) : "QUEUE_UNAVAILABLE", finished_at: new Date() }));
-    throw serviceUnavailable("Architecture map queue is unavailable. Start Redis and the RepoAtlas worker, then retry.");
-  }
+  try { job = await createConnectedJob({ repositoryId, workspaceId, userId, owner: repository.owner_login, name: repository.name, branch: repository.default_branch, geminiConsent: mode === "AI_ENHANCED", idempotencyKey: durableIdempotencyKey(`${workspaceId}:${userId}`, options.idempotencyKey) }); }
+  catch (error) { if (isUniqueConflict(error)) { if (options.idempotencyKey) { const prior = await prisma.repo_atlas_jobs.findUnique({ where: { idempotency_key: durableIdempotencyKey(`${workspaceId}:${userId}`, options.idempotencyKey)! } }); if (prior) return { job: jobView(prior), reused: true }; } const current = await activeConnectedJob(repositoryId); if (current) return { job: jobView(current), reused: true }; } throw error; }
   return { job: jobView(job), reused: false };
 }
 
-async function resolvePublicBranchCommit(owner: string, name: string, branch: string): Promise<{ commitSha: string; defaultBranch: string | null } | null> {
+async function publicRepositoryDefaultBranch(owner: string, name: string) {
   const fallbackToken = process.env.GITHUB_FALLBACK_TOKEN || process.env.GITHUB_TOKEN || null;
-  const headers: Record<string, string> = {
-    accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "GitCollab-Architecture",
-    ...(fallbackToken ? { authorization: `Bearer ${fallbackToken}` } : {}),
-  };
-  const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`;
-  const [repoRes, branchRes] = await Promise.all([
-    fetch(base, { headers, signal: AbortSignal.timeout(10_000) }),
-    fetch(`${base}/branches/${encodeURIComponent(branch)}`, { headers, signal: AbortSignal.timeout(10_000) }),
-  ]);
-  if (repoRes.status === 404 || branchRes.status === 404) {
-    throw notFound("Public repository or branch not found on GitHub.");
-  }
-  if (!repoRes.ok || !branchRes.ok) return null;
-  const repoData = (await repoRes.json()) as { private?: boolean; default_branch?: string };
-  if (repoData.private) throw notFound("Public repository or branch not found on GitHub.");
-  const branchData = (await branchRes.json()) as { commit?: { sha?: string } };
-  if (!branchData.commit?.sha) return null;
-  return { commitSha: branchData.commit.sha, defaultBranch: repoData.default_branch ?? null };
+  const response = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`, {
+    headers: { accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "GitCollab-Architecture", ...(fallbackToken ? { authorization: `Bearer ${fallbackToken}` } : {}) },
+    signal: AbortSignal.timeout(8_000),
+    redirect: "error",
+  }).catch(() => { throw serviceUnavailable("GitHub could not be reached to verify that this repository is public."); });
+  if (response.status === 404) throw notFound("Public repository not found on GitHub.");
+  if (!response.ok) throw serviceUnavailable(`GitHub repository check failed (${response.status}).`);
+  const data = await response.json() as { private?: boolean; default_branch?: string };
+  if (data.private || !data.default_branch) throw notFound("Public repository not found on GitHub.");
+  return data.default_branch;
 }
 
 export async function getPublicArchitecture(owner: string, name: string, rawBranch?: string | null) {
   assertPublicRepositoryName(owner, name);
-  const branch = normalizeBranchName(rawBranch);
-  if (branch) {
-    const [resolved, activeJob, latestJob] = await Promise.all([
-      resolvePublicBranchCommit(owner, name, branch),
-      activePublicJob(owner, name, branch),
-      latestPublicJob(owner, name),
-    ]);
-    const snapshot = resolved
-      ? await snapshotForCommit({ repositoryId: null, owner, name, commitSha: resolved.commitSha })
-      : null;
-    const job = activeJob ?? (latestJob && (!resolved || latestJob.commit_sha === resolved.commitSha || latestJob.status === "FAILED") ? latestJob : null);
-    return {
-      repository: { owner, name, fullName: `${owner}/${name}`, defaultBranch: resolved?.defaultBranch ?? branch, branch },
-      snapshot: snapshotView(snapshot),
-      job: job ? jobView(job) : null,
-    };
-  }
-  const [snapshot, job] = await Promise.all([latestPublicSnapshot(owner, name), latestPublicJob(owner, name)]);
-  return { repository: { owner, name, fullName: `${owner}/${name}`, defaultBranch: null }, snapshot: snapshotView(snapshot), job: job ? jobView(job) : null };
+  const defaultBranch = await publicRepositoryDefaultBranch(owner, name);
+  const branch = normalizeBranchName(rawBranch) ?? defaultBranch;
+  await expireStalePublicJobs(owner, name, branch);
+  const [snapshot, branchJob, defaultBranchJob, latestJob] = await Promise.all([
+    latestPublicSnapshot(owner, name, branch),
+    activePublicJob(owner, name, branch),
+    branch === defaultBranch ? activePublicJob(owner, name) : Promise.resolve(null),
+    latestPublicJob(owner, name),
+  ]);
+  const activeJob = branchJob ?? defaultBranchJob;
+  const initialJob = activeJob ?? (latestJob && (latestJob.branch_name === branch || latestJob.status === "FAILED") ? latestJob : null);
+  if (initialJob?.processing_mode === "POSTGRES" && initialJob.status === "RUNNING") await recoverExpiredRepoAtlasLease(initialJob.id);
+  const refreshed = initialJob?.processing_mode === "POSTGRES" ? await latestPublicJob(owner, name) : initialJob;
+  const job = refreshed && (refreshed.branch_name === branch || refreshed.status === "FAILED") ? refreshed : null;
+  return { repository: { owner, name, fullName: `${owner}/${name}`, defaultBranch, branch }, snapshot: snapshotView(snapshot), job: job ? jobView(job) : null };
 }
 
-export async function requestPublicArchitecture(userId: string | null, owner: string, name: string, rateLimitKey = userId ?? "anonymous", rawBranch?: string | null) {
+export async function requestPublicArchitecture(userId: string | null, owner: string, name: string, rateLimitKey = userId ?? "anonymous", rawBranch?: string | null, requestKey?: string | null, options: { mode?: unknown } = {}) {
   assertPublicRepositoryName(owner, name);
   const branch = normalizeBranchName(rawBranch);
+  const mode = requestedMode(options.mode, true);
   let result;
-  try { result = await createPublicJobUnderLimit({ userId, rateLimitKey, owner, name, branch, since: new Date(Date.now() - 60 * 60 * 1000), limit: 5 }); }
+  try { result = await createPublicJobUnderLimit({ userId, rateLimitKey, owner, name, branch, geminiConsent: mode === "AI_ENHANCED", idempotencyKey: durableIdempotencyKey(rateLimitKey, requestKey), since: new Date(Date.now() - 60 * 60 * 1000), limit: 5 }); }
   catch (error) { if (isUniqueConflict(error)) { const current = await activePublicJob(owner, name, branch); if (current) return { job: jobView(current), reused: true }; } throw error; }
   if (result.rateLimited) throw new AppError("Public repository map limit reached. Try again in an hour.", 429);
   if (!result.job) throw serviceUnavailable("Could not create the architecture analysis job.");
   if (result.reused) return { job: jobView(result.job), reused: true };
   const job = result.job;
-  try { await enqueue(job, branch); } catch (error) {
-    await import("../repositories/repo-atlas.repository.js").then(({ updateJob }) => updateJob(job.id, { status: "FAILED", stage: "QUEUE_UNAVAILABLE", active_key: null, error_message: error instanceof Error ? error.message.slice(0, 500) : "QUEUE_UNAVAILABLE", finished_at: new Date() }));
-    throw serviceUnavailable("Architecture map queue is unavailable. Start Redis and the RepoAtlas worker, then retry.");
-  }
   return { job: jobView(job), reused: false };
 }
 
@@ -243,30 +239,26 @@ export async function getPublicIssueContext(owner: string, name: string, issueNu
   };
 }
 
-export async function scheduleRepoAtlasFromPush(repositoryId: string) {
-  const repository = await import("../db/prisma.js").then(({ prisma }) => prisma.github_repositories.findUnique({ where: { id: repositoryId }, select: { id: true, workspace_id: true, connected_by: true, owner_login: true, name: true } }));
-  if (!repository) return;
-  const activeJob = await activeConnectedJob(repository.id);
-  if (activeJob) {
-    if (activeJob.status === "RUNNING") await requestConnectedJobRerun(activeJob.id);
-    return;
-  }
-  let job;
-  try { job = await createConnectedJob({ repositoryId: repository.id, workspaceId: repository.workspace_id, userId: repository.connected_by, owner: repository.owner_login, name: repository.name }); }
-  catch (error) { if (isUniqueConflict(error)) return; throw error; }
-  try {
-    const queue = getRepoAtlasQueue();
-    if (!queue) throw serviceUnavailable("RepoAtlas worker queue is unavailable.");
-    await queue.add("analyze", { jobId: job.id, owner: job.owner_login, name: job.repository_name, userId: job.requested_by, repositoryId: job.repository_id, workspaceId: job.workspace_id }, { jobId: job.id, delay: 15_000, attempts: 3, backoff: { type: "exponential", delay: 3000 }, removeOnComplete: { age: 86400, count: 1000 }, removeOnFail: { age: 7 * 86400, count: 1000 } });
-  } catch (error) {
-    await import("../repositories/repo-atlas.repository.js").then(({ updateJob }) => updateJob(job.id, { status: "FAILED", stage: "QUEUE_UNAVAILABLE", active_key: null, error_message: error instanceof Error ? error.message.slice(0, 500) : "QUEUE_UNAVAILABLE", finished_at: new Date() }));
-  }
-}
-
 export async function getRepoAtlasJob(workspaceId: string, userId: string, jobId: string) {
   const job = await import("../db/prisma.js").then(({ prisma }) => prisma.repo_atlas_jobs.findFirst({ where: { id: jobId, workspace_id: workspaceId, repository_id: { not: null }, repositories: { members: { some: { user_id: userId } } } }, include: { snapshot: true } }));
   if (!job) throw notFound("Architecture analysis job not found.");
-  return { job: jobView(job), snapshot: snapshotView(job.snapshot) };
+  if (job.processing_mode === "POSTGRES") await recoverExpiredRepoAtlasLease(job.id);
+  const refreshed = job.processing_mode === "POSTGRES" ? await import("../db/prisma.js").then(({ prisma }) => prisma.repo_atlas_jobs.findUnique({ where: { id: jobId }, include: { snapshot: true } })) : job;
+  return refreshed ? { job: jobView(refreshed), snapshot: snapshotView(refreshed.snapshot) } : { job: jobView(job), snapshot: snapshotView(job.snapshot) };
+}
+
+export async function advanceConnectedArchitecture(workspaceId: string, userId: string, jobId: string, geminiApiKey?: unknown) {
+  const key = validatePerRunGeminiKey(geminiApiKey, "AI_ENHANCED");
+  const result = await advanceRepoAtlasJob(jobId, { workspaceId, userId, ...(key ? { geminiApiKey: key } : {}) });
+  if (!result) throw notFound("Architecture analysis job not found.");
+  return result;
+}
+
+export async function advancePublicArchitecture(jobId: string, geminiApiKey?: unknown) {
+  const key = validatePerRunGeminiKey(geminiApiKey, "AI_ENHANCED");
+  const result = await advanceRepoAtlasJob(jobId, { publicOnly: true, ...(key ? { geminiApiKey: key } : {}) });
+  if (!result) throw notFound("Public Architecture analysis job not found.");
+  return result;
 }
 
 const textSourcePath = /\.(md|txt|json|ya?ml|toml|xml|html?|css|scss|sass|less|js|jsx|ts|tsx|mjs|cjs|py|go|rs|java|kt|php|rb|cs|vue|svelte|sh|ps1|sql|prisma|graphql|gql)$/i;

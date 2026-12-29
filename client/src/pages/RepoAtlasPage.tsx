@@ -3,12 +3,25 @@ import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ChevronDown, Code2, Copy, Download, ExternalLink, FileDown, Info, Loader2, RefreshCw, X } from "lucide-react";
 import { useWorkspace } from "../context/WorkspaceContext";
-import { exportRepositoryContext, generatePublicRepoAtlas, generateRepoAtlas, getPublicRepoAtlas, getRepoAtlas, type RepoAtlasGraph, type RepoAtlasResponse } from "../api/repoAtlas";
+import { advancePublicRepoAtlas, advanceRepoAtlas, exportRepositoryContext, generatePublicRepoAtlas, generateRepoAtlas, getPublicRepoAtlas, getRepoAtlas, type RepoAtlasGraph, type RepoAtlasResponse } from "../api/repoAtlas";
 import { ApiError } from "../lib/api";
 import RepoAtlasDiagramView from "../components/repo-atlas/RepoAtlasDiagram";
 import ContextExportPanel from "../components/repo-atlas/ContextExportPanel";
 
 const active = (status?: string | null) => status === "QUEUED" || status === "RUNNING";
+
+function failedJobMessage(job: { stage?: string | null; error_message?: string | null }) {
+  if (job.stage === "AI_FAILED") {
+    return "AI enhancement failed after retries. A static fallback may still be available below. " + (job.error_message || "Try again later.");
+  }
+  if (job.stage === "QUEUE_UNAVAILABLE") {
+    return "Architecture map queue is unavailable. Start Redis and the RepoAtlas worker, then retry.";
+  }
+  if (job.stage === "WORKER_UNAVAILABLE") {
+    return job.error_message || "Architecture map worker did not pick up this job in time. Ensure Redis and the RepoAtlas worker are running, then retry.";
+  }
+  return "Map generation failed. " + (job.error_message || "Try again when the RepoAtlas worker is running.");
+}
 
 function mermaidSource(graph: RepoAtlasGraph) {
   const diagram = graph.diagram;
@@ -41,7 +54,17 @@ export default function RepoAtlasPage() {
   const [message, setMessage] = useState("");
   const [cooldownUntil, setCooldownUntil] = useState(0);
   const [now, setNow] = useState(Date.now);
+  const [geminiConsentChoice, setGeminiConsentChoice] = useState<{ scope: string; allowed: boolean } | null>(null);
+  const [analysisMode, setAnalysisMode] = useState<"STATIC" | "AI_ENHANCED">("STATIC");
+  const [geminiApiKey, setGeminiApiKey] = useState("");
+  const geminiApiKeyRef = useRef("");
+  useEffect(() => { geminiApiKeyRef.current = geminiApiKey; }, [geminiApiKey]);
+  const [resumePolling, setResumePolling] = useState(0);
+  const [pollingStoppedForJob, setPollingStoppedForJob] = useState<string | null>(null);
   const handledRateErrors = useRef(new WeakSet<Error>());
+  const idempotencyKey = useRef<{ scope: string; key: string } | null>(null);
+  const consentScope = `${workspaceId}:${repositoryId}:${owner}:${repoParam}:${branch}`;
+  const geminiConsent = geminiConsentChoice?.scope === consentScope && geminiConsentChoice.allowed;
   const queryKey = useMemo(() => isPublic ? ["repo-atlas-public", owner, repoParam, branch || "default"] : ["repo-atlas", workspaceId, repositoryId], [isPublic, owner, repoParam, branch, workspaceId, repositoryId]);
   const query = useQuery({
     queryKey,
@@ -49,19 +72,62 @@ export default function RepoAtlasPage() {
     enabled: isPublic || Boolean(workspaceId && repositoryId),
     retry: (count, error) => !(error instanceof ApiError && error.status === 429) && count < 2,
     refetchOnReconnect: false,
-    refetchInterval: (q) => q.state.error instanceof ApiError && q.state.error.status === 429
-      ? false : active(q.state.data?.job?.status) ? 10_000 : false,
+    refetchInterval: false,
   });
   const generate = useMutation({
-    mutationFn: () => isPublic ? generatePublicRepoAtlas(owner, repoParam, branch || undefined) : generateRepoAtlas(workspaceId, repositoryId),
-    onSuccess: ({ job }) => {
-      queryClient.setQueryData<RepoAtlasResponse>(queryKey, (previous) => previous ? { ...previous, job } : previous);
+    mutationFn: () => {
+      if (!idempotencyKey.current || idempotencyKey.current.scope !== consentScope) idempotencyKey.current = { scope: consentScope, key: globalThis.crypto.randomUUID() };
+      const key = idempotencyKey.current.key;
+      return isPublic
+        ? generatePublicRepoAtlas(owner, repoParam, branch || undefined, key, { mode: analysisMode })
+        : generateRepoAtlas(workspaceId, repositoryId, { mode: analysisMode, allowGemini: geminiConsent, idempotencyKey: key });
     },
+    onSuccess: ({ job }) => {
+      idempotencyKey.current = null;
+      queryClient.setQueryData<RepoAtlasResponse>(queryKey, (previous) => previous ? { ...previous, job } : previous);
+      setPollingStoppedForJob(null);
+      void queryClient.invalidateQueries({ queryKey });
+    },
+    onError: () => { void queryClient.invalidateQueries({ queryKey }); },
   });
   const response = query.data;
   const snapshot = response?.snapshot;
   const graph = snapshot?.graph;
   const job = response?.job;
+  const effectiveGeminiConsent = active(job?.status) ? job?.gemini_consent === true : geminiConsent;
+  const canStartSelectedMode = analysisMode !== "AI_ENHANCED" || response?.repository.visibility !== "private" || effectiveGeminiConsent;
+  const jobId = job?.id;
+  const jobIsActive = active(job?.status);
+  const processingMode = job?.processing_mode;
+  const pollingStopped = pollingStoppedForJob === jobId;
+  useEffect(() => {
+    if (!jobId || !jobIsActive) return;
+    let cancelled = false;
+    let attempt = 0;
+    const startedAt = Date.now();
+    const pause = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+    const run = async () => {
+      while (!cancelled) {
+        if (Date.now() - startedAt >= 5 * 60_000) { setPollingStoppedForJob(jobId); return; }
+        let serverRetryDelay = 0;
+        try {
+          const perRunKey = geminiApiKeyRef.current.trim();
+          const result = isPublic ? await advancePublicRepoAtlas(jobId, perRunKey || undefined) : await advanceRepoAtlas(workspaceId, jobId, perRunKey || undefined);
+          if (result.job.next_retry_at) serverRetryDelay = Math.max(0, new Date(result.job.next_retry_at).getTime() - Date.now());
+          if (result.job.status === "COMPLETED" || result.job.status === "FAILED") setGeminiApiKey("");
+          await queryClient.invalidateQueries({ queryKey });
+        } catch (error) {
+          if (error instanceof ApiError) serverRetryDelay = error.retryAfterMs ?? 0;
+          if (!cancelled) await queryClient.invalidateQueries({ queryKey });
+        }
+        const delay = Math.max(serverRetryDelay, Math.min(1_500 * 2 ** Math.min(attempt, 4), 20_000));
+        attempt += 1;
+        await pause(delay);
+      }
+    };
+    void run();
+    return () => { cancelled = true; };
+  }, [jobId, jobIsActive, processingMode, isPublic, workspaceId, queryClient, queryKey, resumePolling]);
   useEffect(() => {
     const errors = [query.error, generate.error].filter((error): error is ApiError => error instanceof ApiError && error.status === 429 && !handledRateErrors.current.has(error));
     if (!errors.length) return;
@@ -144,12 +210,42 @@ export default function RepoAtlasPage() {
           </div>}
         </div>
         <button className="atlas-action" onClick={editMermaid} disabled={!graph?.diagram}><Code2 size={16}/>Edit in Mermaid<ExternalLink size={13}/></button>
-        {snapshot && <button className="atlas-action atlas-primary" onClick={() => generate.mutate()} disabled={generate.isPending || active(job?.status) || waitSeconds > 0}>{generate.isPending || active(job?.status) ? <Loader2 size={16} className="animate-spin"/> : <RefreshCw size={16}/>} {waitSeconds > 0 ? "Retry in " + waitSeconds + "s" : "Regenerate"}</button>}
+        {snapshot && <button className="atlas-action atlas-primary" onClick={() => generate.mutate()} disabled={generate.isPending || active(job?.status) || waitSeconds > 0 || !canStartSelectedMode}>{generate.isPending || active(job?.status) ? <Loader2 size={16} className="animate-spin"/> : <RefreshCw size={16}/>} {waitSeconds > 0 ? "Retry in " + waitSeconds + "s" : "Regenerate"}</button>}
       </div>
     </header>
     {generate.error instanceof Error && <p role="alert" className="atlas-notice">{generate.error.message}</p>}
     {query.isError && <div role="alert" className="atlas-notice">{query.error instanceof Error ? query.error.message : "Map updates could not be loaded."} <button className="underline" disabled={waitSeconds > 0} onClick={() => void query.refetch()}>{waitSeconds > 0 ? "Retry in " + waitSeconds + "s" : "Retry updates"}</button></div>}
-    {job?.status === "FAILED" && <p role="alert" className="atlas-notice">Map generation failed. {job.error_message || "Try again when the RepoAtlas worker is running."}</p>}
+    {response.repository.visibility === "private" && <div className="atlas-notice">
+      <label className="flex items-start gap-2"><input type="checkbox" disabled={active(job?.status)} checked={effectiveGeminiConsent} onChange={(event) => setGeminiConsentChoice({ scope: consentScope, allowed: event.target.checked })} />
+        <span>Allow Gemini enhancement for this private repository. This sends its architecture graph and selected README/manifest excerpts to Google. Free-tier submissions may be used to improve Google products.</span>
+      </label>
+      {!geminiConsent && <p className="mt-2">Without this choice, Architecture uses local static analysis and sends no private repository content to Gemini.</p>}
+    </div>}
+    <section className="atlas-notice" aria-label="Architecture analysis mode">
+      <div className="flex flex-wrap items-center gap-2">
+        <strong>Analysis mode</strong>
+        <button type="button" className={`atlas-action ${analysisMode === "STATIC" ? "atlas-primary" : ""}`} disabled={active(job?.status)} aria-pressed={analysisMode === "STATIC"} onClick={() => { setAnalysisMode("STATIC"); setGeminiApiKey(""); }}>Static</button>
+        <button type="button" className={`atlas-action ${analysisMode === "AI_ENHANCED" ? "atlas-primary" : ""}`} disabled={active(job?.status)} aria-pressed={analysisMode === "AI_ENHANCED"} onClick={() => setAnalysisMode("AI_ENHANCED")}>AI-enhanced</button>
+      </div>
+      <p className="mt-2">{analysisMode === "STATIC" ? "Uses repository structure only. No repository content is sent to Gemini." : "Gemini refines the saved static map. A static map remains available if Gemini is unavailable."}</p>
+      {analysisMode === "AI_ENHANCED" && <label className="mt-3 block">
+        <span className="mb-1 block">Use your own Gemini API key (optional)</span>
+        <input className="w-full rounded border px-3 py-2" type="password" autoComplete="new-password" spellCheck={false} value={geminiApiKey} onChange={(event) => setGeminiApiKey(event.target.value)} placeholder="Uses GitCollab’s Gemini key when blank" />
+        <span className="mt-1 block text-sm">Used only for this run and sent over the secure API connection. GitCollab does not store or log it.</span>
+      </label>}
+      {!canStartSelectedMode && <p role="alert" className="mt-2">Confirm private repository sharing above before starting AI enhancement.</p>}
+    </section>
+    {job?.status === "FAILED" && <div role="alert" className="atlas-notice flex flex-wrap items-center justify-between gap-3">
+      <span>{failedJobMessage(job)}</span>
+      <button className="atlas-action" disabled={generate.isPending || active(job.status) || waitSeconds > 0 || !canStartSelectedMode} onClick={() => generate.mutate()}>
+        {generate.isPending ? <Loader2 size={15} className="animate-spin"/> : <RefreshCw size={15}/>} {waitSeconds > 0 ? "Retry in " + waitSeconds + "s" : "Retry"}
+      </button>
+    </div>}
+    {active(job?.status) && <p role="status" className="atlas-notice">{job?.processing_mode === "LEGACY_REDIS" ? "Resuming this saved job with the current processor…" : job?.stage === "ENHANCING_AI" || job?.stage === "AI_RETRYING" ? "Applying Gemini enhancement in a bounded step…" : "Preparing the static architecture in a bounded step…"}</p>}
+    {pollingStopped && active(job?.status) && <p role="status" className="atlas-notice">Automatic processing paused after five minutes. Your job is saved and can resume safely. <button className="underline" onClick={() => { setPollingStoppedForJob(null); setResumePolling((value) => value + 1); }}>Resume processing</button></p>}
+    {snapshot && snapshot.analysis_mode === "AI_ENHANCED" && <p role="status" className="atlas-notice">AI-enhanced Architecture is ready.</p>}
+    {snapshot && snapshot.analysis_mode === "STATIC_FALLBACK" && <p role="status" className="atlas-notice">Static fallback Architecture is ready; Gemini enhancement was unavailable. This result is not AI-enhanced.</p>}
+    {snapshot && snapshot.analysis_mode !== "AI_ENHANCED" && snapshot.analysis_mode !== "STATIC_FALLBACK" && <p role="status" className="atlas-notice">Static Architecture is ready without AI enhancement.{response.repository.visibility === "private" && !geminiConsent ? " No private repository content was sent to Gemini." : ""}</p>}
     {message && <div role="status" className="atlas-notice flex items-center justify-between gap-3">{message}<button onClick={() => setMessage("")} aria-label="Dismiss message"><X size={15}/></button></div>}
     {graph && graph.schemaVersion < 6 && <div className="atlas-notice flex flex-wrap items-center justify-between gap-3">
       <span>This map uses an older snapshot. Regenerate it for detailed connection labels.</span>
@@ -160,7 +256,7 @@ export default function RepoAtlasPage() {
     {diagram ? <>
       {diagram.nodes.length ? <RepoAtlasDiagramView key={snapshot?.id} diagram={diagram} sourceUrl={sourceUrl}/> : <p className="atlas-notice">No source files were mapped.</p>}
     </> : <div className="atlas-empty">
-      {active(job?.status) || generate.isPending ? <><Loader2 size={24} className="animate-spin"/><h2>Preparing the architecture map</h2><p>The worker is reading the repository and its source connections.</p></> : <><Code2 size={24}/><h2>{snapshot ? "Update the architecture map" : "Map this repository"}</h2><p>{snapshot ? "Refresh the map to view individual source files and their connections." : "Generate a map from the repository’s source files."}</p><button className="atlas-action atlas-primary" disabled={waitSeconds > 0} onClick={() => generate.mutate()}>{waitSeconds > 0 ? "Retry in " + waitSeconds + "s" : "Generate map"}</button></>}
+      {active(job?.status) || generate.isPending ? <><Loader2 size={24} className="animate-spin"/><h2>{job?.stage === "ENHANCING_AI" ? "Enhancing the architecture" : "Preparing the architecture map"}</h2><p>{job?.stage === "ENHANCING_AI" ? "Gemini is refining the static analysis." : job?.stage === "AI_RETRYING" ? "Retrying the Gemini request." : "The worker is reading the repository and its source connections."}</p></> : <><Code2 size={24}/><h2>{snapshot ? "Update the architecture map" : "Map this repository"}</h2><p>{snapshot ? "The saved map stays here until you regenerate it." : "Generate a map from the repository’s source files."}</p><button className="atlas-action atlas-primary" disabled={waitSeconds > 0 || !canStartSelectedMode} onClick={() => generate.mutate()}>{waitSeconds > 0 ? "Retry in " + waitSeconds + "s" : "Generate map"}</button></>}
     </div>}
     {graph && <section id="repository-overview" className="atlas-overview">
       <h2>How {response.repository.fullName} works</h2>

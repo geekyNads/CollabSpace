@@ -1,5 +1,7 @@
 # Agent safety model
 
+This guide describes deterministic workspace analysis services retained in the backend. It does not claim that GitCollab currently exposes an autonomous agent interface.
+
 ## Current behavior
 
 Project agents are deterministic analysis roles: Planner, Evidence, Risk, Forecast, Recovery, Execution, and Coordinator. The Coordinator composes a set of the same bounded roles. These runs do not call an LLM, do not execute tools, and cannot change tasks, graph edges, or integrations.

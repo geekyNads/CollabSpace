@@ -3,7 +3,7 @@ import { ExternalLink, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getContributionProgress, type ContributionProgress } from "../../api/githubDiscovery";
 import { useAuth } from "../../hooks/useAuth";
-import { panel, secondaryButton } from "./githubPageStyles";
+import { secondaryButton } from "./githubPageStyles";
 
 const NEXT_STEPS: Record<ContributionProgress["nextStep"], { title: string; detail: string }> = {
   CONNECT_GITHUB: { title: "Connect your GitHub account", detail: "Your assigned issues and pull requests appear here once GitHub is connected from the account menu." },
@@ -79,7 +79,7 @@ export default function ContributionProgressPanel() {
   });
 
   return (
-    <section aria-labelledby="contribution-progress" className={`${panel} mx-auto mb-6 max-w-4xl`}>
+    <section aria-labelledby="contribution-progress" className="gc-profile-panel mb-3.5">
       <h2 id="contribution-progress" className="mb-4 text-lg font-bold text-slate-900">Contribution progress</h2>
       {data ? (
         <ContributionProgressView progress={data} />

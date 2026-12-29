@@ -14,19 +14,41 @@ import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model repo_atlas_jobs
- * 
+ *
  */
 export type repo_atlas_jobsModel = runtime.Types.Result.DefaultSelection<Prisma.$repo_atlas_jobsPayload>
 
 export type AggregateRepo_atlas_jobs = {
   _count: Repo_atlas_jobsCountAggregateOutputType | null
+  _avg: Repo_atlas_jobsAvgAggregateOutputType | null
+  _sum: Repo_atlas_jobsSumAggregateOutputType | null
   _min: Repo_atlas_jobsMinAggregateOutputType | null
   _max: Repo_atlas_jobsMaxAggregateOutputType | null
+}
+
+export type Repo_atlas_jobsAvgAggregateOutputType = {
+  attempt_count: number | null
+  retry_limit: number | null
+}
+
+export type Repo_atlas_jobsSumAggregateOutputType = {
+  attempt_count: number | null
+  retry_limit: number | null
 }
 
 export type Repo_atlas_jobsMinAggregateOutputType = {
   id: string | null
   active_key: string | null
+  idempotency_key: string | null
+  processing_mode: string | null
+  branch_name: string | null
+  gemini_consent: boolean | null
+  lease_owner: string | null
+  lease_token: string | null
+  lease_expires_at: Date | null
+  attempt_count: number | null
+  retry_limit: number | null
+  next_retry_at: Date | null
   rerun_requested: boolean | null
   repository_id: string | null
   workspace_id: string | null
@@ -46,6 +68,16 @@ export type Repo_atlas_jobsMinAggregateOutputType = {
 export type Repo_atlas_jobsMaxAggregateOutputType = {
   id: string | null
   active_key: string | null
+  idempotency_key: string | null
+  processing_mode: string | null
+  branch_name: string | null
+  gemini_consent: boolean | null
+  lease_owner: string | null
+  lease_token: string | null
+  lease_expires_at: Date | null
+  attempt_count: number | null
+  retry_limit: number | null
+  next_retry_at: Date | null
   rerun_requested: boolean | null
   repository_id: string | null
   workspace_id: string | null
@@ -65,6 +97,17 @@ export type Repo_atlas_jobsMaxAggregateOutputType = {
 export type Repo_atlas_jobsCountAggregateOutputType = {
   id: number
   active_key: number
+  idempotency_key: number
+  processing_mode: number
+  branch_name: number
+  gemini_consent: number
+  lease_owner: number
+  lease_token: number
+  lease_expires_at: number
+  attempt_count: number
+  retry_limit: number
+  next_retry_at: number
+  checkpoint: number
   rerun_requested: number
   repository_id: number
   workspace_id: number
@@ -83,9 +126,29 @@ export type Repo_atlas_jobsCountAggregateOutputType = {
 }
 
 
+export type Repo_atlas_jobsAvgAggregateInputType = {
+  attempt_count?: true
+  retry_limit?: true
+}
+
+export type Repo_atlas_jobsSumAggregateInputType = {
+  attempt_count?: true
+  retry_limit?: true
+}
+
 export type Repo_atlas_jobsMinAggregateInputType = {
   id?: true
   active_key?: true
+  idempotency_key?: true
+  processing_mode?: true
+  branch_name?: true
+  gemini_consent?: true
+  lease_owner?: true
+  lease_token?: true
+  lease_expires_at?: true
+  attempt_count?: true
+  retry_limit?: true
+  next_retry_at?: true
   rerun_requested?: true
   repository_id?: true
   workspace_id?: true
@@ -105,6 +168,16 @@ export type Repo_atlas_jobsMinAggregateInputType = {
 export type Repo_atlas_jobsMaxAggregateInputType = {
   id?: true
   active_key?: true
+  idempotency_key?: true
+  processing_mode?: true
+  branch_name?: true
+  gemini_consent?: true
+  lease_owner?: true
+  lease_token?: true
+  lease_expires_at?: true
+  attempt_count?: true
+  retry_limit?: true
+  next_retry_at?: true
   rerun_requested?: true
   repository_id?: true
   workspace_id?: true
@@ -124,6 +197,17 @@ export type Repo_atlas_jobsMaxAggregateInputType = {
 export type Repo_atlas_jobsCountAggregateInputType = {
   id?: true
   active_key?: true
+  idempotency_key?: true
+  processing_mode?: true
+  branch_name?: true
+  gemini_consent?: true
+  lease_owner?: true
+  lease_token?: true
+  lease_expires_at?: true
+  attempt_count?: true
+  retry_limit?: true
+  next_retry_at?: true
+  checkpoint?: true
   rerun_requested?: true
   repository_id?: true
   workspace_id?: true
@@ -148,43 +232,55 @@ export type Repo_atlas_jobsAggregateArgs<ExtArgs extends runtime.Types.Extension
   where?: Prisma.repo_atlas_jobsWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
+   *
    * Determine the order of repo_atlas_jobs to fetch.
    */
   orderBy?: Prisma.repo_atlas_jobsOrderByWithRelationInput | Prisma.repo_atlas_jobsOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
+   *
    * Sets the start position
    */
   cursor?: Prisma.repo_atlas_jobsWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Take `±n` repo_atlas_jobs from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Skip the first `n` repo_atlas_jobs.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
+   *
    * Count returned repo_atlas_jobs
   **/
   _count?: true | Repo_atlas_jobsCountAggregateInputType
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
+   *
+   * Select which fields to average
+  **/
+  _avg?: Repo_atlas_jobsAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
+   * Select which fields to sum
+  **/
+  _sum?: Repo_atlas_jobsSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
    * Select which fields to find the minimum value
   **/
   _min?: Repo_atlas_jobsMinAggregateInputType
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
+   *
    * Select which fields to find the maximum value
   **/
   _max?: Repo_atlas_jobsMaxAggregateInputType
@@ -209,6 +305,8 @@ export type repo_atlas_jobsGroupByArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   _count?: Repo_atlas_jobsCountAggregateInputType | true
+  _avg?: Repo_atlas_jobsAvgAggregateInputType
+  _sum?: Repo_atlas_jobsSumAggregateInputType
   _min?: Repo_atlas_jobsMinAggregateInputType
   _max?: Repo_atlas_jobsMaxAggregateInputType
 }
@@ -216,6 +314,17 @@ export type repo_atlas_jobsGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type Repo_atlas_jobsGroupByOutputType = {
   id: string
   active_key: string | null
+  idempotency_key: string | null
+  processing_mode: string
+  branch_name: string | null
+  gemini_consent: boolean
+  lease_owner: string | null
+  lease_token: string | null
+  lease_expires_at: Date | null
+  attempt_count: number
+  retry_limit: number
+  next_retry_at: Date | null
+  checkpoint: runtime.JsonValue | null
   rerun_requested: boolean
   repository_id: string | null
   workspace_id: string | null
@@ -231,6 +340,8 @@ export type Repo_atlas_jobsGroupByOutputType = {
   updated_at: Date
   finished_at: Date | null
   _count: Repo_atlas_jobsCountAggregateOutputType | null
+  _avg: Repo_atlas_jobsAvgAggregateOutputType | null
+  _sum: Repo_atlas_jobsSumAggregateOutputType | null
   _min: Repo_atlas_jobsMinAggregateOutputType | null
   _max: Repo_atlas_jobsMaxAggregateOutputType | null
 }
@@ -256,6 +367,17 @@ export type repo_atlas_jobsWhereInput = {
   NOT?: Prisma.repo_atlas_jobsWhereInput | Prisma.repo_atlas_jobsWhereInput[]
   id?: Prisma.UuidFilter<"repo_atlas_jobs"> | string
   active_key?: Prisma.StringNullableFilter<"repo_atlas_jobs"> | string | null
+  idempotency_key?: Prisma.StringNullableFilter<"repo_atlas_jobs"> | string | null
+  processing_mode?: Prisma.StringFilter<"repo_atlas_jobs"> | string
+  branch_name?: Prisma.StringNullableFilter<"repo_atlas_jobs"> | string | null
+  gemini_consent?: Prisma.BoolFilter<"repo_atlas_jobs"> | boolean
+  lease_owner?: Prisma.StringNullableFilter<"repo_atlas_jobs"> | string | null
+  lease_token?: Prisma.UuidNullableFilter<"repo_atlas_jobs"> | string | null
+  lease_expires_at?: Prisma.DateTimeNullableFilter<"repo_atlas_jobs"> | Date | string | null
+  attempt_count?: Prisma.IntFilter<"repo_atlas_jobs"> | number
+  retry_limit?: Prisma.IntFilter<"repo_atlas_jobs"> | number
+  next_retry_at?: Prisma.DateTimeNullableFilter<"repo_atlas_jobs"> | Date | string | null
+  checkpoint?: Prisma.JsonNullableFilter<"repo_atlas_jobs">
   rerun_requested?: Prisma.BoolFilter<"repo_atlas_jobs"> | boolean
   repository_id?: Prisma.UuidNullableFilter<"repo_atlas_jobs"> | string | null
   workspace_id?: Prisma.UuidNullableFilter<"repo_atlas_jobs"> | string | null
@@ -279,6 +401,17 @@ export type repo_atlas_jobsWhereInput = {
 export type repo_atlas_jobsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   active_key?: Prisma.SortOrderInput | Prisma.SortOrder
+  idempotency_key?: Prisma.SortOrderInput | Prisma.SortOrder
+  processing_mode?: Prisma.SortOrder
+  branch_name?: Prisma.SortOrderInput | Prisma.SortOrder
+  gemini_consent?: Prisma.SortOrder
+  lease_owner?: Prisma.SortOrderInput | Prisma.SortOrder
+  lease_token?: Prisma.SortOrderInput | Prisma.SortOrder
+  lease_expires_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  attempt_count?: Prisma.SortOrder
+  retry_limit?: Prisma.SortOrder
+  next_retry_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkpoint?: Prisma.SortOrderInput | Prisma.SortOrder
   rerun_requested?: Prisma.SortOrder
   repository_id?: Prisma.SortOrderInput | Prisma.SortOrder
   workspace_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -302,9 +435,20 @@ export type repo_atlas_jobsOrderByWithRelationInput = {
 export type repo_atlas_jobsWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   active_key?: string
+  idempotency_key?: string
   AND?: Prisma.repo_atlas_jobsWhereInput | Prisma.repo_atlas_jobsWhereInput[]
   OR?: Prisma.repo_atlas_jobsWhereInput[]
   NOT?: Prisma.repo_atlas_jobsWhereInput | Prisma.repo_atlas_jobsWhereInput[]
+  processing_mode?: Prisma.StringFilter<"repo_atlas_jobs"> | string
+  branch_name?: Prisma.StringNullableFilter<"repo_atlas_jobs"> | string | null
+  gemini_consent?: Prisma.BoolFilter<"repo_atlas_jobs"> | boolean
+  lease_owner?: Prisma.StringNullableFilter<"repo_atlas_jobs"> | string | null
+  lease_token?: Prisma.UuidNullableFilter<"repo_atlas_jobs"> | string | null
+  lease_expires_at?: Prisma.DateTimeNullableFilter<"repo_atlas_jobs"> | Date | string | null
+  attempt_count?: Prisma.IntFilter<"repo_atlas_jobs"> | number
+  retry_limit?: Prisma.IntFilter<"repo_atlas_jobs"> | number
+  next_retry_at?: Prisma.DateTimeNullableFilter<"repo_atlas_jobs"> | Date | string | null
+  checkpoint?: Prisma.JsonNullableFilter<"repo_atlas_jobs">
   rerun_requested?: Prisma.BoolFilter<"repo_atlas_jobs"> | boolean
   repository_id?: Prisma.UuidNullableFilter<"repo_atlas_jobs"> | string | null
   workspace_id?: Prisma.UuidNullableFilter<"repo_atlas_jobs"> | string | null
@@ -323,11 +467,22 @@ export type repo_atlas_jobsWhereUniqueInput = Prisma.AtLeast<{
   workspaces?: Prisma.XOR<Prisma.WorkspacesNullableScalarRelationFilter, Prisma.workspacesWhereInput> | null
   requester?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
   snapshot?: Prisma.XOR<Prisma.Repo_atlas_snapshotsNullableScalarRelationFilter, Prisma.repo_atlas_snapshotsWhereInput> | null
-}, "id" | "active_key">
+}, "id" | "active_key" | "idempotency_key">
 
 export type repo_atlas_jobsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   active_key?: Prisma.SortOrderInput | Prisma.SortOrder
+  idempotency_key?: Prisma.SortOrderInput | Prisma.SortOrder
+  processing_mode?: Prisma.SortOrder
+  branch_name?: Prisma.SortOrderInput | Prisma.SortOrder
+  gemini_consent?: Prisma.SortOrder
+  lease_owner?: Prisma.SortOrderInput | Prisma.SortOrder
+  lease_token?: Prisma.SortOrderInput | Prisma.SortOrder
+  lease_expires_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  attempt_count?: Prisma.SortOrder
+  retry_limit?: Prisma.SortOrder
+  next_retry_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  checkpoint?: Prisma.SortOrderInput | Prisma.SortOrder
   rerun_requested?: Prisma.SortOrder
   repository_id?: Prisma.SortOrderInput | Prisma.SortOrder
   workspace_id?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -343,8 +498,10 @@ export type repo_atlas_jobsOrderByWithAggregationInput = {
   updated_at?: Prisma.SortOrder
   finished_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.repo_atlas_jobsCountOrderByAggregateInput
+  _avg?: Prisma.repo_atlas_jobsAvgOrderByAggregateInput
   _max?: Prisma.repo_atlas_jobsMaxOrderByAggregateInput
   _min?: Prisma.repo_atlas_jobsMinOrderByAggregateInput
+  _sum?: Prisma.repo_atlas_jobsSumOrderByAggregateInput
 }
 
 export type repo_atlas_jobsScalarWhereWithAggregatesInput = {
@@ -353,6 +510,17 @@ export type repo_atlas_jobsScalarWhereWithAggregatesInput = {
   NOT?: Prisma.repo_atlas_jobsScalarWhereWithAggregatesInput | Prisma.repo_atlas_jobsScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"repo_atlas_jobs"> | string
   active_key?: Prisma.StringNullableWithAggregatesFilter<"repo_atlas_jobs"> | string | null
+  idempotency_key?: Prisma.StringNullableWithAggregatesFilter<"repo_atlas_jobs"> | string | null
+  processing_mode?: Prisma.StringWithAggregatesFilter<"repo_atlas_jobs"> | string
+  branch_name?: Prisma.StringNullableWithAggregatesFilter<"repo_atlas_jobs"> | string | null
+  gemini_consent?: Prisma.BoolWithAggregatesFilter<"repo_atlas_jobs"> | boolean
+  lease_owner?: Prisma.StringNullableWithAggregatesFilter<"repo_atlas_jobs"> | string | null
+  lease_token?: Prisma.UuidNullableWithAggregatesFilter<"repo_atlas_jobs"> | string | null
+  lease_expires_at?: Prisma.DateTimeNullableWithAggregatesFilter<"repo_atlas_jobs"> | Date | string | null
+  attempt_count?: Prisma.IntWithAggregatesFilter<"repo_atlas_jobs"> | number
+  retry_limit?: Prisma.IntWithAggregatesFilter<"repo_atlas_jobs"> | number
+  next_retry_at?: Prisma.DateTimeNullableWithAggregatesFilter<"repo_atlas_jobs"> | Date | string | null
+  checkpoint?: Prisma.JsonNullableWithAggregatesFilter<"repo_atlas_jobs">
   rerun_requested?: Prisma.BoolWithAggregatesFilter<"repo_atlas_jobs"> | boolean
   repository_id?: Prisma.UuidNullableWithAggregatesFilter<"repo_atlas_jobs"> | string | null
   workspace_id?: Prisma.UuidNullableWithAggregatesFilter<"repo_atlas_jobs"> | string | null
@@ -372,6 +540,17 @@ export type repo_atlas_jobsScalarWhereWithAggregatesInput = {
 export type repo_atlas_jobsCreateInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   owner_login: string
   repository_name: string
@@ -391,6 +570,17 @@ export type repo_atlas_jobsCreateInput = {
 export type repo_atlas_jobsUncheckedCreateInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   repository_id?: string | null
   workspace_id?: string | null
@@ -410,6 +600,17 @@ export type repo_atlas_jobsUncheckedCreateInput = {
 export type repo_atlas_jobsUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -429,6 +630,17 @@ export type repo_atlas_jobsUpdateInput = {
 export type repo_atlas_jobsUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   repository_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -448,6 +660,17 @@ export type repo_atlas_jobsUncheckedUpdateInput = {
 export type repo_atlas_jobsCreateManyInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   repository_id?: string | null
   workspace_id?: string | null
@@ -467,6 +690,17 @@ export type repo_atlas_jobsCreateManyInput = {
 export type repo_atlas_jobsUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -482,6 +716,17 @@ export type repo_atlas_jobsUpdateManyMutationInput = {
 export type repo_atlas_jobsUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   repository_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -511,6 +756,17 @@ export type repo_atlas_jobsOrderByRelationAggregateInput = {
 export type repo_atlas_jobsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   active_key?: Prisma.SortOrder
+  idempotency_key?: Prisma.SortOrder
+  processing_mode?: Prisma.SortOrder
+  branch_name?: Prisma.SortOrder
+  gemini_consent?: Prisma.SortOrder
+  lease_owner?: Prisma.SortOrder
+  lease_token?: Prisma.SortOrder
+  lease_expires_at?: Prisma.SortOrder
+  attempt_count?: Prisma.SortOrder
+  retry_limit?: Prisma.SortOrder
+  next_retry_at?: Prisma.SortOrder
+  checkpoint?: Prisma.SortOrder
   rerun_requested?: Prisma.SortOrder
   repository_id?: Prisma.SortOrder
   workspace_id?: Prisma.SortOrder
@@ -527,9 +783,24 @@ export type repo_atlas_jobsCountOrderByAggregateInput = {
   finished_at?: Prisma.SortOrder
 }
 
+export type repo_atlas_jobsAvgOrderByAggregateInput = {
+  attempt_count?: Prisma.SortOrder
+  retry_limit?: Prisma.SortOrder
+}
+
 export type repo_atlas_jobsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   active_key?: Prisma.SortOrder
+  idempotency_key?: Prisma.SortOrder
+  processing_mode?: Prisma.SortOrder
+  branch_name?: Prisma.SortOrder
+  gemini_consent?: Prisma.SortOrder
+  lease_owner?: Prisma.SortOrder
+  lease_token?: Prisma.SortOrder
+  lease_expires_at?: Prisma.SortOrder
+  attempt_count?: Prisma.SortOrder
+  retry_limit?: Prisma.SortOrder
+  next_retry_at?: Prisma.SortOrder
   rerun_requested?: Prisma.SortOrder
   repository_id?: Prisma.SortOrder
   workspace_id?: Prisma.SortOrder
@@ -549,6 +820,16 @@ export type repo_atlas_jobsMaxOrderByAggregateInput = {
 export type repo_atlas_jobsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   active_key?: Prisma.SortOrder
+  idempotency_key?: Prisma.SortOrder
+  processing_mode?: Prisma.SortOrder
+  branch_name?: Prisma.SortOrder
+  gemini_consent?: Prisma.SortOrder
+  lease_owner?: Prisma.SortOrder
+  lease_token?: Prisma.SortOrder
+  lease_expires_at?: Prisma.SortOrder
+  attempt_count?: Prisma.SortOrder
+  retry_limit?: Prisma.SortOrder
+  next_retry_at?: Prisma.SortOrder
   rerun_requested?: Prisma.SortOrder
   repository_id?: Prisma.SortOrder
   workspace_id?: Prisma.SortOrder
@@ -563,6 +844,11 @@ export type repo_atlas_jobsMinOrderByAggregateInput = {
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   finished_at?: Prisma.SortOrder
+}
+
+export type repo_atlas_jobsSumOrderByAggregateInput = {
+  attempt_count?: Prisma.SortOrder
+  retry_limit?: Prisma.SortOrder
 }
 
 export type repo_atlas_jobsCreateNestedManyWithoutRequesterInput = {
@@ -736,6 +1022,17 @@ export type repo_atlas_jobsUncheckedUpdateManyWithoutSnapshotNestedInput = {
 export type repo_atlas_jobsCreateWithoutRequesterInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   owner_login: string
   repository_name: string
@@ -754,6 +1051,17 @@ export type repo_atlas_jobsCreateWithoutRequesterInput = {
 export type repo_atlas_jobsUncheckedCreateWithoutRequesterInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   repository_id?: string | null
   workspace_id?: string | null
@@ -801,6 +1109,17 @@ export type repo_atlas_jobsScalarWhereInput = {
   NOT?: Prisma.repo_atlas_jobsScalarWhereInput | Prisma.repo_atlas_jobsScalarWhereInput[]
   id?: Prisma.UuidFilter<"repo_atlas_jobs"> | string
   active_key?: Prisma.StringNullableFilter<"repo_atlas_jobs"> | string | null
+  idempotency_key?: Prisma.StringNullableFilter<"repo_atlas_jobs"> | string | null
+  processing_mode?: Prisma.StringFilter<"repo_atlas_jobs"> | string
+  branch_name?: Prisma.StringNullableFilter<"repo_atlas_jobs"> | string | null
+  gemini_consent?: Prisma.BoolFilter<"repo_atlas_jobs"> | boolean
+  lease_owner?: Prisma.StringNullableFilter<"repo_atlas_jobs"> | string | null
+  lease_token?: Prisma.UuidNullableFilter<"repo_atlas_jobs"> | string | null
+  lease_expires_at?: Prisma.DateTimeNullableFilter<"repo_atlas_jobs"> | Date | string | null
+  attempt_count?: Prisma.IntFilter<"repo_atlas_jobs"> | number
+  retry_limit?: Prisma.IntFilter<"repo_atlas_jobs"> | number
+  next_retry_at?: Prisma.DateTimeNullableFilter<"repo_atlas_jobs"> | Date | string | null
+  checkpoint?: Prisma.JsonNullableFilter<"repo_atlas_jobs">
   rerun_requested?: Prisma.BoolFilter<"repo_atlas_jobs"> | boolean
   repository_id?: Prisma.UuidNullableFilter<"repo_atlas_jobs"> | string | null
   workspace_id?: Prisma.UuidNullableFilter<"repo_atlas_jobs"> | string | null
@@ -820,6 +1139,17 @@ export type repo_atlas_jobsScalarWhereInput = {
 export type repo_atlas_jobsCreateWithoutWorkspacesInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   owner_login: string
   repository_name: string
@@ -838,6 +1168,17 @@ export type repo_atlas_jobsCreateWithoutWorkspacesInput = {
 export type repo_atlas_jobsUncheckedCreateWithoutWorkspacesInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   repository_id?: string | null
   requested_by?: string | null
@@ -882,6 +1223,17 @@ export type repo_atlas_jobsUpdateManyWithWhereWithoutWorkspacesInput = {
 export type repo_atlas_jobsCreateWithoutRepositoriesInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   owner_login: string
   repository_name: string
@@ -900,6 +1252,17 @@ export type repo_atlas_jobsCreateWithoutRepositoriesInput = {
 export type repo_atlas_jobsUncheckedCreateWithoutRepositoriesInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   workspace_id?: string | null
   requested_by?: string | null
@@ -944,6 +1307,17 @@ export type repo_atlas_jobsUpdateManyWithWhereWithoutRepositoriesInput = {
 export type repo_atlas_jobsCreateWithoutSnapshotInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   owner_login: string
   repository_name: string
@@ -962,6 +1336,17 @@ export type repo_atlas_jobsCreateWithoutSnapshotInput = {
 export type repo_atlas_jobsUncheckedCreateWithoutSnapshotInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   repository_id?: string | null
   workspace_id?: string | null
@@ -1006,6 +1391,17 @@ export type repo_atlas_jobsUpdateManyWithWhereWithoutSnapshotInput = {
 export type repo_atlas_jobsCreateManyRequesterInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   repository_id?: string | null
   workspace_id?: string | null
@@ -1024,6 +1420,17 @@ export type repo_atlas_jobsCreateManyRequesterInput = {
 export type repo_atlas_jobsUpdateWithoutRequesterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1042,6 +1449,17 @@ export type repo_atlas_jobsUpdateWithoutRequesterInput = {
 export type repo_atlas_jobsUncheckedUpdateWithoutRequesterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   repository_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1060,6 +1478,17 @@ export type repo_atlas_jobsUncheckedUpdateWithoutRequesterInput = {
 export type repo_atlas_jobsUncheckedUpdateManyWithoutRequesterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   repository_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1078,6 +1507,17 @@ export type repo_atlas_jobsUncheckedUpdateManyWithoutRequesterInput = {
 export type repo_atlas_jobsCreateManyWorkspacesInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   repository_id?: string | null
   requested_by?: string | null
@@ -1096,6 +1536,17 @@ export type repo_atlas_jobsCreateManyWorkspacesInput = {
 export type repo_atlas_jobsUpdateWithoutWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1114,6 +1565,17 @@ export type repo_atlas_jobsUpdateWithoutWorkspacesInput = {
 export type repo_atlas_jobsUncheckedUpdateWithoutWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   repository_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requested_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1132,6 +1594,17 @@ export type repo_atlas_jobsUncheckedUpdateWithoutWorkspacesInput = {
 export type repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   repository_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requested_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1150,6 +1623,17 @@ export type repo_atlas_jobsUncheckedUpdateManyWithoutWorkspacesInput = {
 export type repo_atlas_jobsCreateManyRepositoriesInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   workspace_id?: string | null
   requested_by?: string | null
@@ -1168,6 +1652,17 @@ export type repo_atlas_jobsCreateManyRepositoriesInput = {
 export type repo_atlas_jobsUpdateWithoutRepositoriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1186,6 +1681,17 @@ export type repo_atlas_jobsUpdateWithoutRepositoriesInput = {
 export type repo_atlas_jobsUncheckedUpdateWithoutRepositoriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requested_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1204,6 +1710,17 @@ export type repo_atlas_jobsUncheckedUpdateWithoutRepositoriesInput = {
 export type repo_atlas_jobsUncheckedUpdateManyWithoutRepositoriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requested_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1222,6 +1739,17 @@ export type repo_atlas_jobsUncheckedUpdateManyWithoutRepositoriesInput = {
 export type repo_atlas_jobsCreateManySnapshotInput = {
   id?: string
   active_key?: string | null
+  idempotency_key?: string | null
+  processing_mode?: string
+  branch_name?: string | null
+  gemini_consent?: boolean
+  lease_owner?: string | null
+  lease_token?: string | null
+  lease_expires_at?: Date | string | null
+  attempt_count?: number
+  retry_limit?: number
+  next_retry_at?: Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: boolean
   repository_id?: string | null
   workspace_id?: string | null
@@ -1240,6 +1768,17 @@ export type repo_atlas_jobsCreateManySnapshotInput = {
 export type repo_atlas_jobsUpdateWithoutSnapshotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1258,6 +1797,17 @@ export type repo_atlas_jobsUpdateWithoutSnapshotInput = {
 export type repo_atlas_jobsUncheckedUpdateWithoutSnapshotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   repository_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1276,6 +1826,17 @@ export type repo_atlas_jobsUncheckedUpdateWithoutSnapshotInput = {
 export type repo_atlas_jobsUncheckedUpdateManyWithoutSnapshotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   active_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotency_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  processing_mode?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gemini_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lease_owner?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lease_expires_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attempt_count?: Prisma.IntFieldUpdateOperationsInput | number
+  retry_limit?: Prisma.IntFieldUpdateOperationsInput | number
+  next_retry_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  checkpoint?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   rerun_requested?: Prisma.BoolFieldUpdateOperationsInput | boolean
   repository_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1296,6 +1857,17 @@ export type repo_atlas_jobsUncheckedUpdateManyWithoutSnapshotInput = {
 export type repo_atlas_jobsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   active_key?: boolean
+  idempotency_key?: boolean
+  processing_mode?: boolean
+  branch_name?: boolean
+  gemini_consent?: boolean
+  lease_owner?: boolean
+  lease_token?: boolean
+  lease_expires_at?: boolean
+  attempt_count?: boolean
+  retry_limit?: boolean
+  next_retry_at?: boolean
+  checkpoint?: boolean
   rerun_requested?: boolean
   repository_id?: boolean
   workspace_id?: boolean
@@ -1319,6 +1891,17 @@ export type repo_atlas_jobsSelect<ExtArgs extends runtime.Types.Extensions.Inter
 export type repo_atlas_jobsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   active_key?: boolean
+  idempotency_key?: boolean
+  processing_mode?: boolean
+  branch_name?: boolean
+  gemini_consent?: boolean
+  lease_owner?: boolean
+  lease_token?: boolean
+  lease_expires_at?: boolean
+  attempt_count?: boolean
+  retry_limit?: boolean
+  next_retry_at?: boolean
+  checkpoint?: boolean
   rerun_requested?: boolean
   repository_id?: boolean
   workspace_id?: boolean
@@ -1342,6 +1925,17 @@ export type repo_atlas_jobsSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 export type repo_atlas_jobsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   active_key?: boolean
+  idempotency_key?: boolean
+  processing_mode?: boolean
+  branch_name?: boolean
+  gemini_consent?: boolean
+  lease_owner?: boolean
+  lease_token?: boolean
+  lease_expires_at?: boolean
+  attempt_count?: boolean
+  retry_limit?: boolean
+  next_retry_at?: boolean
+  checkpoint?: boolean
   rerun_requested?: boolean
   repository_id?: boolean
   workspace_id?: boolean
@@ -1365,6 +1959,17 @@ export type repo_atlas_jobsSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type repo_atlas_jobsSelectScalar = {
   id?: boolean
   active_key?: boolean
+  idempotency_key?: boolean
+  processing_mode?: boolean
+  branch_name?: boolean
+  gemini_consent?: boolean
+  lease_owner?: boolean
+  lease_token?: boolean
+  lease_expires_at?: boolean
+  attempt_count?: boolean
+  retry_limit?: boolean
+  next_retry_at?: boolean
+  checkpoint?: boolean
   rerun_requested?: boolean
   repository_id?: boolean
   workspace_id?: boolean
@@ -1381,7 +1986,7 @@ export type repo_atlas_jobsSelectScalar = {
   finished_at?: boolean
 }
 
-export type repo_atlas_jobsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "active_key" | "rerun_requested" | "repository_id" | "workspace_id" | "requested_by" | "owner_login" | "repository_name" | "commit_sha" | "status" | "stage" | "error_message" | "snapshot_id" | "created_at" | "updated_at" | "finished_at", ExtArgs["result"]["repo_atlas_jobs"]>
+export type repo_atlas_jobsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "active_key" | "idempotency_key" | "processing_mode" | "branch_name" | "gemini_consent" | "lease_owner" | "lease_token" | "lease_expires_at" | "attempt_count" | "retry_limit" | "next_retry_at" | "checkpoint" | "rerun_requested" | "repository_id" | "workspace_id" | "requested_by" | "owner_login" | "repository_name" | "commit_sha" | "status" | "stage" | "error_message" | "snapshot_id" | "created_at" | "updated_at" | "finished_at", ExtArgs["result"]["repo_atlas_jobs"]>
 export type repo_atlas_jobsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   repositories?: boolean | Prisma.repo_atlas_jobs$repositoriesArgs<ExtArgs>
   workspaces?: boolean | Prisma.repo_atlas_jobs$workspacesArgs<ExtArgs>
@@ -1412,6 +2017,17 @@ export type $repo_atlas_jobsPayload<ExtArgs extends runtime.Types.Extensions.Int
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     active_key: string | null
+    idempotency_key: string | null
+    processing_mode: string
+    branch_name: string | null
+    gemini_consent: boolean
+    lease_owner: string | null
+    lease_token: string | null
+    lease_expires_at: Date | null
+    attempt_count: number
+    retry_limit: number
+    next_retry_at: Date | null
+    checkpoint: runtime.JsonValue | null
     rerun_requested: boolean
     repository_id: string | null
     workspace_id: string | null
@@ -1505,13 +2121,13 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    * @example
    * // Get all Repo_atlas_jobs
    * const repo_atlas_jobs = await prisma.repo_atlas_jobs.findMany()
-   * 
+   *
    * // Get first 10 Repo_atlas_jobs
    * const repo_atlas_jobs = await prisma.repo_atlas_jobs.findMany({ take: 10 })
-   * 
+   *
    * // Only select the `id`
    * const repo_atlas_jobsWithIdOnly = await prisma.repo_atlas_jobs.findMany({ select: { id: true } })
-   * 
+   *
    */
   findMany<T extends repo_atlas_jobsFindManyArgs>(args?: Prisma.SelectSubset<T, repo_atlas_jobsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$repo_atlas_jobsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -1525,7 +2141,7 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... data to create a Repo_atlas_jobs
    *   }
    * })
-   * 
+   *
    */
   create<T extends repo_atlas_jobsCreateArgs>(args: Prisma.SelectSubset<T, repo_atlas_jobsCreateArgs<ExtArgs>>): Prisma.Prisma__repo_atlas_jobsClient<runtime.Types.Result.GetResult<Prisma.$repo_atlas_jobsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -1553,7 +2169,7 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   ]
    * })
-   * 
+   *
    * // Create many Repo_atlas_jobs and only return the `id`
    * const repo_atlas_jobsWithIdOnly = await prisma.repo_atlas_jobs.createManyAndReturn({
    *   select: { id: true },
@@ -1563,7 +2179,7 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * 
+   *
    */
   createManyAndReturn<T extends repo_atlas_jobsCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, repo_atlas_jobsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$repo_atlas_jobsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -1577,7 +2193,7 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... filter to delete one Repo_atlas_jobs
    *   }
    * })
-   * 
+   *
    */
   delete<T extends repo_atlas_jobsDeleteArgs>(args: Prisma.SelectSubset<T, repo_atlas_jobsDeleteArgs<ExtArgs>>): Prisma.Prisma__repo_atlas_jobsClient<runtime.Types.Result.GetResult<Prisma.$repo_atlas_jobsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -1594,7 +2210,7 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   }
    * })
-   * 
+   *
    */
   update<T extends repo_atlas_jobsUpdateArgs>(args: Prisma.SelectSubset<T, repo_atlas_jobsUpdateArgs<ExtArgs>>): Prisma.Prisma__repo_atlas_jobsClient<runtime.Types.Result.GetResult<Prisma.$repo_atlas_jobsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -1608,7 +2224,7 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide filter here
    *   }
    * })
-   * 
+   *
    */
   deleteMany<T extends repo_atlas_jobsDeleteManyArgs>(args?: Prisma.SelectSubset<T, repo_atlas_jobsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
@@ -1627,7 +2243,7 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   }
    * })
-   * 
+   *
    */
   updateMany<T extends repo_atlas_jobsUpdateManyArgs>(args: Prisma.SelectSubset<T, repo_atlas_jobsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
@@ -1644,7 +2260,7 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   ]
    * })
-   * 
+   *
    * // Update zero or more Repo_atlas_jobs and only return the `id`
    * const repo_atlas_jobsWithIdOnly = await prisma.repo_atlas_jobs.updateManyAndReturn({
    *   select: { id: true },
@@ -1657,7 +2273,7 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * 
+   *
    */
   updateManyAndReturn<T extends repo_atlas_jobsUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, repo_atlas_jobsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$repo_atlas_jobsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -1746,7 +2362,7 @@ export interface repo_atlas_jobsDelegate<ExtArgs extends runtime.Types.Extension
    *     _all: true
    *   },
    * })
-   * 
+   *
   **/
   groupBy<
     T extends repo_atlas_jobsGroupByArgs,
@@ -1855,6 +2471,17 @@ export interface Prisma__repo_atlas_jobsClient<T, Null = never, ExtArgs extends 
 export interface repo_atlas_jobsFieldRefs {
   readonly id: Prisma.FieldRef<"repo_atlas_jobs", 'String'>
   readonly active_key: Prisma.FieldRef<"repo_atlas_jobs", 'String'>
+  readonly idempotency_key: Prisma.FieldRef<"repo_atlas_jobs", 'String'>
+  readonly processing_mode: Prisma.FieldRef<"repo_atlas_jobs", 'String'>
+  readonly branch_name: Prisma.FieldRef<"repo_atlas_jobs", 'String'>
+  readonly gemini_consent: Prisma.FieldRef<"repo_atlas_jobs", 'Boolean'>
+  readonly lease_owner: Prisma.FieldRef<"repo_atlas_jobs", 'String'>
+  readonly lease_token: Prisma.FieldRef<"repo_atlas_jobs", 'String'>
+  readonly lease_expires_at: Prisma.FieldRef<"repo_atlas_jobs", 'DateTime'>
+  readonly attempt_count: Prisma.FieldRef<"repo_atlas_jobs", 'Int'>
+  readonly retry_limit: Prisma.FieldRef<"repo_atlas_jobs", 'Int'>
+  readonly next_retry_at: Prisma.FieldRef<"repo_atlas_jobs", 'DateTime'>
+  readonly checkpoint: Prisma.FieldRef<"repo_atlas_jobs", 'Json'>
   readonly rerun_requested: Prisma.FieldRef<"repo_atlas_jobs", 'Boolean'>
   readonly repository_id: Prisma.FieldRef<"repo_atlas_jobs", 'String'>
   readonly workspace_id: Prisma.FieldRef<"repo_atlas_jobs", 'String'>
@@ -1870,7 +2497,7 @@ export interface repo_atlas_jobsFieldRefs {
   readonly updated_at: Prisma.FieldRef<"repo_atlas_jobs", 'DateTime'>
   readonly finished_at: Prisma.FieldRef<"repo_atlas_jobs", 'DateTime'>
 }
-    
+
 
 // Custom InputTypes
 /**
@@ -1939,31 +2566,31 @@ export type repo_atlas_jobsFindFirstArgs<ExtArgs extends runtime.Types.Extension
   where?: Prisma.repo_atlas_jobsWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
+   *
    * Determine the order of repo_atlas_jobs to fetch.
    */
   orderBy?: Prisma.repo_atlas_jobsOrderByWithRelationInput | Prisma.repo_atlas_jobsOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
+   *
    * Sets the position for searching for repo_atlas_jobs.
    */
   cursor?: Prisma.repo_atlas_jobsWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Take `±n` repo_atlas_jobs from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Skip the first `n` repo_atlas_jobs.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
+   *
    * Filter by unique combinations of repo_atlas_jobs.
    */
   distinct?: Prisma.Repo_atlas_jobsScalarFieldEnum | Prisma.Repo_atlas_jobsScalarFieldEnum[]
@@ -1991,31 +2618,31 @@ export type repo_atlas_jobsFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.repo_atlas_jobsWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
+   *
    * Determine the order of repo_atlas_jobs to fetch.
    */
   orderBy?: Prisma.repo_atlas_jobsOrderByWithRelationInput | Prisma.repo_atlas_jobsOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
+   *
    * Sets the position for searching for repo_atlas_jobs.
    */
   cursor?: Prisma.repo_atlas_jobsWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Take `±n` repo_atlas_jobs from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Skip the first `n` repo_atlas_jobs.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
+   *
    * Filter by unique combinations of repo_atlas_jobs.
    */
   distinct?: Prisma.Repo_atlas_jobsScalarFieldEnum | Prisma.Repo_atlas_jobsScalarFieldEnum[]
@@ -2043,31 +2670,31 @@ export type repo_atlas_jobsFindManyArgs<ExtArgs extends runtime.Types.Extensions
   where?: Prisma.repo_atlas_jobsWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
+   *
    * Determine the order of repo_atlas_jobs to fetch.
    */
   orderBy?: Prisma.repo_atlas_jobsOrderByWithRelationInput | Prisma.repo_atlas_jobsOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
+   *
    * Sets the position for listing repo_atlas_jobs.
    */
   cursor?: Prisma.repo_atlas_jobsWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Take `±n` repo_atlas_jobs from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Skip the first `n` repo_atlas_jobs.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
+   *
    * Filter by unique combinations of repo_atlas_jobs.
    */
   distinct?: Prisma.Repo_atlas_jobsScalarFieldEnum | Prisma.Repo_atlas_jobsScalarFieldEnum[]

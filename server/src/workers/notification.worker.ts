@@ -3,15 +3,19 @@ import { Queue, Worker } from "bullmq";
 import { Redis } from "ioredis";
 import nodemailer from "nodemailer";
 import { prisma } from "../db/prisma.js";
-import { redisUrl } from "../lib/redis.js";
+import { bullMqRedisOptions, observeBullMqRedis, redisUrl } from "../lib/redis.js";
+import { idempotentShutdown } from "../lib/idempotent-shutdown.js";
 import type { InvitationEmailJob } from "../queues/notifications.js";
 
 const url = redisUrl();
 if (!url) throw new Error("REDIS_URL is required to run the notification worker");
 if (!process.env.SMTP_HOST || !process.env.EMAIL_FROM) throw new Error("SMTP_HOST and EMAIL_FROM are required to run the notification worker");
 
-const connection = new Redis(url, { maxRetriesPerRequest: null });
-const deadLetters = new Queue("notifications-dlq", { connection: connection.duplicate() });
+const connection = new Redis(url, bullMqRedisOptions());
+observeBullMqRedis(connection, "Notification worker");
+const deadLetterConnection = connection.duplicate();
+observeBullMqRedis(deadLetterConnection, "Notification dead-letter queue");
+const deadLetters = new Queue("notifications-dlq", { connection: deadLetterConnection });
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT || 587),
@@ -37,6 +41,7 @@ const worker = new Worker<InvitationEmailJob>("notifications", async (job) => {
   return { sent: true };
 }, { connection, concurrency: 5 });
 
+worker.on("error", (error) => console.error("Notification worker error", error.name));
 worker.on("completed", (job) => console.log(`Notification job ${job.id} completed.`));
 worker.on("failed", async (job, error) => {
   console.error(`Notification job ${job?.id ?? "unknown"} failed (${job?.attemptsMade ?? 0}/${job?.opts.attempts ?? 0}): ${error.message}`);
@@ -57,11 +62,21 @@ function escapeHtml(value: string) {
 }
 
 console.log("Notification worker ready.");
-async function shutdown() {
-  await worker.close();
-  await deadLetters.close();
-  await connection.quit();
-  await prisma.$disconnect();
+const shutdown = idempotentShutdown(async () => {
+  let firstFailure: unknown;
+  try { await worker.close(); } catch (error) { firstFailure = error; }
+  try { await deadLetters.close(); } catch (error) { firstFailure ??= error; }
+  try { await connection.quit(); } catch (error) { connection.disconnect(); firstFailure ??= error; }
+  try { await deadLetterConnection.quit(); } catch (error) { deadLetterConnection.disconnect(); firstFailure ??= error; }
+  try { await prisma.$disconnect(); } catch (error) { firstFailure ??= error; }
+  if (firstFailure) throw firstFailure;
+});
+function handleShutdown(signal: NodeJS.Signals) {
+  console.info(`Notification worker received ${signal}; closing gracefully.`);
+  void shutdown().catch((error: unknown) => {
+    console.error("Notification worker shutdown failed", error instanceof Error ? error.name : "UnknownError");
+    process.exitCode = 1;
+  });
 }
-process.once("SIGINT", () => { void shutdown().finally(() => process.exit(0)); });
-process.once("SIGTERM", () => { void shutdown().finally(() => process.exit(0)); });
+process.once("SIGINT", handleShutdown);
+process.once("SIGTERM", handleShutdown);

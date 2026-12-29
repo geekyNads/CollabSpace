@@ -1,5 +1,7 @@
 # Execution model
 
+This guide documents the retained workspace planning backend and its data rules. It is not a description of the current GitCollab navigation.
+
 ## Outcome hierarchy
 
 An `Outcome` belongs to one workspace and states the measurable result, success criteria, owner, and target date. `Goal` rows break an outcome into smaller results; `Milestone` rows provide dated checkpoints under a goal. A project can be linked to an outcome. Existing projects remain unlinked until a workspace member chooses an outcome.

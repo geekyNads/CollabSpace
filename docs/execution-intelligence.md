@@ -1,5 +1,7 @@
 # Execution intelligence
 
+This guide covers retained workspace backend capabilities. The current GitCollab navigation does not expose every feature described here.
+
 CollabSpace computes execution metrics from PostgreSQL task, dependency, status-history, and saved-plan data. These calculations are deterministic and do not write project state.
 
 ## Analytics

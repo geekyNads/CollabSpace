@@ -26,6 +26,7 @@ import { requestId } from "./middleware/requestId.js";
 import deliveryHealthRouter from "./routes/delivery-health.routes.js";
 import aiRouter from "./routes/ai.routes.js";
 import { prisma } from "./db/prisma.js";
+import { checkRedisReadiness } from "./lib/readiness.js";
 import executionRouter from "./routes/execution.routes.js";
 import graphRouter from "./routes/graph.routes.js";
 import githubIntegrationsRouter, { githubWebhookRouter } from "./routes/github.routes.js";
@@ -97,12 +98,24 @@ app.get("/health", (req: Request, res: Response) => {
 
 app.get("/health/live", (_req: Request, res: Response) => res.json({ status: "ok" }));
 app.get("/health/ready", async (_req: Request, res: Response) => {
-  try {
-    await prisma.$queryRaw`SELECT 1`;
-    res.json({ status: "ready", dependencies: { postgres: "ok" } });
-  } catch {
-    res.status(503).json({ status: "not_ready", dependencies: { postgres: "unavailable" } });
-  }
+  const [postgres, redis] = await Promise.all([
+    (async () => {
+      try {
+        await prisma.$queryRaw`SELECT 1`;
+        return "ok";
+      } catch {
+        return "unavailable";
+      }
+    })(),
+    checkRedisReadiness(),
+  ]);
+
+  const ready = postgres === "ok" && redis !== "unavailable";
+
+  res.status(ready ? 200 : 503).json({
+    status: ready ? "ready" : "not_ready",
+    dependencies: { postgres, redis },
+  });
 });
 
 app.get("/api/ping", (req: Request<{}, {}, {}, PingQuery>, res: Response) => {

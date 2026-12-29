@@ -8,6 +8,7 @@ import {
   syncContributorProfile,
   updateContributorProfile,
 } from "../api/githubDiscovery";
+import { PixelPage } from "../components/layout/PixelPage";
 
 const POPULAR_TECHS = [
   "TypeScript", "JavaScript", "React", "Node.js", "Python",
@@ -16,7 +17,7 @@ const POPULAR_TECHS = [
 
 function ProfileEditor() {
   const queryClient = useQueryClient();
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["github-contributor-profile"],
     queryFn: getContributorProfile,
   });
@@ -64,11 +65,15 @@ function ProfileEditor() {
 
   if (isLoading) {
     return (
-      <div className="py-16 text-center text-sm text-slate-500">
+      <div className="gc-profile-panel py-16 text-center text-sm text-slate-500">
         <Loader2 className="mx-auto h-6 w-6 animate-spin text-orange-800" />
         <p className="mt-2">Loading your developer Profile…</p>
       </div>
     );
+  }
+
+  if (isError || !profile) {
+    return <div className="gc-profile-panel" role="alert"><p>We couldn’t load your contributor profile{error instanceof Error ? `: ${error.message}` : "."}</p><button type="button" className="gc-primary-action mt-4 px-4 py-2 text-xs font-semibold" onClick={() => void refetch()}>Try again</button></div>;
   }
 
   const toggleTech = (tech: string) => {
@@ -84,33 +89,33 @@ function ProfileEditor() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 pb-10">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">Profile</h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            Inferred skills and preferences from your GitHub activity. Edit anytime to refine Issue recommendations.
-          </p>
-        </div>
+    <div className="gc-profile-content">
+      <div className="gc-profile-toolbar">
         <button
           type="button"
           onClick={() => syncMutation.mutate()}
           disabled={syncMutation.isPending}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${syncMutation.isPending ? "animate-spin" : ""}`} />
           Regenerate from GitHub
         </button>
-      </header>
+      </div>
 
-      <p className="flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-xs text-orange-800 dark:border-orange-900 dark:bg-orange-950/50 dark:text-orange-200">
+      <section className="gc-profile-overview" aria-label="Contributor profile summary">
+        <article><small>CONNECTED GITHUB</small><strong>@{profile.githubUsername || "Contributor"}</strong><p>{profile.experienceSummary || "Skills are inferred from public GitHub metadata and can be refined below."}</p></article>
+        <article><small>REPOSITORIES</small><strong>{profile.connectedRepositoriesCount}</strong><p>Connected repositories</p></article>
+        <article><small>EXPERIENCE</small><strong>{experienceLevel.charAt(0) + experienceLevel.slice(1).toLowerCase()}</strong><p>Preferred contribution scope</p></article>
+      </section>
+
+      <p className="gc-profile-panel flex items-center gap-2 px-4 py-3 text-xs">
         <Sparkles className="h-4 w-4 shrink-0" />
         <span>
           Skills below are inferred from public GitHub metadata ({profile?.githubUsername ? `@${profile.githubUsername}` : "connected account"}) and represent contribution interests, not verified certifications.
         </span>
       </p>
 
-      <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <section className="gc-profile-panel space-y-6">
         <div>
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Technologies &amp; Languages</h2>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -121,7 +126,7 @@ function ProfileEditor() {
                   key={tech}
                   type="button"
                   onClick={() => toggleTech(tech)}
-                  className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                  className={`inline-flex items-center gap-1 border px-3 py-1.5 text-xs font-medium transition ${
                     active
                       ? "border-orange-500 bg-orange-50 text-orange-800 dark:bg-orange-950 dark:text-orange-200"
                       : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
@@ -157,6 +162,9 @@ function ProfileEditor() {
           </div>
         </div>
 
+        <TokenEditor title="Topics you follow" values={topics} onChange={setDraftTopics} placeholder="Add a topic, such as accessibility" />
+        <TokenEditor title="Learning goals" values={learningGoals} onChange={setDraftGoals} placeholder="Add a learning goal" />
+
         <div>
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Preferred Contribution Scope</h2>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -179,7 +187,7 @@ function ProfileEditor() {
 
         <div className="flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
           <span className="text-xs text-emerald-600 dark:text-emerald-400">
-            {savedNotice ? (
+            {updateMutation.isError ? <span role="alert" className="text-rose-700">Could not save. Please try again.</span> : savedNotice ? (
               <span className="inline-flex items-center gap-1 font-semibold">
                 <Check className="h-3.5 w-3.5" /> Profile saved
               </span>
@@ -189,10 +197,10 @@ function ProfileEditor() {
             type="button"
             onClick={() => updateMutation.mutate()}
             disabled={updateMutation.isPending}
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50 dark:bg-orange-700"
+            className="gc-primary-action inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold disabled:opacity-50"
           >
             {updateMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
-            Save Profile
+            Save profile
           </button>
         </div>
       </section>
@@ -200,14 +208,19 @@ function ProfileEditor() {
   );
 }
 
+function TokenEditor({ title, values, onChange, placeholder }: { title: string; values: string[]; onChange: (values: string[]) => void; placeholder: string }) {
+  const [draft, setDraft] = useState("");
+  const add = () => { const value = draft.trim(); if (value && !values.includes(value)) onChange([...values, value]); setDraft(""); };
+  return <div className="gc-profile-token-editor"><h2>{title}</h2><div>{values.map((value) => <button type="button" key={value} aria-label={`Remove ${value}`} onClick={() => onChange(values.filter((item) => item !== value))}>{value} <X size={11} /></button>)}</div><div className="mt-3 flex gap-2"><input value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); add(); } }} placeholder={placeholder} className="w-full max-w-sm px-3 py-2 text-xs" /><button type="button" className="border px-3 py-2 text-xs font-semibold" onClick={add}><Plus size={13} /> Add</button></div></div>;
+}
+
 export default function ProfilePage() {
   return (
-    <GithubOAuthGate
-      title="Connect GitHub for your Profile"
-      description="Sign in with GitHub OAuth to infer your technologies, customize your contribution preferences, and personalize Issue recommendations."
-    >
-      <ContributionProgressPanel />
-      <ProfileEditor />
-    </GithubOAuthGate>
+    <PixelPage className="gc-profile-page" eyebrow="CONTRIBUTOR PROFILE" title="Make your next contribution count." description="Shape your GitHub profile and preferences so issue recommendations can better match the work you want to do.">
+      <GithubOAuthGate title="Connect GitHub for your profile" description="Sign in to infer your technologies, refine contribution preferences, and personalize issue recommendations.">
+        <ContributionProgressPanel />
+        <ProfileEditor />
+      </GithubOAuthGate>
+    </PixelPage>
   );
 }

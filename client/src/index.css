@@ -31,27 +31,28 @@
 }
 
 :root {
-  --gc-bg: #FFF9ED;
-  --gc-card: #FFFFFF;
-  --gc-border: #F1DFBD;
-  --gc-text: #21180F;
-  --gc-muted: #6E6254;
-  --gc-orange: #C2410C;
-  --gc-coral: #F97316;
-  --gc-gold: #F2B600;
-  --gc-amber: #D97706;
-  --cs-flow-grid: #F1DFBD;
-  --cs-flow-link: #94a3b8;
-  --cs-flow-critical: #C2410C;
+  --gc-bg: #FFF2E7;
+  --gc-card: #FFFAF5;
+  --gc-border: #E9BD9F;
+  --gc-text: #17213F;
+  --gc-muted: #5E6981;
+  --gc-orange: #FF9B16;
+  --gc-coral: #F17BCB;
+  --gc-gold: #DFA5F5;
+  --gc-amber: #9652D6;
+  --cs-flow-grid: #E9BD9F;
+  --cs-flow-link: #8792AA;
+  --cs-flow-critical: #9652D6;
   --cs-flow-label-bg: #ffffff;
-  --cs-flow-label: #21180F;
+  --cs-flow-label: #17213F;
 }
 
 body {
   background-color: var(--gc-bg);
   background-image:
-    radial-gradient(ellipse at 8% 0%, rgb(242 182 0 / 0.12), transparent 30rem),
-    radial-gradient(ellipse at 100% 8%, rgb(194 65 12 / 0.08), transparent 26rem);
+    linear-gradient(rgb(246 185 149 / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(246 185 149 / 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
   background-attachment: fixed;
   color: var(--gc-text);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";

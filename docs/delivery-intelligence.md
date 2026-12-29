@@ -1,5 +1,7 @@
 # Delivery Intelligence
 
+This is a backend design and API guide for retained workspace delivery features. These capabilities are not all exposed in GitCollab's current navigation.
+
 CollabSpace keeps declared task status separate from observed delivery signals. PostgreSQL is the source of truth for tasks, integration events, evidence and reconciliation output. External evidence is append-only; the reconciled truth record is derived and can be recomputed.
 
 ## GitHub evidence ingestion

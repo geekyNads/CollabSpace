@@ -1,13 +1,13 @@
-# CollabSpace — Day 46 Gap Audit
+# CollabSpace â€” Day 46 Gap Audit\n\n> **Historical audit snapshot.** This gap list reflects implementation and priorities at the time it was written. Check the current code and focused guides before treating an item as open work.
 
 Date: 2026-10-03
-Scope: Days 1–45 architecture and execution-readiness alignment
+Scope: Days 1â€“45 architecture and execution-readiness alignment
 
 ## 1. Purpose
 
 Day 46 is the bridge between the initial SaaS foundation and the execution-intelligence architecture.
 
-The objective is to verify that the existing Days 1–45 implementation has:
+The objective is to verify that the existing Days 1â€“45 implementation has:
 
 - workspace ownership boundaries
 - historical task state
@@ -297,7 +297,7 @@ This inconsistency is intentionally documented rather than silently changing his
 
 A future invariant should establish and enforce the relationship between status and completion fields.
 
-Status: DOCUMENTED — NOT YET RESOLVED
+Status: DOCUMENTED â€” NOT YET RESOLVED
 
 ---
 
@@ -364,7 +364,7 @@ Status: DOCUMENTED
 
 ---
 
-## 12. Known Remaining Gaps From Days 39–45
+## 12. Known Remaining Gaps From Days 39â€“45
 
 The following RBAC/resource-management capabilities are not yet implemented completely:
 

@@ -4,6 +4,7 @@ import type { RepoAtlasDiagram as DiagramData } from "../../api/repoAtlas";
 import { buildDiagramLayout, FILE_HEIGHT, FILE_WIDTH } from "./diagram-layout";
 import { mappedFilePages } from "./mapped-file-pages";
 import { getNodeRoleStyle } from "./node-role-style";
+import { searchDiagramFiles, changeDiagramZoom, nextNavigationIndex } from "./diagram-navigation";
 import "./repo-atlas-diagram.css";
 
 export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: DiagramData; sourceUrl: (path: string) => string }) {
@@ -23,6 +24,7 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
   const [linkPage, setLinkPage] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [activeResult, setActiveResult] = useState(0);
   const [depth, setDepth] = useState(1);
   const [selectedEdge, setSelectedEdge] = useState("");
   const pageSize = 32, linkSize = 250;
@@ -118,8 +120,7 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
     setHovered("");
     setSelected(id); setSelectedEdge(""); setSearch(""); setSearchOpen(false);
   };
-  const results = search.trim() ? orderedFiles.filter((file) =>
-    [file.title, file.path, file.role ?? ""].join(" ").toLowerCase().includes(search.toLowerCase().trim())).slice(0, 10) : [];
+  const results = searchDiagramFiles(orderedFiles, search).slice(0, 10);
   const isRelatedWire = (id: string) => highlights.edges.has(id) || selectedEdge === id;
   const wires = [...layout.wires].sort((a, b) => Number(isRelatedWire(a.id)) - Number(isRelatedWire(b.id)));
 
@@ -131,8 +132,24 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
           <button className="atlas-link-toggle" aria-label="Search architecture" aria-expanded={searchOpen}
             onClick={() => { setSearchOpen(!searchOpen); setSearch(""); }}><Search size={15}/></button>
           {searchOpen && <div className="atlas-search-popover">
-            <input autoFocus value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Find a file" aria-label="Find a file"/>
-            {search.trim() && <div>{results.length ? results.map((file) => <button key={file.id} onClick={() => inspect(file.id)}>
+            <input autoFocus value={search} onChange={(event) => { setSearch(event.target.value); setActiveResult(0); }} onKeyDown={(event) => {
+              if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key) && results.length) {
+                event.preventDefault();
+                setActiveResult((index) => nextNavigationIndex(index, results.length, event.key));
+              } else if (event.key === "Enter" && results.length) {
+                event.preventDefault();
+                inspect(results[activeResult]?.id ?? results[0].id);
+                viewport.current?.focus();
+              } else if (event.key === "Escape") {
+                event.preventDefault();
+                setSearch("");
+                setSearchOpen(false);
+                viewport.current?.focus();
+              }
+            }} placeholder="Find a file" aria-label="Find a file"/>
+            {search.trim() && <div>{results.length ? results.map((file, index) => <button key={file.id}
+                aria-current={index === activeResult ? "true" : undefined}
+                style={index === activeResult ? { outline: "2px solid currentColor", outlineOffset: "-2px" } : undefined} onClick={() => inspect(file.id)}>
               <strong>{file.title}</strong><code>{file.path}</code>
             </button>) : <p>No matching files.</p>}</div>}
           </div>}
@@ -145,9 +162,9 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
           setAllLinks(!allLinks); setLinkPage(0); resetView();
         }}>All links</button>
         <div className="atlas-toolset">
-          <button aria-label="Zoom out" disabled={zoom <= 0.7} onClick={() => setZoom((value) => Math.max(0.7, value - 0.2))}><Minus size={15}/></button>
+          <button aria-label="Zoom out" disabled={zoom <= 0.7} onClick={() => setZoom((value) => changeDiagramZoom(value, -1))}><Minus size={15}/></button>
           <output aria-label="Zoom level">{Math.round(scale * 100)}%</output>
-          <button aria-label="Zoom in" disabled={zoom >= 1.8} onClick={() => setZoom((value) => Math.min(1.8, value + 0.2))}><Plus size={15}/></button>
+          <button aria-label="Zoom in" disabled={zoom >= 1.8} onClick={() => setZoom((value) => changeDiagramZoom(value, 1))}><Plus size={15}/></button>
         </div>
         <div className="atlas-toolset">
           <button onClick={resetView} title="Fit diagram to width"><Scan size={15}/>Fit</button>
@@ -228,6 +245,19 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
               onMouseEnter={() => setHovered(file.id)} onMouseLeave={() => setHovered("")}
               onFocusCapture={() => setHovered(file.id)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHovered(""); }}>
               <button className={"atlas-node" + (file.entryPoint ? " atlas-node-entry" : "")} aria-pressed={selected === file.id}
+    onKeyDown={(event) => {
+      if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+
+      const nodes = Array.from(
+        viewport.current?.querySelectorAll<HTMLButtonElement>("button.atlas-node") ?? []
+      );
+
+      const current = nodes.indexOf(event.currentTarget);
+      if (current < 0) return;
+
+      event.preventDefault();
+      nodes[nextNavigationIndex(current, nodes.length, event.key)]?.focus();
+    }}
                 onClick={() => setSelected((current) => current === file.id ? "" : file.id)}>
                 <strong>{file.title}</strong>
                 <span className="atlas-node-meta"><span>{file.path.split("/").at(-1)}</span>{roleStyle && <span className="atlas-node-role">{roleStyle.label}</span>}</span>

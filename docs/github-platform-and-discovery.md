@@ -64,7 +64,7 @@ Implemented across `server/src/routes/github-discovery.routes.ts`, `server/src/s
   - Unassigned availability bonus
   - Recency bonus
 - Every returned issue includes `matchScore`, `recommendationCategory`, `whyItMatches` explanation, `repositoryRelationship`, and `isUnassigned`.
-- Users can bookmark issues (`github_saved_issues`), hide/dismiss issues (`github_issue_feedback`), and open a slide-over **Issue Detail Drawer** fetching live GitHub comments, CollabSpace membership status, and grounded contribution-preparation steps (`suggestedFirstSteps`, `technicalRequirements`, `questionsToClarify`, `potentialAreas`).
+- Users can bookmark issues (`github_saved_issues`), hide/dismiss issues (`github_issue_feedback`), and open a slide-over **Issue Detail Drawer** fetching live GitHub comments, CollabSpace membership status (a connected repository is reported only to its own members), and grounded contribution-preparation steps (`suggestedFirstSteps`, `technicalRequirements`, `questionsToClarify`, `potentialAreas`).
 
 ---
 

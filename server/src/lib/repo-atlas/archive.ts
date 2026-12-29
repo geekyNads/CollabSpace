@@ -1,11 +1,33 @@
 import { entries } from "tar";
 import { filterRepositoryTree, MAX_ANALYZED_FILES, MAX_SOURCE_BYTES, MAX_TREE_ENTRIES, type SourceFile } from "./analyzer.js";
 
-const MAX_ARCHIVE_BYTES = 256 * 1024 * 1024;
+const MAX_ARCHIVE_BYTES = 25 * 1024 * 1024;
+const MAX_EXPANDED_BYTES = 8 * 1024 * 1024;
 const sourceOrManifest = /\.(ts|tsx|js|jsx|mjs|cjs|py|go|rs|java|kt|php|rb|cs|vue|svelte)$/i;
 const manifests = new Set(["package.json", "tsconfig.json", "pnpm-workspace.yaml", "turbo.json", "nx.json", "docker-compose.yml", "dockerfile", "schema.prisma", "pyproject.toml", "requirements.txt", "go.mod", "cargo.toml", "pom.xml", "build.gradle", "composer.json", "readme.md"]);
 
-// Read the GitHub archive as a stream. Nothing is written to the filesystem.
+function boundedBody(body: ReadableStream<Uint8Array>) {
+  const reader = body.getReader();
+  let bytes = 0;
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const result = await reader.read();
+        if (result.done) { controller.close(); return; }
+        bytes += result.value.byteLength;
+        if (bytes > MAX_ARCHIVE_BYTES) {
+          await reader.cancel();
+          controller.error(new Error("Repository archive exceeds the 25 MB download limit."));
+          return;
+        }
+        controller.enqueue(result.value);
+      } catch (error) { controller.error(error); }
+    },
+    async cancel(reason) { await reader.cancel(reason); },
+  });
+}
+
+// Read the GitHub archive as a bounded stream. Nothing is written to the filesystem.
 export async function readRepositoryArchive(body: ReadableStream<Uint8Array>) {
   const buckets = new Map<string, SourceFile[]>();
   let fileCount = 0;
@@ -14,14 +36,14 @@ export async function readRepositoryArchive(body: ReadableStream<Uint8Array>) {
   let totalBytes = 0;
   let truncated = false;
 
-  for await (const entry of entries(body)) {
+  for await (const entry of entries(boundedBody(body))) {
     const separator = entry.path.indexOf("/");
     if (separator < 0) continue;
     const path = entry.path.slice(separator + 1);
     if (!path) continue;
     totalEntries++;
     totalBytes += entry.size;
-    if (totalEntries > MAX_TREE_ENTRIES || totalBytes > MAX_ARCHIVE_BYTES) {
+    if (totalEntries > MAX_TREE_ENTRIES || totalBytes > MAX_EXPANDED_BYTES) {
       truncated = true;
       break;
     }

@@ -116,7 +116,7 @@ export async function getIssueDetailAndContributionPrep(
   // 2. Check CollabSpace repository connection & membership
   const fullName = `${owner}/${repo}`;
   const collabRepo = await prisma.github_repositories.findFirst({
-    where: { full_name: { equals: fullName, mode: "insensitive" } },
+    where: { full_name: { equals: fullName, mode: "insensitive" }, members: { some: { user_id: userId } } },
     select: {
       id: true,
       members: {
