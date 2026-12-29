@@ -44,8 +44,7 @@ services:
       SUMMARY_CACHE_DISABLED: ${SUMMARY_CACHE_DISABLED:-false}
       GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
-      GEMINI_EMBEDDING_API_KEY: ${GEMINI_EMBEDDING_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
       GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
       PUBLIC_SERVER_URL: ${PUBLIC_SERVER_URL:-http://localhost:5000}
       INTEGRATION_ENCRYPTION_KEY: ${INTEGRATION_ENCRYPTION_KEY:-}
@@ -119,7 +118,7 @@ services:
       DATABASE_URL: postgresql://collabspace:${POSTGRES_PASSWORD:-collabspace-local-dev}@postgres:5432/collabspace
       REDIS_URL: redis://redis:6379
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
     depends_on:
       server:
         condition: service_healthy

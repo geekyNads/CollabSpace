@@ -30,7 +30,7 @@ import {
   type DiscoveryTab,
   type SearchIssuesParams,
 } from "../api/githubDiscovery";
-import { Actor, GithubEmpty, LiveStatus, PageHeader, StatePill } from "../components/github/GithubPageParts";
+import { Actor, GithubEmpty, LiveStatus, StatePill } from "../components/github/GithubPageParts";
 import { button, dateTime, field, panel, secondaryButton } from "../components/github/githubPageStyles";
 import { IssueCard } from "../components/github/IssueCard";
 import { IssueDetailDrawer } from "../components/github/IssueDetailDrawer";
@@ -237,35 +237,20 @@ export default function GithubTasksPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 pb-12">
-      {/* Page Header */}
-      <PageHeader
-        eyebrow="Open Source Contribution Engine"
-        title="Issue Discovery & Tasks"
-        detail="AI-matched GitHub issues tailored to your skills, experience, and learning goals across open source."
-        action={
-          <div className="flex items-center gap-3">
-            {currentTab === "workspace-tasks" && <LiveStatus />}
-            <button
-              onClick={() => setIsProfileModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 px-3.5 py-2 text-xs font-semibold text-orange-800 hover:bg-orange-100 transition-colors shadow-2xs"
-            >
-              <Sparkles size={14} className="text-orange-800" />
-              <span>AI Contributor Profile</span>
-            </button>
-
-            {currentTab === "workspace-tasks" && canCreate && repositories.data?.length ? (
-              <button
-                className={button}
-                onClick={() => setIsCreating((value) => !value)}
-              >
-                <Plus size={16} />
-                {isCreating ? "Close form" : "New task"}
-              </button>
-            ) : null}
-          </div>
-        }
-      />
+    <div className="gc-discovery-page space-y-6 pb-12">
+      <div className="gc-issue-actions">
+        {currentTab === "workspace-tasks" && <LiveStatus />}
+        <button type="button" onClick={() => setIsProfileModalOpen(true)}>
+          <Sparkles size={14} />
+          <span>Edit contributor profile</span>
+        </button>
+        {currentTab === "workspace-tasks" && canCreate && repositories.data?.length ? (
+          <button type="button" className={button} onClick={() => setIsCreating((value) => !value)}>
+            <Plus size={16} />
+            {isCreating ? "Close form" : "New task"}
+          </button>
+        ) : null}
+      </div>
 
       {/* Notice Banner */}
       {notice && (

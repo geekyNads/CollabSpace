@@ -1,5 +1,18 @@
 import { Redis } from "ioredis";
 
+export function bullMqRedisOptions() {
+  return {
+    maxRetriesPerRequest: null,
+    retryStrategy: (attempt: number) => Math.min(attempt * 500, 5_000),
+  };
+}
+
+export function observeBullMqRedis(connection: Redis, name: string) {
+  connection.on("ready", () => console.info(`${name} Redis connection ready.`));
+  connection.on("reconnecting", (delay: number) => console.warn(`${name} Redis reconnecting in ${delay}ms.`));
+  connection.on("error", (error: Error) => console.error(`${name} Redis connection error (${error.name}).`));
+}
+
 let client: Redis | null = null;
 let connecting: Promise<Redis> | null = null;
 let redisAvailable = false;

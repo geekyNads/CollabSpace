@@ -3,6 +3,11 @@ import { readFile } from "node:fs/promises";
 import { analyzeRepository, filterRepositoryTree, MAX_ANALYZED_FILES } from "../../src/lib/repo-atlas/analyzer.js";
 import type { SourceFile } from "../../src/lib/repo-atlas/analyzer.js";
 import { enhanceArchitecture } from "../../src/lib/repo-atlas/enhance.js";
+import { GeminiApiError } from "../../src/services/gemini.service.js";
+import { completedArchitectureStage, isReusableAiEnhancedSnapshot } from "../../src/lib/repo-atlas/cache.js";
+import { ARCHITECTURE_SCHEMA_VERSION } from "../../src/lib/repo-atlas/types.js";
+import { REPO_ATLAS_JOB_OPTIONS, REPO_ATLAS_QUEUE } from "../../src/queues/repo-atlas.queue.js";
+import { decryptIntegrationCredentials, encryptIntegrationCredentials } from "../../src/lib/integration-crypto.js";
 
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
@@ -16,6 +21,14 @@ async function loadFixture(name: string, paths: string[]) {
 }
 
 describe("RepoAtlas deterministic analysis", () => {
+  it("encrypts a per-run Gemini key with the existing integration encryption setup", () => {
+    vi.stubEnv("INTEGRATION_ENCRYPTION_KEY", "architecture-byok-test-encryption-key");
+    const key = "user-provided-gemini-key";
+    const ciphertext = encryptIntegrationCredentials({ apiKey: key });
+    expect(ciphertext).not.toContain(key);
+    expect(decryptIntegrationCredentials<{ apiKey: string }>(ciphertext)).toEqual({ apiKey: key });
+  });
+
   it("keeps CollabSpace web pages and server service domains distinct in the architecture graph", async () => {
     const files: SourceFile[] = [
       { path: "client/src/App.tsx", content: 'import "./pages/TasksPage"; import "./pages/GithubTasksPage"; import "./api/githubPlatform";' },
@@ -171,11 +184,12 @@ describe("RepoAtlas deterministic analysis", () => {
     expect(graph.overview).toContain("Static structure map");
   });
 
-  it("routes Architecture to the configured DeepSeek model and keeps its key server-side", async () => {
-    vi.stubEnv("ARCHITECTURE_AI_PROVIDER", "deepseek");
-    vi.stubEnv("ARCHITECTURE_AI_MODEL", "deepseek-flash");
-    vi.stubEnv("ARCHITECTURE_AI_API_KEY", "architecture-secret");
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ overview: "A small source module.", modules: [{ id: "src", description: "Main source module." }] }) } }] }), { status: 200 }));
+  const geminiResponse = (data: unknown) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }), { status: 200 });
+
+  it("routes Architecture through the centralized Gemini service and keeps its key server-side", async () => {
+    vi.stubEnv("GEMINI_MODEL", "gemini-test-flash");
+    vi.stubEnv("GEMINI_API_KEY", "architecture-secret");
+    const fetchMock = vi.fn(async () => geminiResponse({ overview: "A small source module.", modules: [{ id: "src", description: "Main source module." }] }));
     vi.stubGlobal("fetch", fetchMock);
     const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
     const result = await enhanceArchitecture(graph, { manifests: [] });
@@ -183,41 +197,101 @@ describe("RepoAtlas deterministic analysis", () => {
     expect(result.graph.overview).toBe("A small source module.");
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, options] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
-    expect(url).toBe("https://api.deepseek.com/chat/completions");
-    expect(new Headers(options.headers).get("authorization")).toBe("Bearer architecture-secret");
-    const request = JSON.parse(String(options.body)) as { model: string; messages: Array<{ content: string }>; response_format: { type: string } };
-    expect(request.model).toBe("deepseek-flash");
-    expect(request.response_format).toEqual({ type: "json_object" });
+    expect(url).toBe("https://generativelanguage.googleapis.com/v1beta/models/gemini-test-flash:generateContent");
+    expect(new Headers(options.headers).get("x-goog-api-key")).toBe("architecture-secret");
+    const request = JSON.parse(String(options.body)) as { generationConfig: { responseMimeType: string }; contents: Array<{ parts: Array<{ text: string }> }> };
+    expect(request.generationConfig.responseMimeType).toBe("application/json");
+    expect(request.contents[0]?.parts[0]?.text).toContain("Verified graph");
     expect(JSON.stringify(request)).not.toContain("architecture-secret");
   });
 
-  it("rejects DeepSeek module ids that are not present in the verified graph", async () => {
-    vi.stubEnv("ARCHITECTURE_AI_API_KEY", "test-key");
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ overview: "Added mystery module", modules: [{ id: "hallucinated", description: "new code" }] }) } }] }), { status: 200 })));
+  it("uses a per-run user Gemini key when the application key is missing", async () => {
+    vi.stubEnv("GEMINI_MODEL", "gemini-test-flash");
+    vi.stubEnv("GEMINI_API_KEY", "");
+    const fetchMock = vi.fn(async () => geminiResponse({ overview: "Enhanced with a user key.", modules: [{ id: "src", description: "Verified module." }] }));
+    vi.stubGlobal("fetch", fetchMock);
+    const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
+    const result = await enhanceArchitecture(graph, { manifests: [] }, { apiKey: "user-provided-gemini-key" });
+    expect(result.mode).toBe("AI_ENHANCED");
+    const [, options] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(new Headers(options.headers).get("x-goog-api-key")).toBe("user-provided-gemini-key");
+  });
+
+  it("rejects Gemini module ids that are not present in the verified graph", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "test-key"); vi.stubEnv("GEMINI_MODEL", "gemini-test-flash");
+    vi.stubGlobal("fetch", vi.fn(async () => geminiResponse({ overview: "Added mystery module", modules: [{ id: "hallucinated", description: "new code" }] })));
     const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
     const result = await enhanceArchitecture(graph, { manifests: [] });
     expect(result.mode).toBe("STATIC_FALLBACK");
     expect(result.graph.nodes.map((node) => node.id)).toEqual(["src"]);
     expect(result.graph.edges).toEqual([]);
-    expect(result.graph.warnings[0]).toContain("DeepSeek returned Architecture data that failed validation");
+    expect(result.graph.warnings[0]).toContain("Gemini returned Architecture data that failed validation");
   });
 
-  it("does not use Gemini when Architecture credentials are missing", async () => {
-    vi.stubEnv("GEMINI_API_KEY", "legacy-gemini-key");
+  it.each(["STATIC", "STATIC_FALLBACK"] as const)("does not reuse a %s snapshot after valid Gemini configuration", async (analysisMode) => {
+    const previousSnapshot = {
+      analysis_mode: analysisMode,
+      graph: { schemaVersion: ARCHITECTURE_SCHEMA_VERSION },
+    };
+    expect(isReusableAiEnhancedSnapshot(previousSnapshot)).toBe(false);
+
+    vi.stubEnv("GEMINI_MODEL", "gemini-test-flash"); vi.stubEnv("GEMINI_API_KEY", "configured-key");
+    const fetchMock = vi.fn(async () => geminiResponse({ overview: "Enhanced after retry.", modules: [{ id: "src", description: "Enhanced source." }] }));
+    vi.stubGlobal("fetch", fetchMock);
+    const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
+
+    const result = await enhanceArchitecture(graph, { manifests: [] });
+
+    expect(result.mode).toBe("AI_ENHANCED");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("reuses only a current-schema AI-enhanced snapshot for the same commit", () => {
+    expect(isReusableAiEnhancedSnapshot({
+      analysis_mode: "AI_ENHANCED",
+      graph: { schemaVersion: ARCHITECTURE_SCHEMA_VERSION },
+    })).toBe(true);
+    expect(isReusableAiEnhancedSnapshot({
+      analysis_mode: "AI_ENHANCED",
+      graph: { schemaVersion: ARCHITECTURE_SCHEMA_VERSION - 1 },
+    })).toBe(false);
+    expect(completedArchitectureStage("AI_ENHANCED")).toBe("READY_AI_ENHANCED");
+    expect(completedArchitectureStage("STATIC_FALLBACK")).toBe("READY_STATIC_FALLBACK");
+  });
+
+  it("marks missing Architecture credentials as an explicit static fallback and does not call a provider", async () => {
+    vi.stubEnv("GEMINI_API_KEY", ""); vi.stubEnv("GEMINI_MODEL", "gemini-test-flash");
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
     const result = await enhanceArchitecture(graph, { manifests: [] });
-    expect(result.mode).toBe("STATIC");
+    expect(result.mode).toBe("STATIC_FALLBACK");
+    expect(result.graph.warnings.join(" ")).toContain("GEMINI_API_KEY is missing");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("surfaces DeepSeek rate limits to the queue retry path without a paid fallback", async () => {
-    vi.stubEnv("ARCHITECTURE_AI_API_KEY", "test-key");
-    const fetchMock = vi.fn(async () => new Response("rate limited", { status: 429 }));
+  it("surfaces Gemini API failures to the PostgreSQL retry path without a static fallback", async () => {
+    vi.stubEnv("GEMINI_MODEL", "gemini-test-flash"); vi.stubEnv("GEMINI_API_KEY", "test-key");
+    const fetchMock = vi.fn(async () => new Response("provider unavailable", { status: 503 }));
     vi.stubGlobal("fetch", fetchMock);
     const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
-    await expect(enhanceArchitecture(graph, { manifests: [] })).rejects.toThrow("HTTP 429");
+    const result = enhanceArchitecture(graph, { manifests: [] });
+    await expect(result).rejects.toMatchObject({ status: 503, retryable: true });
+    await expect(result).rejects.toBeInstanceOf(GeminiApiError);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("surfaces Gemini quota exhaustion for bounded PostgreSQL retry/backoff", async () => {
+    vi.stubEnv("GEMINI_MODEL", "gemini-test-flash"); vi.stubEnv("GEMINI_API_KEY", "test-key");
+    const fetchMock = vi.fn(async () => new Response("quota exhausted", { status: 429 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const graph = await analyzeRepository({ files: [{ path: "src/index.ts", content: "export const ok = true;" }], totalTreeEntries: 1 });
+    await expect(enhanceArchitecture(graph, { manifests: [] })).rejects.toMatchObject({ status: 429, retryable: true });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps BullMQ retry configuration available for already queued legacy Architecture jobs", () => {
+    expect(REPO_ATLAS_QUEUE).toBe("repo-atlas-analysis");
+    expect(REPO_ATLAS_JOB_OPTIONS).toMatchObject({ attempts: 3, backoff: { type: "exponential", delay: 3_000 } });
   });
 });

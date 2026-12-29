@@ -4,7 +4,7 @@
 
 PostgreSQL is the durable source for project state, audit records, analytics snapshots, OAuth state, integration sync jobs, and recovery jobs. Redis is used only for existing cache, realtime, and GitHub queue behavior; it can be recreated. Integration and recovery work is claimed with PostgreSQL row locks and retried with bounded delays.
 
-The Render free demo starts the API, GitHub worker, recovery worker, and integration worker in one supervised container. A failed child process stops the service so the platform can restart a known complete unit. On the free plan the service can sleep while idle, so a queued job may wait until the next wake-up. Local Compose runs the workers as separate services.
+The Render Blueprint currently starts the API, GitHub worker, recovery worker, integration worker, and RepoAtlas worker in one supervised web container. A failed child process stops the service so the platform can restart a known complete unit. Service sleep and restart behavior depends on the Render plan selected in the dashboard. Local Compose runs the workers as separate services.
 
 ## Failure behavior
 
@@ -27,7 +27,7 @@ All new project endpoints authenticate the user, resolve workspace membership, s
 ## Operational limits
 
 - No k6/load-test report or p95 analytics latency baseline has been recorded.
-- The free Render setup runs worker processes inside the web container and can pause them while idle; it is a demo topology, not independent worker scaling.
+- The checked-in Render Blueprint runs worker processes inside the web container; it is a demo topology, not independent worker scaling. Review current plan behavior in Render rather than relying on a fixed sleep schedule.
 - GitHub event work uses Redis; Redis is not a durable source of record.
 - Semantic retrieval performs exact scoring over workspace-scoped vectors when pgvector is present; it does not use a global ANN index. This favors tenant-bounded ranking over maximum retrieval throughput.
 - /health/ready verifies PostgreSQL, not external OAuth providers, Redis, or worker liveness.

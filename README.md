@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✦ CollabSpace
+# ✦ GitCollab
 
 ### Where team delivery meets open-source contribution
 
@@ -10,7 +10,7 @@ Plan the work. Connect the repo. Help people contribute.
 [![License: MIT](https://img.shields.io/badge/License-MIT-6C5CE7.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/piyusshhjangid/CollabSpace?style=flat&color=F4B942)](https://github.com/piyusshhjangid/CollabSpace/stargazers)
 
-**CollabSpace** brings project planning and GitHub contribution workflows into one place. Teams organize delivery around projects, tasks, outcomes, and dependencies. Maintainers connect repositories, welcome contributors, and help them find meaningful work.
+**GitCollab** helps contributors understand a repository, find open issues, and prepare focused contributions. Public repository architecture and issue context are available without signing in; GitHub OAuth adds personalized issue discovery and profile features.
 
 [Get started](#-get-started) · [Explore features](#-what-you-can-do) · [Contribute](#-contributing)
 
@@ -32,37 +32,34 @@ Plan the work. Connect the repo. Help people contribute.
 
 ## ✨ What you can do
 
-| Plan delivery | Build in the open |
+| Understand a codebase | Find contribution opportunities |
 | --- | --- |
-| Organize workspaces, projects, tasks, outcomes, and milestones. | Connect GitHub repositories and sync issues, pull requests, reviews, and activity. |
-| Map task dependencies and inspect the execution graph and critical path. | Invite contributors with repository-specific codes and review task claims. |
-| Review delivery health, schedule estimates, risks, and project evidence. | Discover issues to work on, save them, and track contribution progress. |
-| Explore a commit-pinned RepoAtlas architecture map with verified local imports. | Inspect module source links and suggested issue areas without requiring an AI key. |
-| Run what-if scenarios without changing live project tasks. | Follow contributors, repository activity, and in-app notifications. |
+| Explore a commit-pinned architecture map for a public GitHub repository. | Search and browse GitHub issues with personalized matching after GitHub sign-in. |
+| Follow verified source relationships and open files at the analyzed commit. | Save issues, set contribution preferences, and review your profile. |
+| Export bounded source context for an issue to help prepare a contribution. | View issue details and grounded suggestions for relevant modules and files. |
 
-Optional capabilities include evidence-grounded analysis, workspace knowledge search, and Jira, Linear, GitLab, and Slack integrations. Provider credentials are needed to enable external services.
+The repository also retains workspace delivery, knowledge, and provider-integration services. They are backend capabilities and are not all exposed in GitCollab's current navigation. See the architecture and API guides before relying on a specific workflow.
 
 ## 🔄 How it works
 
 ### Repository contribution flow
 
-1. A maintainer connects a repository they can access.
-2. They create a scoped invite code for its CollabSpace community.
-3. A contributor joins, discovers open issues, and requests to work on one.
-4. The maintainer reviews the request; approved assignment is synchronized with GitHub when permitted.
-5. Pull requests, reviews, and repository activity appear as work progresses.
+1. A visitor opens a public repository's Architecture or Context page.
+2. GitCollab analyzes public source files and pins the map to a specific commit.
+3. The visitor opens an issue to see its details and relevant code context.
+4. A contributor signs in with GitHub to access personalized issue discovery and profile features.
 
-CollabSpace repository membership is distinct from GitHub permissions. Joining the community does not grant push access to the GitHub repository.
+GitCollab does not grant GitHub repository write access. Contributors still need the repository owner's normal GitHub permissions to push or merge code.
 
 ### Project delivery flow
 
 Teams create tasks and group them under outcomes and milestones. Dependencies can be explored in the execution graph; delivery views summarize project state and observed evidence. Simulations are read-only. Recovery actions require a different workspace member's approval and a fresh state check before changes are applied.
 
-Analysis roles are deterministic and bounded. They do not run arbitrary tools or autonomously modify project data. Knowledge search returns source passages rather than generated answers.
+Legacy workspace delivery capabilities remain documented separately. The current GitCollab navigation does not expose every workspace or project feature in the repository.
 
 ### Repository architecture maps
 
-Open a connected repository and choose **Architecture map** to generate a source-grounded view of its code modules. Static analysis is the default and works without Gemini. When `GEMINI_API_KEY` is configured, Gemini can refine the overview and module descriptions; it cannot add graph nodes, edges, or file paths. Snapshots are pinned to the Git commit analyzed. The RepoAtlas worker uses Redis/BullMQ, and push webhooks request a refresh. Authenticated users can also map public GitHub repositories without being repository members. See [RepoAtlas architecture and operations](docs/repository-architecture.md).
+Open a public repository page to generate a source-grounded architecture map. Static analysis works without an AI provider. When `ARCHITECTURE_AI_API_KEY` is configured on the server, DeepSeek can refine the overview and module descriptions; it cannot add graph nodes, edges, or file paths. Snapshots are pinned to the analyzed Git commit. Generation runs through Redis/BullMQ. See [RepoAtlas architecture and operations](docs/repository-architecture.md).
 
 ## 🧭 Architecture
 
@@ -83,7 +80,7 @@ Open a connected repository and choose **Architecture map** to generate a source
                     └──── GitHub and optional providers
 ```
 
-PostgreSQL and Prisma hold durable application state. Socket.IO carries authenticated workspace updates; Redis enables shared delivery and background queues. GitHub webhook deliveries are verified and deduplicated before worker processing. Without Redis, the API can fall back to single-instance realtime delivery; queued GitHub processing requires Redis.
+PostgreSQL and Prisma hold durable application state. Socket.IO carries authenticated workspace updates; Redis enables shared delivery and background queues. GitHub webhook deliveries are verified and deduplicated before worker processing. Public architecture generation requires Redis and its worker; realtime behavior can fall back to single-instance delivery when Redis is unavailable.
 
 ## 🧰 Technology
 
@@ -127,7 +124,7 @@ npx prisma migrate deploy
 npm run dev
 ```
 
-The API listens on port `5000` by default. Check `http://localhost:5000/health/ready` to confirm database readiness.
+The API listens on port `5000` by default. Check `http://localhost:5000/health/ready` to confirm dependency readiness. PostgreSQL is required. Redis is reported as skipped when REDIS_URL is unset or blank. If configured Redis or PostgreSQL is unavailable, the endpoint returns HTTP 503 without exposing connection details.
 
 ### 3. Start the client
 
@@ -160,7 +157,7 @@ cd server
 npm run worker:github
 ```
 
-RepoAtlas generation also needs Redis. Start its worker in a separate server terminal with `npm run worker:repo-atlas`; `npm run start:demo` starts it together with the API and other workers. Set `REDIS_URL` in the server environment. Gemini is optional: set `GEMINI_API_KEY` to enhance static module descriptions.
+Architecture generation also needs Redis. Start its worker in a separate server terminal with `npm run worker:repo-atlas`; `npm run start:demo` starts it with the API and the other required workers. Set `REDIS_URL` in the server environment. DeepSeek enhancement is optional: set `ARCHITECTURE_AI_API_KEY` to enhance static module descriptions. `GEMINI_API_KEY` is used by separate analysis features and does not configure RepoAtlas.
 
 See [the GitHub guide](docs/github-platform-and-discovery.md) for event subscriptions, contributor access, and sync behavior. Optional provider variables are listed in [server/.env.example](server/.env.example).
 
@@ -192,8 +189,14 @@ The repository includes Docker Compose support and a Render Blueprint for a limi
 
 | Guide | Covers |
 | --- | --- |
-| [GitHub collaboration](docs/github-platform-and-discovery.md) | Repository setup, contributor access, issue discovery, and webhook sync |
+| [GitHub collaboration](docs/github-platform-and-discovery.md) | GitHub OAuth, issue discovery, repository access, and webhook sync |
+| [Product architecture](docs/NEW_PRODUCT_ARCHITECTURE.md) | Current GitCollab routes and service boundaries |
+| [Repository architecture](docs/repository-architecture.md) | RepoAtlas behavior, API access, jobs, and limits |
+| [Deployment and verification](docs/DEPLOYMENT_AND_VERIFICATION.md) | Current deployment topology and smoke checks |
 | [Permissions](docs/permissions.md) | Workspace roles and repository-level isolation |
+| [Tenant isolation tests](server/docs/tenant-isolation.md) | Test database safety and authorization coverage |
+| [Agent safety](docs/agent-safety-model.md) | Boundaries for deterministic analysis and approved actions |
+| [Execution model](docs/execution-model.md) | Outcomes, plan baselines, and dependency rules |
 | [Execution intelligence](docs/execution-intelligence.md) | Insights, scenarios, and recovery approvals |
 | [Delivery intelligence](docs/delivery-intelligence.md) | Evidence, forecasts, GitHub events, and grounded analysis |
 | [Knowledge and integrations](docs/knowledge-and-integrations.md) | Search, OAuth providers, and background sync |
@@ -203,6 +206,9 @@ The repository includes Docker Compose support and a Render Blueprint for a limi
 | [Testing](docs/testing.md) | Unit, API, browser, and manual integration checks |
 | [Release operations](docs/release-operations.md) | Docker and production checklist |
 | [Render deployment](docs/render-deployment.md) | Demo Blueprint setup and limits |
+| [Deprecated features](docs/DEPRECATED_FEATURES.md) | Compatibility notes for removed user journeys |
+| [Transformation audit](docs/PRODUCT_TRANSFORMATION_AUDIT.md) | Historical planning snapshot; not current behavior |
+| [Project deep analysis](PROJECT_DEEP_ANALYSIS.md) | Source-based architecture and route inventory |
 
 The Prisma schema and migrations in `server/prisma` are the source of truth for database structure. Documentation describes selected product workflows and may not list every API route.
 
@@ -215,3 +221,8 @@ Contributions, bug reports, and thoughtful feedback are welcome.
 3. Open a focused pull request with a clear summary and verification notes.
 
 For security reports, follow [SECURITY.md](SECURITY.md). The project is licensed under the [MIT License](LICENSE).
+
+## Join the community 💬
+
+Contributor or just curious? Come share ideas, get help and collaborate on Discord:
+**[Join our Discord](https://discord.gg/NRCUFTFT7)**

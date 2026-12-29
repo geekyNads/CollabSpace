@@ -88,7 +88,7 @@ export function IssueFiltersBar({
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="gc-issue-filters space-y-4">
       {/* Main Navigation Tabs */}
       <div className="flex overflow-x-auto border-b border-slate-200/80 pb-px scrollbar-none gap-1">
         {tabs.map((tab) => {

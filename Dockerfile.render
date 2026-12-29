@@ -28,4 +28,4 @@ COPY --from=server-build /workspace/server/dist ./dist
 COPY server/scripts ./scripts
 COPY --from=client-build /workspace/client/dist ./public
 EXPOSE 10000
-CMD ["sh", "-c", "npm run db:migrate:deploy && npm run start:demo"]
+CMD ["sh", "-c", "npm run db:migrate:deploy && npm run start"]

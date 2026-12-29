@@ -1,5 +1,7 @@
 # Live execution graph
 
+This guide covers workspace Socket.IO behavior retained in the backend. It is not a claim that every described workspace screen is part of GitCollab's current navigation.
+
 ## Trust boundary
 
 Socket.IO shares the HTTP server. The handshake accepts the existing short-lived JWT through Socket.IO's `auth` payload and verifies the signature and expiry. A socket begins with no workspace subscription. `workspace:join` accepts only a workspace id, then checks the authenticated user against `workspace_members` before joining the server-owned `workspace:<id>` room. The client cannot choose a raw room name or publish execution events.

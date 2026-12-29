@@ -13,12 +13,14 @@ To run invitation email processing in containers, configure SMTP in the root `.e
 
 ## Production checklist
 
+The checked-in Render Blueprint is a compact demo configuration: one web service supervises the API and workers. For production, deploy the API and workers as separately observable services so they can be scaled and restarted independently. The examples in this section are operational recommendations; they do not describe services already provisioned by the Blueprint.
+
 - Use a managed PostgreSQL service with backups and TLS. Set `DATABASE_URL` only in the host secret manager.
 - Use Redis with persistence, authentication, network access controls and monitoring.
 - Set a high-entropy `JWT_SECRET`, production `CLIENT_ORIGIN`, `APP_BASE_URL`, and `TRUST_PROXY=true` only behind a trusted one-hop proxy.
 - Configure GitHub webhook secret and AI provider key in the secret manager; do not put either in a Docker build argument.
 - Use HTTPS, a restricted CORS origin, log retention, database backups, worker monitoring, and a rollback plan.
-- Run schema migration, API, web client, GitHub worker, and optional email worker as separately observable services.
+- Run schema migration, API, web client, GitHub, recovery, integration-sync, and RepoAtlas workers as separately observable services. Run the notification worker only when SMTP is configured.
 - Configure DNS, TLS and an external hosting account before claiming a public release. This repository does not contain a live public URL or shared demo credentials.
 
 CI commands and database requirements are documented in [testing.md](testing.md).

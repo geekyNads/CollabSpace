@@ -4,6 +4,7 @@ import { prisma } from "../db/prisma.js";
 import { badRequest, conflict, serviceUnavailable } from "../lib/AppError.js";
 import { writeAuditLog } from "./audit.service.js";
 import { getProjectDeliveryHealth } from "./delivery-health.service.js";
+import { generateGeminiContent, geminiModel } from "./gemini.service.js";
 
 const AnalysisSchema = z.object({
   summary: z.string().min(1).max(1200),
@@ -13,8 +14,8 @@ const AnalysisSchema = z.object({
 
 export async function analyzeProject(workspaceId: string, projectId: string, userId: string, question?: string) {
   const startedAt = Date.now();
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) throw serviceUnavailable("AI analysis is not configured. Set GEMINI_API_KEY to enable it.");
+  let model: string;
+  try { model = geminiModel(); } catch { throw serviceUnavailable("AI analysis is not configured. Set GEMINI_API_KEY and GEMINI_MODEL to enable it."); }
   const health = await getProjectDeliveryHealth(workspaceId, projectId, userId);
   const [project, tasks, evidence] = await Promise.all([
     prisma.projects.findFirst({ where: { id: projectId, workspace_id: workspaceId }, select: { name: true, description: true } }),
@@ -30,19 +31,12 @@ export async function analyzeProject(workspaceId: string, projectId: string, use
     question ? `User question: ${JSON.stringify(question)}` : "Summarize delivery health, uncertainty, and practical next steps.",
     `Structured project state: ${JSON.stringify(context)}`,
   ].join("\n");
-  const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
-  let response: Response;
+  let text: string;
   try {
-    response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key }, signal: AbortSignal.timeout(15_000),
-      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 1000, responseMimeType: "application/json" } }),
-    });
+    text = await generateGeminiContent({ prompt, temperature: 0.2, maxOutputTokens: 1000, timeoutMs: 15_000 });
   } catch {
     throw serviceUnavailable("AI analysis provider is unavailable. Try again later.");
   }
-  if (!response.ok) throw serviceUnavailable("AI analysis provider could not complete the request.");
-  const raw = await response.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
-  const text = raw.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("") ?? "";
   let parsed: unknown;
   try { parsed = JSON.parse(text); } catch { throw serviceUnavailable("AI provider returned an invalid structured response."); }
   const result = AnalysisSchema.safeParse(parsed);

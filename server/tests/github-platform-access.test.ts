@@ -49,10 +49,11 @@ describe("GitHub repository authorization", () => {
     expect(list.body.repositories).toEqual([]);
 
     const directLookup = await request(app)
-      .get(`/api/workspaces/${fixture.workspace.id}/github/repositories/${fixture.repository.id}/overview`)
+      .get(`/api/workspaces/${fixture.workspace.id}/github/repositories/${fixture.repository.id}/members`)
       .set("Authorization", `Bearer ${fixture.contributorToken}`);
 
     expect(directLookup.status).toBe(404);
+    expect(directLookup.body.message).toBe("Repository not found or you have not joined it.");
   });
 
   it("blocks a contributor from approving their own task claim", async () => {

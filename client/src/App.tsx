@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import AppLayout from "./components/layout/AppLayout";
 import HomePage from "./pages/HomePage";
+import ArchitecturePage from "./pages/ArchitecturePage";
 import RepoAtlasPage from "./pages/RepoAtlasPage";
 import PublicIssueContextPage from "./pages/PublicIssueContextPage";
 import ContextPage from "./pages/ContextPage";
@@ -38,6 +39,7 @@ const App = () => {
         <Route element={<AppLayout />}>
           {/* Public GitCollab routes — no login, OAuth, or workspace required */}
           <Route path="/" element={<HomePage />} />
+          <Route path="/architecture" element={<ArchitecturePage />} />
           <Route path="/context" element={<ContextPage />} />
           <Route path="/repositories/public/:owner/:name/architecture" element={<RepoAtlasPage />} />
           <Route path="/:owner/:repo" element={<PublicRepoRoute />} />

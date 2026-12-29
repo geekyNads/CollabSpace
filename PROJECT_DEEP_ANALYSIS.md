@@ -1,5 +1,7 @@
 # CollabSpace — Project Deep Analysis
 
+> **Source snapshot:** this report describes repository commit `71a386d` (the `main` tip used for this documentation review). It is a point-in-time inventory, not a release-status claim. Update it when routes, services, or deployment files change; the README and focused guides are the maintained operational references.
+
 ## Scope and evidence
 
 This report describes the source in the current workspace. It distinguishes the interface currently reachable through the client router from additional server capabilities. It also distinguishes code presence from successful execution. No application, test suite, build, migration, or external integration was run during this analysis. No packages were installed and no implementation files were changed.

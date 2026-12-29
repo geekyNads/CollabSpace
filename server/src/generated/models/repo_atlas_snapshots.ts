@@ -30,6 +30,7 @@ export type Repo_atlas_snapshotsMinAggregateOutputType = {
   workspace_id: string | null
   owner_login: string | null
   repository_name: string | null
+  branch_name: string | null
   commit_sha: string | null
   analysis_mode: string | null
   created_at: Date | null
@@ -41,6 +42,7 @@ export type Repo_atlas_snapshotsMaxAggregateOutputType = {
   workspace_id: string | null
   owner_login: string | null
   repository_name: string | null
+  branch_name: string | null
   commit_sha: string | null
   analysis_mode: string | null
   created_at: Date | null
@@ -52,6 +54,7 @@ export type Repo_atlas_snapshotsCountAggregateOutputType = {
   workspace_id: number
   owner_login: number
   repository_name: number
+  branch_name: number
   commit_sha: number
   graph: number
   analysis_mode: number
@@ -67,6 +70,7 @@ export type Repo_atlas_snapshotsMinAggregateInputType = {
   workspace_id?: true
   owner_login?: true
   repository_name?: true
+  branch_name?: true
   commit_sha?: true
   analysis_mode?: true
   created_at?: true
@@ -78,6 +82,7 @@ export type Repo_atlas_snapshotsMaxAggregateInputType = {
   workspace_id?: true
   owner_login?: true
   repository_name?: true
+  branch_name?: true
   commit_sha?: true
   analysis_mode?: true
   created_at?: true
@@ -89,6 +94,7 @@ export type Repo_atlas_snapshotsCountAggregateInputType = {
   workspace_id?: true
   owner_login?: true
   repository_name?: true
+  branch_name?: true
   commit_sha?: true
   graph?: true
   analysis_mode?: true
@@ -175,6 +181,7 @@ export type Repo_atlas_snapshotsGroupByOutputType = {
   workspace_id: string | null
   owner_login: string
   repository_name: string
+  branch_name: string | null
   commit_sha: string
   graph: runtime.JsonValue
   analysis_mode: string
@@ -209,6 +216,7 @@ export type repo_atlas_snapshotsWhereInput = {
   workspace_id?: Prisma.UuidNullableFilter<"repo_atlas_snapshots"> | string | null
   owner_login?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
   repository_name?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
+  branch_name?: Prisma.StringNullableFilter<"repo_atlas_snapshots"> | string | null
   commit_sha?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
   graph?: Prisma.JsonFilter<"repo_atlas_snapshots">
   analysis_mode?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
@@ -225,6 +233,7 @@ export type repo_atlas_snapshotsOrderByWithRelationInput = {
   workspace_id?: Prisma.SortOrderInput | Prisma.SortOrder
   owner_login?: Prisma.SortOrder
   repository_name?: Prisma.SortOrder
+  branch_name?: Prisma.SortOrderInput | Prisma.SortOrder
   commit_sha?: Prisma.SortOrder
   graph?: Prisma.SortOrder
   analysis_mode?: Prisma.SortOrder
@@ -245,6 +254,7 @@ export type repo_atlas_snapshotsWhereUniqueInput = Prisma.AtLeast<{
   workspace_id?: Prisma.UuidNullableFilter<"repo_atlas_snapshots"> | string | null
   owner_login?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
   repository_name?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
+  branch_name?: Prisma.StringNullableFilter<"repo_atlas_snapshots"> | string | null
   commit_sha?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
   graph?: Prisma.JsonFilter<"repo_atlas_snapshots">
   analysis_mode?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
@@ -261,6 +271,7 @@ export type repo_atlas_snapshotsOrderByWithAggregationInput = {
   workspace_id?: Prisma.SortOrderInput | Prisma.SortOrder
   owner_login?: Prisma.SortOrder
   repository_name?: Prisma.SortOrder
+  branch_name?: Prisma.SortOrderInput | Prisma.SortOrder
   commit_sha?: Prisma.SortOrder
   graph?: Prisma.SortOrder
   analysis_mode?: Prisma.SortOrder
@@ -280,6 +291,7 @@ export type repo_atlas_snapshotsScalarWhereWithAggregatesInput = {
   workspace_id?: Prisma.UuidNullableWithAggregatesFilter<"repo_atlas_snapshots"> | string | null
   owner_login?: Prisma.StringWithAggregatesFilter<"repo_atlas_snapshots"> | string
   repository_name?: Prisma.StringWithAggregatesFilter<"repo_atlas_snapshots"> | string
+  branch_name?: Prisma.StringNullableWithAggregatesFilter<"repo_atlas_snapshots"> | string | null
   commit_sha?: Prisma.StringWithAggregatesFilter<"repo_atlas_snapshots"> | string
   graph?: Prisma.JsonWithAggregatesFilter<"repo_atlas_snapshots">
   analysis_mode?: Prisma.StringWithAggregatesFilter<"repo_atlas_snapshots"> | string
@@ -291,6 +303,7 @@ export type repo_atlas_snapshotsCreateInput = {
   id?: string
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -307,6 +320,7 @@ export type repo_atlas_snapshotsUncheckedCreateInput = {
   workspace_id?: string | null
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -319,6 +333,7 @@ export type repo_atlas_snapshotsUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -335,6 +350,7 @@ export type repo_atlas_snapshotsUncheckedUpdateInput = {
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -349,6 +365,7 @@ export type repo_atlas_snapshotsCreateManyInput = {
   workspace_id?: string | null
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -360,6 +377,7 @@ export type repo_atlas_snapshotsUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -373,6 +391,7 @@ export type repo_atlas_snapshotsUncheckedUpdateManyInput = {
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -401,6 +420,7 @@ export type repo_atlas_snapshotsCountOrderByAggregateInput = {
   workspace_id?: Prisma.SortOrder
   owner_login?: Prisma.SortOrder
   repository_name?: Prisma.SortOrder
+  branch_name?: Prisma.SortOrder
   commit_sha?: Prisma.SortOrder
   graph?: Prisma.SortOrder
   analysis_mode?: Prisma.SortOrder
@@ -414,6 +434,7 @@ export type repo_atlas_snapshotsMaxOrderByAggregateInput = {
   workspace_id?: Prisma.SortOrder
   owner_login?: Prisma.SortOrder
   repository_name?: Prisma.SortOrder
+  branch_name?: Prisma.SortOrder
   commit_sha?: Prisma.SortOrder
   analysis_mode?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -425,6 +446,7 @@ export type repo_atlas_snapshotsMinOrderByAggregateInput = {
   workspace_id?: Prisma.SortOrder
   owner_login?: Prisma.SortOrder
   repository_name?: Prisma.SortOrder
+  branch_name?: Prisma.SortOrder
   commit_sha?: Prisma.SortOrder
   analysis_mode?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -539,6 +561,7 @@ export type repo_atlas_snapshotsCreateWithoutWorkspacesInput = {
   id?: string
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -553,6 +576,7 @@ export type repo_atlas_snapshotsUncheckedCreateWithoutWorkspacesInput = {
   repository_id?: string | null
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -596,6 +620,7 @@ export type repo_atlas_snapshotsScalarWhereInput = {
   workspace_id?: Prisma.UuidNullableFilter<"repo_atlas_snapshots"> | string | null
   owner_login?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
   repository_name?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
+  branch_name?: Prisma.StringNullableFilter<"repo_atlas_snapshots"> | string | null
   commit_sha?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
   graph?: Prisma.JsonFilter<"repo_atlas_snapshots">
   analysis_mode?: Prisma.StringFilter<"repo_atlas_snapshots"> | string
@@ -607,6 +632,7 @@ export type repo_atlas_snapshotsCreateWithoutRepositoriesInput = {
   id?: string
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -621,6 +647,7 @@ export type repo_atlas_snapshotsUncheckedCreateWithoutRepositoriesInput = {
   workspace_id?: string | null
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -659,6 +686,7 @@ export type repo_atlas_snapshotsCreateWithoutJobsInput = {
   id?: string
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -674,6 +702,7 @@ export type repo_atlas_snapshotsUncheckedCreateWithoutJobsInput = {
   workspace_id?: string | null
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -701,6 +730,7 @@ export type repo_atlas_snapshotsUpdateWithoutJobsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -716,6 +746,7 @@ export type repo_atlas_snapshotsUncheckedUpdateWithoutJobsInput = {
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -728,6 +759,7 @@ export type repo_atlas_snapshotsCreateManyWorkspacesInput = {
   repository_id?: string | null
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -739,6 +771,7 @@ export type repo_atlas_snapshotsUpdateWithoutWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -753,6 +786,7 @@ export type repo_atlas_snapshotsUncheckedUpdateWithoutWorkspacesInput = {
   repository_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -766,6 +800,7 @@ export type repo_atlas_snapshotsUncheckedUpdateManyWithoutWorkspacesInput = {
   repository_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -778,6 +813,7 @@ export type repo_atlas_snapshotsCreateManyRepositoriesInput = {
   workspace_id?: string | null
   owner_login: string
   repository_name: string
+  branch_name?: string | null
   commit_sha: string
   graph: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: string
@@ -789,6 +825,7 @@ export type repo_atlas_snapshotsUpdateWithoutRepositoriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -803,6 +840,7 @@ export type repo_atlas_snapshotsUncheckedUpdateWithoutRepositoriesInput = {
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -816,6 +854,7 @@ export type repo_atlas_snapshotsUncheckedUpdateManyWithoutRepositoriesInput = {
   workspace_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   owner_login?: Prisma.StringFieldUpdateOperationsInput | string
   repository_name?: Prisma.StringFieldUpdateOperationsInput | string
+  branch_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   commit_sha?: Prisma.StringFieldUpdateOperationsInput | string
   graph?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   analysis_mode?: Prisma.StringFieldUpdateOperationsInput | string
@@ -860,6 +899,7 @@ export type repo_atlas_snapshotsSelect<ExtArgs extends runtime.Types.Extensions.
   workspace_id?: boolean
   owner_login?: boolean
   repository_name?: boolean
+  branch_name?: boolean
   commit_sha?: boolean
   graph?: boolean
   analysis_mode?: boolean
@@ -877,6 +917,7 @@ export type repo_atlas_snapshotsSelectCreateManyAndReturn<ExtArgs extends runtim
   workspace_id?: boolean
   owner_login?: boolean
   repository_name?: boolean
+  branch_name?: boolean
   commit_sha?: boolean
   graph?: boolean
   analysis_mode?: boolean
@@ -892,6 +933,7 @@ export type repo_atlas_snapshotsSelectUpdateManyAndReturn<ExtArgs extends runtim
   workspace_id?: boolean
   owner_login?: boolean
   repository_name?: boolean
+  branch_name?: boolean
   commit_sha?: boolean
   graph?: boolean
   analysis_mode?: boolean
@@ -907,6 +949,7 @@ export type repo_atlas_snapshotsSelectScalar = {
   workspace_id?: boolean
   owner_login?: boolean
   repository_name?: boolean
+  branch_name?: boolean
   commit_sha?: boolean
   graph?: boolean
   analysis_mode?: boolean
@@ -914,7 +957,7 @@ export type repo_atlas_snapshotsSelectScalar = {
   created_at?: boolean
 }
 
-export type repo_atlas_snapshotsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "repository_id" | "workspace_id" | "owner_login" | "repository_name" | "commit_sha" | "graph" | "analysis_mode" | "warnings" | "created_at", ExtArgs["result"]["repo_atlas_snapshots"]>
+export type repo_atlas_snapshotsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "repository_id" | "workspace_id" | "owner_login" | "repository_name" | "branch_name" | "commit_sha" | "graph" | "analysis_mode" | "warnings" | "created_at", ExtArgs["result"]["repo_atlas_snapshots"]>
 export type repo_atlas_snapshotsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   repositories?: boolean | Prisma.repo_atlas_snapshots$repositoriesArgs<ExtArgs>
   workspaces?: boolean | Prisma.repo_atlas_snapshots$workspacesArgs<ExtArgs>
@@ -943,6 +986,7 @@ export type $repo_atlas_snapshotsPayload<ExtArgs extends runtime.Types.Extension
     workspace_id: string | null
     owner_login: string
     repository_name: string
+    branch_name: string | null
     commit_sha: string
     graph: runtime.JsonValue
     analysis_mode: string
@@ -1379,6 +1423,7 @@ export interface repo_atlas_snapshotsFieldRefs {
   readonly workspace_id: Prisma.FieldRef<"repo_atlas_snapshots", 'String'>
   readonly owner_login: Prisma.FieldRef<"repo_atlas_snapshots", 'String'>
   readonly repository_name: Prisma.FieldRef<"repo_atlas_snapshots", 'String'>
+  readonly branch_name: Prisma.FieldRef<"repo_atlas_snapshots", 'String'>
   readonly commit_sha: Prisma.FieldRef<"repo_atlas_snapshots", 'String'>
   readonly graph: Prisma.FieldRef<"repo_atlas_snapshots", 'Json'>
   readonly analysis_mode: Prisma.FieldRef<"repo_atlas_snapshots", 'String'>

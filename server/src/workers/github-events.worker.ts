@@ -4,11 +4,11 @@ import { Redis } from "ioredis";
 import { Server } from "socket.io";
 import { createAdapter } from "@socket.io/redis-adapter";
 import { prisma } from "../db/prisma.js";
-import { redisUrl } from "../lib/redis.js";
+import { bullMqRedisOptions, observeBullMqRedis, redisUrl } from "../lib/redis.js";
+import { idempotentShutdown } from "../lib/idempotent-shutdown.js";
 import { GITHUB_EVENTS_QUEUE } from "../queues/github-events.js";
 import { classifyGithubEvidence, reconcileWorkspaceTruth, reconcileTaskTruth } from "../services/execution-truth.service.js";
 import { syncGithubWebhookNative } from "../services/github-webhook-sync.service.js";
-import { scheduleRepoAtlasFromPush } from "../services/repo-atlas.service.js";
 import { publishExecutionEvent, setRealtimeServer } from "../realtime/server.js";
 
 type Obj = Record<string, unknown>;
@@ -22,7 +22,6 @@ async function processDelivery(deliveryId: string) {
   const integration = await prisma.github_integrations.findFirst({ where: { repository: delivery.repository, enabled: true } });
   const payload = obj(delivery.payload);
   const native = await syncGithubWebhookNative(delivery, payload);
-  if (delivery.event_type === "push" && native?.repositoryId) await scheduleRepoAtlasFromPush(native.repositoryId);
   if (!integration && !native) {
     await prisma.github_webhook_deliveries.update({ where: { delivery_id: deliveryId }, data: { status: "IGNORED", processed_at: new Date(), payload: {} } });
     return;
@@ -77,12 +76,16 @@ async function processDelivery(deliveryId: string) {
 
 const redis = redisUrl();
 if (!redis) throw new Error("REDIS_URL is required to run the GitHub webhook worker");
-const connection = new Redis(redis, { maxRetriesPerRequest: null });
+const connection = new Redis(redis, bullMqRedisOptions());
+observeBullMqRedis(connection, "GitHub events worker");
 const worker = new Worker(GITHUB_EVENTS_QUEUE, async (job) => processDelivery(String(job.data.deliveryId)), { connection, concurrency: 5 });
+worker.on("error", (error) => console.error("GitHub events worker error", error.name));
 
 // Browsers connect to the API process, so this server only sends events to it through Redis.
 const publisher = connection.duplicate();
 const subscriber = connection.duplicate();
+observeBullMqRedis(publisher, "GitHub events realtime publisher");
+observeBullMqRedis(subscriber, "GitHub events realtime subscriber");
 const realtime = new Server();
 realtime.adapter(createAdapter(publisher, subscriber));
 setRealtimeServer(realtime);
@@ -112,12 +115,22 @@ void reconcile();
 const reconciliationTimer = setInterval(() => void reconcile(), 15 * 60 * 1000);
 console.log("GitHub event worker ready; truth reconciliation runs every 15 minutes.");
 
-async function shutdown() {
+const shutdown = idempotentShutdown(async () => {
   clearInterval(reconciliationTimer);
-  await worker.close();
-  await Promise.all([publisher.quit(), subscriber.quit()]);
-  await connection.quit();
-  await prisma.$disconnect();
+  let firstFailure: unknown;
+  try { await worker.close(); } catch (error) { firstFailure = error; }
+  for (const client of [publisher, subscriber, connection]) {
+    try { await client.quit(); } catch (error) { client.disconnect(); firstFailure ??= error; }
+  }
+  try { await prisma.$disconnect(); } catch (error) { firstFailure ??= error; }
+  if (firstFailure) throw firstFailure;
+});
+function handleShutdown(signal: NodeJS.Signals) {
+  console.info(`GitHub events worker received ${signal}; closing gracefully.`);
+  void shutdown().catch((error: unknown) => {
+    console.error("GitHub events worker shutdown failed", error instanceof Error ? error.name : "UnknownError");
+    process.exitCode = 1;
+  });
 }
-process.once("SIGINT", () => { void shutdown().finally(() => process.exit(0)); });
-process.once("SIGTERM", () => { void shutdown().finally(() => process.exit(0)); });
+process.once("SIGINT", handleShutdown);
+process.once("SIGTERM", handleShutdown);

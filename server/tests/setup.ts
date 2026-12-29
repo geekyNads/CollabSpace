@@ -2,7 +2,7 @@ import "dotenv/config";
 import { beforeEach, afterAll } from "vitest";
 import { isIP } from "node:net";
 
-const integrationDatabaseName = "gitcollab_it_20261226_01";
+const integrationDatabaseName = "gitcollab_it_20261226_gemini_01";
 const developmentUrl = process.env.DATABASE_URL_TEST;
 
 if (!developmentUrl) {

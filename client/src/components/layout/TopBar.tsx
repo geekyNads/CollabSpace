@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
-import { Code2, Link2, Loader2, LogOut, Menu, User, X } from "lucide-react";
+import { NavLink, useLocation } from "react-router-dom";
+import { Loader2, LogOut, Menu, Star, User, X } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { NavItems } from "../../types/navigation";
 import { MascotLogo } from "../Logo";
@@ -11,14 +11,43 @@ interface TopBarProps {
   onToggleTheme?: () => void;
 }
 
+const GitHubMark = ({ className }: { className: string }) => (
+  <svg viewBox="0 0 24 24" className={`fill-current ${className}`} aria-hidden="true">
+    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.387.6.111.82-.258.82-.577 0-.285-.011-1.04-.016-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.73.083-.73 1.205.085 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.604-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.29-1.552 3.296-1.23 3.296-1.23.655 1.653.243 2.873.12 3.176.77.84 1.235 1.911 1.235 3.221 0 4.61-2.807 5.625-5.479 5.921.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.29 0 .321.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+  </svg>
+);
+
 const TopBar: React.FC<TopBarProps> = () => {
+  const { pathname } = useLocation();
   const { user, isAuthenticated, loginWithGithub, connectGithub, logout } = useAuth();
   const [accountOpen, setAccountOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [authError, setAuthError] = useState("");
+  const [starCount, setStarCount] = useState<number | null>(null);
 
   const accountRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("https://api.github.com/repos/piyusshhjangid/CollabSpace", {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("GitHub star count is unavailable.");
+        return response.json() as Promise<{ stargazers_count?: unknown }>;
+      })
+      .then((repository) => {
+        if (typeof repository.stargazers_count === "number") {
+          setStarCount(repository.stargazers_count);
+        }
+      })
+      .catch(() => {
+        // Keep the compact loading state if GitHub is unavailable.
+      });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
@@ -64,14 +93,13 @@ const TopBar: React.FC<TopBarProps> = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-16 shrink-0 border-b border-[#F1DFBD] bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
-
+    <header className="sticky top-0 z-40 shrink-0 bg-[#FFE0CB]/95 px-3 backdrop-blur-sm sm:px-5">
+      <div className="relative mx-auto flex min-h-[66px] max-w-[1240px] items-center justify-between gap-3 rounded-b-[12px] border-2 border-[#17213F] bg-[#FFF8F0] px-3 shadow-[3px_3px_0_#17213F] sm:gap-4 sm:px-5">
         <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
             onClick={() => setMobileNavOpen((open) => !open)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#F1DFBD] bg-white text-[#6E6254] transition hover:border-[#C2410C]/30 hover:text-[#21180F] md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#17213F] bg-white text-[#17213F] transition hover:bg-[#F7EAFB] lg:hidden"
             aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileNavOpen}
           >
@@ -83,30 +111,33 @@ const TopBar: React.FC<TopBarProps> = () => {
             aria-label="GitCollab home"
           >
             <MascotLogo size="sm" />
-            <span className="text-base font-extrabold tracking-tight text-[#21180F]">Git<span className="bg-gradient-to-r from-[#C2410C] to-[#F2B600] bg-clip-text text-transparent">Collab</span></span>
+            <span className="text-base font-extrabold tracking-tight text-[#17213F]">Git<span className="text-[#D65E16]">Collab</span></span>
           </NavLink>
         </div>
 
         {/* 4-item navigation */}
-        <nav aria-label="Main navigation" className="hidden min-w-0 items-center gap-1 md:flex">
+        <nav aria-label="Main navigation" className="hidden min-w-0 items-center gap-1 lg:flex">
           {NavItems.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
                 key={item.path}
-                end={item.path === "/"}
+                end
                 to={item.path}
                 className={({ isActive }) =>
-                  `inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-medium transition-all ${
-                    isActive
-                      ? "bg-gradient-to-r from-[#C2410C]/10 to-[#F2B600]/10 font-semibold text-[#C2410C] ring-1 ring-[#C2410C]/20"
-                      : "text-[#6E6254] hover:bg-[#FFF9ED] hover:text-[#21180F]"
-                  }`
+                  {
+                    const active = isActive || (item.path === "/architecture" && /^\/[^/]+\/[^/]+(?:\/tree\/.*)?$/.test(pathname)) || (item.path === "/context" && /^\/[^/]+\/[^/]+\/issues\/\d+$/.test(pathname));
+                    return `inline-flex shrink-0 items-center gap-2 rounded-sm px-3.5 py-2 text-[13px] font-medium transition-all ${
+                      active
+                        ? "bg-[#FFE0CB] font-semibold text-[#A84412] ring-1 ring-[#E9B28B]"
+                        : "text-[#52607E] hover:bg-[#FFF2E7] hover:text-[#17213F]"
+                    }`;
+                  }
                 }
               >
-                {({ isActive }) => (
+                {() => (
                   <>
-                    <Icon size={15} strokeWidth={isActive ? 2.25 : 1.9} />
+                    <Icon size={15} strokeWidth={2} />
                     <span>{item.label}</span>
                   </>
                 )}
@@ -117,6 +148,18 @@ const TopBar: React.FC<TopBarProps> = () => {
 
         {/* GitHub connection / Account */}
         <div className="flex shrink-0 items-center gap-2.5">
+          <a
+            href="https://github.com/piyusshhjangid/CollabSpace"
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`GitCollab repository on GitHub${starCount === null ? "" : `, ${starCount.toLocaleString()} stars`}`}
+            title="Open GitCollab on GitHub"
+            className="inline-flex h-9 items-center gap-2 rounded-sm border-2 border-[#17213F] bg-white px-2.5 text-xs font-semibold tabular-nums text-[#17213F] shadow-[2px_2px_0_#17213F] transition hover:translate-x-px hover:translate-y-px hover:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9652D6] sm:px-3"
+          >
+            <GitHubMark className="h-4 w-4" />
+            <Star className="h-3.5 w-3.5 fill-[#FF9B16] text-[#17213F]" aria-hidden="true" />
+            <span aria-live="polite">{starCount === null ? "…" : starCount.toLocaleString()}</span>
+          </a>
           {isAuthenticated ? (
             <div ref={accountRef} className="relative">
               <button
@@ -124,7 +167,7 @@ const TopBar: React.FC<TopBarProps> = () => {
                 onClick={() => setAccountOpen((open) => !open)}
                 aria-label="Account menu"
                 aria-expanded={accountOpen}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#F1DFBD] bg-[#FFF9ED] text-xs font-semibold text-[#C2410C] transition hover:border-[#C2410C]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]/40"
+                className="flex h-9 w-9 items-center justify-center rounded-sm border-2 border-[#17213F] bg-[#F7EAFB] text-xs font-semibold text-[#734291] transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9652D6]"
               >
                 {user?.name ? user.name.charAt(0).toUpperCase() : <User className="h-4 w-4" />}
               </button>
@@ -142,7 +185,7 @@ const TopBar: React.FC<TopBarProps> = () => {
                     disabled={connecting}
                     className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-[#68677A] transition hover:bg-violet-50 hover:text-violet-700 disabled:opacity-50"
                   >
-                    {connecting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Link2 className="h-3.5 w-3.5" />}
+                    {connecting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <GitHubMark className="h-3.5 w-3.5" />}
                     <span>Continue with GitHub</span>
                   </button>
                   <button
@@ -161,10 +204,11 @@ const TopBar: React.FC<TopBarProps> = () => {
               type="button"
               onClick={() => void handleConnectGithub()}
               disabled={connecting}
-              className="inline-flex h-9 items-center gap-2 rounded-xl bg-gradient-to-r from-[#C2410C] to-[#F2B600] px-4 text-xs font-semibold text-white shadow-sm shadow-[#C2410C]/20 transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#C2410C]/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]/40 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-2 rounded-sm border-2 border-[#17213F] bg-[#FF9B16] px-3 text-xs font-bold text-[#17213F] shadow-[2px_2px_0_#17213F] transition hover:translate-x-px hover:translate-y-px hover:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9652D6] disabled:opacity-50 sm:px-4"
             >
-              {connecting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Code2 className="h-3.5 w-3.5" />}
-              <span>Continue with GitHub</span>
+              {connecting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <GitHubMark className="h-3.5 w-3.5" />}
+              <span className="hidden sm:inline">Continue with GitHub</span>
+              <span className="sm:hidden">Sign in</span>
             </button>
           )}
         </div>
@@ -180,7 +224,7 @@ const TopBar: React.FC<TopBarProps> = () => {
       {mobileNavOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-b border-[#F1DFBD] bg-white px-4 py-3 shadow-lg md:hidden"
+          className="mx-auto max-w-[1240px] rounded-b-xl border-2 border-t-0 border-[#17213F] bg-[#FFF8F0] px-4 py-3 shadow-[4px_4px_0_#DFA5F5] lg:hidden"
         >
           <div className="grid grid-cols-2 gap-1.5">
             {NavItems.map((item) => {
@@ -188,14 +232,14 @@ const TopBar: React.FC<TopBarProps> = () => {
               return (
                 <NavLink
                   key={item.path}
-                  end={item.path === "/"}
+                  end
                   to={item.path}
                   onClick={() => setMobileNavOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium transition-colors ${
-                      isActive
-                        ? "bg-gradient-to-r from-[#C2410C]/10 to-[#F2B600]/10 font-semibold text-[#C2410C]"
-                        : "text-[#6E6254] hover:bg-[#FFF9ED] hover:text-[#21180F]"
+                    `flex items-center gap-2 rounded-sm px-3 py-2.5 text-xs font-medium transition-colors ${
+                      isActive || (item.path === "/architecture" && /^\/[^/]+\/[^/]+(?:\/tree\/.*)?$/.test(pathname)) || (item.path === "/context" && /^\/[^/]+\/[^/]+\/issues\/\d+$/.test(pathname))
+                        ? "bg-[#FFE0CB] font-semibold text-[#A84412]"
+                        : "text-[#52607E] hover:bg-[#FFF2E7] hover:text-[#17213F]"
                     }`
                   }
                 >

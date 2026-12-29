@@ -14,7 +14,7 @@ export interface NavItem {
 }
 
 export const NavItems: NavItem[] = [
-  { label: "Architecture", icon: Network, path: "/" },
+  { label: "Architecture", icon: Network, path: "/architecture" },
   { label: "Context", icon: FileCode2, path: "/context" },
   { label: "Issues", icon: ListChecks, path: "/issues" },
   { label: "Profile", icon: UserRound, path: "/profile" },

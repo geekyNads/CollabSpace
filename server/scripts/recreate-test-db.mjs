@@ -36,14 +36,14 @@ try {
   await client.query(`
     SELECT pg_terminate_backend(pid)
     FROM pg_stat_activity
-    WHERE datname = 'collabspace_test'
+    WHERE datname = 'gitcollab_it_20261226_gemini_01'
       AND pid <> pg_backend_pid()
   `);
 
-  await client.query('DROP DATABASE IF EXISTS "collabspace_test"');
-  await client.query('CREATE DATABASE "collabspace_test"');
+  await client.query('DROP DATABASE IF EXISTS "gitcollab_it_20261226_gemini_01"');
+  await client.query('CREATE DATABASE "gitcollab_it_20261226_gemini_01"');
 
-  console.log("Recreated collabspace_test.");
+  console.log("Recreated gitcollab_it_20261226_gemini_01.");
 } finally {
   await client.end();
 }

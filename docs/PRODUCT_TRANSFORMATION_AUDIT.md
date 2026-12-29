@@ -1,5 +1,7 @@
 # GitCollab (formerly CollabSpace) — Product Transformation Audit
 
+> **Historical planning snapshot.** This audit records the pre-transformation state and proposed work; statements below about mandatory login, protected public routes, and legacy navigation are not descriptions of the current implementation. For current route behavior, use [Product Architecture](NEW_PRODUCT_ARCHITECTURE.md), [Repository Architecture](repository-architecture.md), and the source code.
+
 ## 1. Existing Architecture
 
 The repository is a TypeScript modular monolith with two independent npm packages:

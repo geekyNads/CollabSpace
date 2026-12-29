@@ -9,9 +9,9 @@ import { describeRelationship, importedUsages } from "./relationship-labels.js";
 import { httpRelationships } from "./http-relationships.js";
 import { ARCHITECTURE_SCHEMA_VERSION, type ArchitectureEdge, type ArchitectureGraph, type ArchitectureNode } from "./types.js";
 
-export const MAX_TREE_ENTRIES = 20000;
-export const MAX_ANALYZED_FILES = 1200;
-export const MAX_SOURCE_BYTES = 80_000;
+export const MAX_TREE_ENTRIES = 8000;
+export const MAX_ANALYZED_FILES = 250;
+export const MAX_SOURCE_BYTES = 40_000;
 const excludedSegments = new Set(["node_modules", "dist", "build", "coverage", "vendor", "generated", ".git", ".next", ".turbo", "target", "out"]);
 const ignoredExtensions = new Set([".lock", ".map", ".min.js", ".min.css", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".pdf", ".zip", ".woff", ".woff2", ".ttf", ".mp4", ".csv", ".sql"]);
 const importExtensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);

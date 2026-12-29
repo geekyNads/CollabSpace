@@ -1,8 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import request from "supertest";
 import app from "../../src/app.js";
 import { matchIssueToSnapshot, normalizeBranchName } from "../../src/services/repo-atlas.service.js";
 import * as repoAtlasRepo from "../../src/repositories/repo-atlas.repository.js";
+
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("matchIssueToSnapshot", () => {
   const sampleGraph = {
@@ -60,17 +62,37 @@ describe("normalizeBranchName", () => {
 describe("Public Architecture routes & auth isolation", () => {
   it("allows anonymous GET /api/github/public/:owner/:name/architecture without 401", async () => {
     const snapSpy = vi.spyOn(repoAtlasRepo, "latestPublicSnapshot").mockResolvedValue(null);
+    const activeSpy = vi.spyOn(repoAtlasRepo, "activePublicJob").mockResolvedValue(null);
     const jobSpy = vi.spyOn(repoAtlasRepo, "latestPublicJob").mockResolvedValue(null);
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ private: false, default_branch: "main" }), { status: 200 })));
 
     const res = await request(app).get("/api/github/public/facebook/react/architecture");
 
     expect(res.status).toBe(200);
     expect(res.body.repository.fullName).toBe("facebook/react");
     expect(res.body.snapshot).toBeNull();
-    expect(snapSpy).toHaveBeenCalledWith("facebook", "react");
+    expect(snapSpy).toHaveBeenCalledWith("facebook", "react", "main");
 
     snapSpy.mockRestore();
+    activeSpy.mockRestore();
     jobSpy.mockRestore();
+  });
+
+  it("loads the saved public snapshot for a selected branch without resolving a new commit", async () => {
+    const savedSnapshot = { id: "saved", owner_login: "facebook", repository_name: "react", branch_name: "main", commit_sha: "old-commit", graph: { schemaVersion: 6 }, analysis_mode: "STATIC", created_at: new Date() };
+    const snapSpy = vi.spyOn(repoAtlasRepo, "latestPublicSnapshot").mockResolvedValue(savedSnapshot as never);
+    const activeSpy = vi.spyOn(repoAtlasRepo, "activePublicJob").mockResolvedValue(null);
+    const jobSpy = vi.spyOn(repoAtlasRepo, "latestPublicJob").mockResolvedValue(null);
+    const fetchSpy = vi.fn(async () => new Response(JSON.stringify({ private: false, default_branch: "main" }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchSpy);
+    const res = await request(app).get("/api/github/public/facebook/react/architecture?branch=main");
+    expect(res.status).toBe(200);
+    expect(res.body.snapshot.commit_sha).toBe("old-commit");
+    expect(snapSpy).toHaveBeenCalledWith("facebook", "react", "main");
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    jobSpy.mockRestore();
+    activeSpy.mockRestore();
+    snapSpy.mockRestore();
   });
 
   it("still requires auth on personalized /api/github/discovery/* and connected workspace routes", async () => {
