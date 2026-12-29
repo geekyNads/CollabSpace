@@ -30,7 +30,7 @@ import {
   type DiscoveryTab,
   type SearchIssuesParams,
 } from "../api/githubDiscovery";
-import { Actor, GithubEmpty, StatePill } from "../components/github/GithubPageParts";
+import { Actor, GithubEmpty, LiveStatus, StatePill } from "../components/github/GithubPageParts";
 import { button, dateTime, field, panel, secondaryButton } from "../components/github/githubPageStyles";
 import { IssueCard } from "../components/github/IssueCard";
 import { IssueDetailDrawer } from "../components/github/IssueDetailDrawer";
@@ -239,6 +239,7 @@ export default function GithubTasksPage() {
   return (
     <div className="gc-discovery-page space-y-6 pb-12">
       <div className="gc-issue-actions">
+        {currentTab === "workspace-tasks" && <LiveStatus />}
         <button type="button" onClick={() => setIsProfileModalOpen(true)}>
           <Sparkles size={14} />
           <span>Edit contributor profile</span>

@@ -12,7 +12,7 @@ function emitPresence(workspaceId: string, userIds: string[] | null) {
   if (userIds) io?.to(workspaceRoom(workspaceId)).emit("workspace:presence", { workspaceId, userIds });
 }
 
-export async function publishExecutionEvent(workspaceId: string, resource: "task" | "dependency", action: "created" | "updated" | "deleted", id: string) {
+export async function publishExecutionEvent(workspaceId: string, resource: "task" | "dependency" | "repository", action: "created" | "updated" | "deleted", id: string) {
   const counter = await prisma.workspace_event_counters.upsert({
     where: { workspace_id: workspaceId },
     create: { workspace_id: workspaceId, sequence: 1n },

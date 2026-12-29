@@ -1,12 +1,15 @@
 import "dotenv/config";
 import { Worker } from "bullmq";
 import { Redis } from "ioredis";
+import { Server } from "socket.io";
+import { createAdapter } from "@socket.io/redis-adapter";
 import { prisma } from "../db/prisma.js";
 import { bullMqRedisOptions, observeBullMqRedis, redisUrl } from "../lib/redis.js";
 import { idempotentShutdown } from "../lib/idempotent-shutdown.js";
 import { GITHUB_EVENTS_QUEUE } from "../queues/github-events.js";
 import { classifyGithubEvidence, reconcileWorkspaceTruth, reconcileTaskTruth } from "../services/execution-truth.service.js";
 import { syncGithubWebhookNative } from "../services/github-webhook-sync.service.js";
+import { publishExecutionEvent, setRealtimeServer } from "../realtime/server.js";
 
 type Obj = Record<string, unknown>;
 const obj = (value: unknown): Obj => value && typeof value === "object" && !Array.isArray(value) ? value as Obj : {};
@@ -77,6 +80,18 @@ const connection = new Redis(redis, bullMqRedisOptions());
 observeBullMqRedis(connection, "GitHub events worker");
 const worker = new Worker(GITHUB_EVENTS_QUEUE, async (job) => processDelivery(String(job.data.deliveryId)), { connection, concurrency: 5 });
 worker.on("error", (error) => console.error("GitHub events worker error", error.name));
+
+// Browsers connect to the API process, so this server only sends events to it through Redis.
+const publisher = connection.duplicate();
+const subscriber = connection.duplicate();
+observeBullMqRedis(publisher, "GitHub events realtime publisher");
+observeBullMqRedis(subscriber, "GitHub events realtime subscriber");
+const realtime = new Server();
+realtime.adapter(createAdapter(publisher, subscriber));
+setRealtimeServer(realtime);
+worker.on("completed", (_job, result) => {
+  if (result?.repositoryId) void publishExecutionEvent(result.workspaceId, "repository", "updated", result.repositoryId).catch(() => null);
+});
 worker.on("failed", async (job) => {
   if (!job?.data?.deliveryId) return;
   const attempts = job.attemptsMade;
@@ -104,7 +119,9 @@ const shutdown = idempotentShutdown(async () => {
   clearInterval(reconciliationTimer);
   let firstFailure: unknown;
   try { await worker.close(); } catch (error) { firstFailure = error; }
-  try { await connection.quit(); } catch (error) { connection.disconnect(); firstFailure ??= error; }
+  for (const client of [publisher, subscriber, connection]) {
+    try { await client.quit(); } catch (error) { client.disconnect(); firstFailure ??= error; }
+  }
   try { await prisma.$disconnect(); } catch (error) { firstFailure ??= error; }
   if (firstFailure) throw firstFailure;
 });

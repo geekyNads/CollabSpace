@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, Radio, Search } from "lucide-react";
 import { useWorkspace } from "../context/WorkspaceContext";
 import { getConnectedGithubRepositories, getGithubActivity } from "../api/githubPlatform";
-import { Actor, GithubEmpty, PageHeader, StatePill } from "../components/github/GithubPageParts";
+import { Actor, GithubEmpty, LiveStatus, PageHeader, StatePill } from "../components/github/GithubPageParts";
 import { button, dateTime, panel } from "../components/github/githubPageStyles";
 
 import { useGithubFeed } from "../hooks/useGithubFeed";
@@ -43,6 +43,7 @@ export default function GithubActivityPage() {
         eyebrow="Repository timeline"
         title="Activity"
         detail="Events from repositories you have joined."
+        action={<LiveStatus />}
       />
       {!repositories.isLoading && !repositories.data?.length ? (
         <GithubEmpty

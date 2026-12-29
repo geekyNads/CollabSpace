@@ -7,7 +7,11 @@ export function validateBody(schema: ZodSchema): RequestHandler {
     const result = schema.safeParse(req.body);
 
     if (!result.success) {
-      throw badRequest("Validation failed");
+      const errors = result.error.issues.map((issue) => ({
+        path: issue.path.join("."),
+        message: issue.message,
+      }));
+      throw badRequest("Validation failed", errors);
     }
 
     req.body = result.data;
