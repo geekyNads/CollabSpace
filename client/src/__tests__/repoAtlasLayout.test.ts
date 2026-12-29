@@ -63,4 +63,17 @@ describe("repository architecture layout", () => {
     expect(keyConnections(data, true).some((edge) => edge.label === "calls API")).toBe(true);
     expect(keyConnections(data, true).length).toBeGreaterThan(keyConnections(data).length);
   });
+
+  it("carries the edge kind to its wire and leaves a missing kind missing", () => {
+    const typed = { ...diagram, edges: diagram.edges.map((edge) => edge.id === "a" ? { ...edge, kind: "async" as const } : edge) };
+    const wires = new Map(buildDiagramLayout(typed, 3, false, true).wires.map((wire) => [wire.id, wire]));
+    expect(wires.get("a")).toHaveProperty("kind", "async");
+    expect(wires.get("b")).toBeDefined();
+    expect(wires.get("b")).not.toHaveProperty("kind");
+  });
+
+  it("ranks queued work as a key connection", () => {
+    const queued = { ...diagram, edges: [{ id: "q", source: "src/app.ts", target: "src/services/tasks.ts", label: "enqueues" }] };
+    expect(keyConnections(queued).map((edge) => edge.id)).toEqual(["q"]);
+  });
 });

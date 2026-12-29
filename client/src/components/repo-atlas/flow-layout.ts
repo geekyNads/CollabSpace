@@ -139,7 +139,7 @@ export function placeDiagramFlow(
       candidate.x >= 0 && candidate.x + candidate.w <= width && ![...occupied, ...reserved].some((other) => intersects(candidate, other)));
     const box = placedBox ?? (![...occupied].some((other) => intersects(fallback, other)) ? fallback : null);
     if (box) occupied.push(box);
-    return { id: edge.id, source: edge.source, target: edge.target, path: roundedPath(points), label,
+    return { id: edge.id, source: edge.source, target: edge.target, path: roundedPath(points), label, ...(edge.kind && { kind: edge.kind }),
       labelX: box ? box.x + w / 2 : -1, labelY: box ? box.y + h / 2 : -1 };
   });
   const clusters = subtleClusters(files, groups, cardWidth, cardHeight);

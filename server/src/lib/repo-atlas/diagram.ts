@@ -1,8 +1,9 @@
 import { classifyFiles, isApplicationEntry } from "./classification.js";
-import type { ArchitectureDiagram, DiagramNode, RelationEvidence } from "./types.js";
+import type { ArchitectureDiagram, DiagramNode, EdgeKind, RelationEvidence } from "./types.js";
 
-export type FileImport = { source: string; target: string; label?: string; evidence?: RelationEvidence };
+export type FileImport = { source: string; target: string; label?: string; kind?: EdgeKind; evidence?: RelationEvidence };
 const MAX_DIAGRAM_EDGES = 12000;
+const strength: Record<EdgeKind, number> = { direct: 3, indirect: 2, async: 1, "type-only": 0 };
 
 function titleFor(path: string) {
   const file = (path.split("/").at(-1) ?? path).replace(/\.[^.]+$/, "");
@@ -17,16 +18,20 @@ export function buildArchitectureDiagram(paths: string[], imports: FileImport[])
   const files = [...new Set(paths)].filter((path) => !/(^|\/)(__tests__|tests?|fixtures|examples|benchmarks)(\/|$)|\.(test|spec|stories)\./i.test(path));
   const known = new Set(files), classifications = classifyFiles(files);
   const counts = new Map(files.map((path) => [path, { incoming: 0, outgoing: 0 }]));
-  const seen = new Set<string>();
-  const links = imports.filter(({ source, target }) => {
-    const id = source + "->" + target;
-    if (source === target || !known.has(source) || !known.has(target) || seen.has(id)) return false;
-    seen.add(id);
-    const from = counts.get(source), to = counts.get(target);
-    if (from) from.outgoing++;
-    if (to) to.incoming++;
-    return true;
-  });
+  // Replacing a Map value keeps its position, so pairs stay in first-seen order.
+  const pairs = new Map<string, FileImport>();
+  for (const link of imports) {
+    const { source, target } = link, id = source + "->" + target;
+    if (source === target || !known.has(source) || !known.has(target)) continue;
+    const previous = pairs.get(id);
+    if (!previous) {
+      const from = counts.get(source), to = counts.get(target);
+      if (from) from.outgoing++;
+      if (to) to.incoming++;
+    }
+    if (!previous || strength[link.kind ?? "direct"] > strength[previous.kind ?? "direct"]) pairs.set(id, link);
+  }
+  const links = [...pairs.values()];
   const groups = new Map<string, { id: string; label: string }>();
   const nodes: DiagramNode[] = files.flatMap((path) => {
     const classification = classifications.get(path);
@@ -39,8 +44,8 @@ export function buildArchitectureDiagram(paths: string[], imports: FileImport[])
       classification: classification.classification, metrics: counts.get(path) ?? { incoming: 0, outgoing: 0 },
     }];
   });
-  const edges = links.slice(0, MAX_DIAGRAM_EDGES).map(({ source, target, label, evidence }) => ({
-    id: source + "->" + target, source, target, label: label ?? "imports", ...(evidence ? { evidence } : {}),
+  const edges = links.slice(0, MAX_DIAGRAM_EDGES).map(({ source, target, label, kind, evidence }) => ({
+    id: source + "->" + target, source, target, label: label ?? "imports", kind: kind ?? "direct", ...(evidence ? { evidence } : {}),
   }));
   return { groups: [...groups.values()].sort((a, b) => a.label.localeCompare(b.label)), nodes, edges, truncated: links.length > edges.length };
 }

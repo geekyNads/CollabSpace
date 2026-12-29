@@ -198,30 +198,35 @@ export async function analyzeRepository(input: { files: SourceFile[]; totalTreeE
   for (const file of codeFiles) {
     if (/(^|\/)(main|index|app|server)\.(tsx?|jsx?|mjs|cjs)$/.test(file.path)) entryModules.add(pathToModule.get(file.path) ?? "");
     if (!importExtensions.has(file.path.slice(file.path.lastIndexOf(".")).toLowerCase())) continue;
-    let parsedImports: Awaited<ReturnType<typeof parse>>[0];
+    const { usages, references: parsed } = importedUsages(file.path, file.content);
+    const typeOnlyStarts = new Set(parsed?.filter((item) => item.typeOnly).map((item) => item.start));
+    let lexed: Awaited<ReturnType<typeof parse>>[0] | undefined;
     let importSource = file.content;
     let sourceMap: SourceMap | undefined;
     try {
-      [parsedImports] = parse(file.content);
+      [lexed] = parse(file.content);
     } catch {
-      const extension = file.path.slice(file.path.lastIndexOf(".")).toLowerCase();
-      const loader = extension === ".tsx" ? "tsx" : extension === ".jsx" ? "jsx" : extension === ".ts" ? "ts" : null;
-      if (!loader) continue;
-      try {
-        const compiled = await transform(file.content, {
-          loader, sourcefile: file.path, jsx: "transform", format: "esm", logLevel: "silent", sourcemap: "external",
-          tsconfigRaw: { compilerOptions: { verbatimModuleSyntax: true } },
-        });
-        importSource = compiled.code;
-        if (compiled.map) sourceMap = new SourceMap(JSON.parse(compiled.map) as ConstructorParameters<typeof SourceMap>[0]);
-        [parsedImports] = parse(compiled.code);
-      } catch { continue; }
+      // The lexer rejects JSX closing tags. The esbuild output drops type-only imports, so it is the last resort.
+      if (!parsed) {
+        const extension = file.path.slice(file.path.lastIndexOf(".")).toLowerCase();
+        const loader = extension === ".tsx" ? "tsx" : extension === ".jsx" ? "jsx" : extension === ".ts" ? "ts" : null;
+        if (!loader) continue;
+        try {
+          const compiled = await transform(file.content, {
+            loader, sourcefile: file.path, jsx: "transform", format: "esm", logLevel: "silent", sourcemap: "external",
+            tsconfigRaw: { compilerOptions: { verbatimModuleSyntax: true } },
+          });
+          importSource = compiled.code;
+          if (compiled.map) sourceMap = new SourceMap(JSON.parse(compiled.map) as ConstructorParameters<typeof SourceMap>[0]);
+          [lexed] = parse(compiled.code);
+        } catch { continue; }
+      }
     }
     const sourceModule = pathToModule.get(file.path);
     if (!sourceModule) continue;
-    const usages = importedUsages(file.path, file.content);
-    const references: Array<{ specifier: string; label: string; evidence: NonNullable<FileImport["evidence"]> }> = [];
-    for (const imported of parsedImports) {
+    const references: Array<{ specifier: string; typeOnly?: boolean; evidence: NonNullable<FileImport["evidence"]> }> = lexed ? []
+      : (parsed ?? []).map(({ specifier, kind, line, typeOnly }) => ({ specifier, typeOnly, evidence: { kind, file: file.path, line } }));
+    for (const imported of lexed ?? []) {
       if (typeof imported.specifier !== "string") continue;
       const statement = importSource.slice(imported.importStart, imported.importEnd).trimStart();
       const reexport = imported.type === "reexport-star" || /^export\b/.test(statement);
@@ -231,7 +236,7 @@ export async function analyzeRepository(input: { files: SourceFile[]; totalTreeE
       const column = imported.importStart - (prefix.lastIndexOf("\n") + 1);
       const mapped = sourceMap?.findEntry(line - 1, column);
       const originalLine = mapped && "originalLine" in mapped ? mapped.originalLine + 1 : sourceMap ? undefined : line;
-      references.push({ specifier: imported.specifier, label: kind === "dynamic-import" ? "loads" : reexport ? "re-exports" : "imports",
+      references.push({ specifier: imported.specifier, typeOnly: typeOnlyStarts.has(imported.importStart),
         evidence: { kind, file: file.path, ...(originalLine ? { line: originalLine } : {}) } });
     }
     if (/\brequire\s*\(/.test(file.content)) {
@@ -241,11 +246,11 @@ export async function analyzeRepository(input: { files: SourceFile[]; totalTreeE
         const result = await build({ stdin: { contents: file.content, sourcefile: file.path, loader }, bundle: false,
           write: false, metafile: true, logLevel: "silent" });
         for (const input of Object.values(result.metafile?.inputs ?? {})) for (const item of input.imports) {
-          if (item.kind === "require-call") references.push({ specifier: item.path, label: "requires", evidence: { kind: "require", file: file.path } });
+          if (item.kind === "require-call") references.push({ specifier: item.path, evidence: { kind: "require", file: file.path } });
         }
       } catch { /* The ESM results remain available when a file cannot be parsed. */ }
     }
-    for (const { specifier, evidence } of references) {
+    for (const { specifier, evidence, typeOnly } of references) {
       if (typeof specifier !== "string") continue;
       const isAlias = aliases.some(({ prefix }) => specifier === prefix || specifier.startsWith(`${prefix}/`));
       if (!specifier.startsWith(".") && !isAlias) {
@@ -259,7 +264,8 @@ export async function analyzeRepository(input: { files: SourceFile[]; totalTreeE
         continue;
       }
       if (pathToModule.has(resolved)) {
-        const relationship = describeRelationship(file.path, resolved, classifications.get(resolved)?.role, evidence, usages.get(specifier));
+        const usage = typeOnly ? { kind: "type" as const } : evidence.kind === "static-import" ? usages.get(specifier) : undefined;
+        const relationship = describeRelationship(file.path, resolved, classifications.get(resolved)?.role, evidence, usage);
         fileImports.push({ source: file.path, target: resolved, ...relationship });
       }
       const targetModule = pathToModule.get(resolved);
@@ -300,7 +306,7 @@ export async function analyzeRepository(input: { files: SourceFile[]; totalTreeE
     stats: { filesAnalyzed: usable.length, filesSkipped: Math.max(0, input.totalTreeEntries - usable.length), importCount, truncated: Boolean(input.treeTruncated || input.totalTreeEntries > MAX_ANALYZED_FILES) },
     diagram,
     contextFiles: codeFiles.map((file) => file.path).sort(),
-    analysis: { parserVersion: "esm-lexer-esbuild-babel-3", supportedLanguages: ["TypeScript", "JavaScript"], indexedFiles: codeFiles.length, unresolvedImports },
+    analysis: { parserVersion: "esm-lexer-esbuild-babel-4", supportedLanguages: ["TypeScript", "JavaScript"], indexedFiles: codeFiles.length, unresolvedImports },
   };
 }
 

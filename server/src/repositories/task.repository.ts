@@ -153,26 +153,19 @@ export async function getTaskCountsByStatus(
   projectId: string,
   workspaceId: string,
 ) {
-  const tasks = await prisma.tasks.findMany({
+  const groups = await prisma.tasks.groupBy({
+    by: ["status"],
     where: {
       project_id: projectId,
       workspace_id: workspaceId,
     },
-    select: {
-      status: true,
-    },
+    _count: { _all: true },
   });
 
-  const counts = new Map<string, number>();
-
-  for (const task of tasks) {
-    counts.set(task.status, (counts.get(task.status) ?? 0) + 1);
-  }
-
-  return Array.from(counts.entries())
-    .map(([status, task_count]) => ({
+  return groups
+    .map(({ status, _count }) => ({
       status,
-      task_count: String(task_count),
+      task_count: String(_count._all),
     }))
     .sort((a, b) => a.status.localeCompare(b.status));
 }

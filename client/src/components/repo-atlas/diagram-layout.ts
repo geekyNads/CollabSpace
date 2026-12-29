@@ -8,7 +8,7 @@ type Link = RepoAtlasDiagram["edges"][number];
 type Placement = { file: File; depth: number; parent: string };
 export type PlacedFile = { file: File; x: number; y: number; tone: number };
 export type DiagramCluster = { id: string; label: string; x: number; y: number; width: number; height: number; tone: number };
-export type Wire = { id: string; source: string; target: string; path: string; label: string; labelX: number; labelY: number };
+export type Wire = { id: string; source: string; target: string; path: string; label: string; kind?: Link["kind"]; labelX: number; labelY: number };
 export type DiagramLayout = { files: PlacedFile[]; clusters: DiagramCluster[]; wires: Wire[]; width: number; height: number };
 
 export const FILE_WIDTH = 200;

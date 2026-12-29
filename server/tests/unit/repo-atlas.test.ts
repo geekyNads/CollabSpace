@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { analyzeRepository, filterRepositoryTree, MAX_ANALYZED_FILES } from "../../src/lib/repo-atlas/analyzer.js";
 import type { SourceFile } from "../../src/lib/repo-atlas/analyzer.js";
 import { enhanceArchitecture } from "../../src/lib/repo-atlas/enhance.js";
+import { buildArchitectureDiagram } from "../../src/lib/repo-atlas/diagram.js";
 import { GeminiApiError } from "../../src/services/gemini.service.js";
 import { completedArchitectureStage, isReusableAiEnhancedSnapshot } from "../../src/lib/repo-atlas/cache.js";
 import { ARCHITECTURE_SCHEMA_VERSION } from "../../src/lib/repo-atlas/types.js";
@@ -64,7 +65,7 @@ describe("RepoAtlas deterministic analysis", () => {
       ["server/src/services/github", "server/src/repositories"],
       ["server/src/services/delivery", "server/src/repositories"],
     ]));
-    expect(graph.schemaVersion).toBe(6);
+    expect(graph.schemaVersion).toBe(7);
   });
 
   it("filters generated, vendored, lock and oversized files", () => {
@@ -116,7 +117,7 @@ describe("RepoAtlas deterministic analysis", () => {
       { path: "src/service.ts", content: 'export const run = () => {}; ' },
     ];
     const graph = await analyzeRepository({ files, totalTreeEntries: files.length });
-    expect(graph.diagram.edges[0]).toMatchObject({ label: "imports", evidence: { kind: "static-import", line: 1 } });
+    expect(graph.diagram.edges[0]).toMatchObject({ label: "imports", kind: "direct", evidence: { kind: "static-import", line: 1 } });
     expect(graph.diagram.edges[0]?.evidence?.usage).toBeUndefined();
   });
 
@@ -128,7 +129,7 @@ describe("RepoAtlas deterministic analysis", () => {
     ];
     const graph = await analyzeRepository({ files, totalTreeEntries: files.length });
     expect(graph.diagram.edges.find((edge) => edge.source === files[0]?.path && edge.target === files[2]?.path)).toMatchObject({
-      label: "calls API", evidence: { kind: "http-contract", line: 2, contract: { method: "GET", path: "/api/workspaces/:id/tasks", targetLine: 2 } },
+      label: "calls API", kind: "indirect", evidence: { kind: "http-contract", line: 2, contract: { method: "GET", path: "/api/workspaces/:id/tasks", targetLine: 2 } },
     });
     const ambiguous = [...files,
       { path: "server/src/routes/other.routes.ts", content: 'router.get("/workspaces/:id/tasks", list); export default router;' },
@@ -293,5 +294,134 @@ describe("RepoAtlas deterministic analysis", () => {
   it("keeps BullMQ retry configuration available for already queued legacy Architecture jobs", () => {
     expect(REPO_ATLAS_QUEUE).toBe("repo-atlas-analysis");
     expect(REPO_ATLAS_JOB_OPTIONS).toMatchObject({ attempts: 3, backoff: { type: "exponential", delay: 3_000 } });
+  });
+});
+
+describe("RepoAtlas connection labels and kinds", () => {
+  async function connection(source: string, content: string, target: string) {
+    const files: SourceFile[] = [{ path: source, content }, { path: target, content: "export const value = 1;" }];
+    const graph = await analyzeRepository({ files, totalTreeEntries: files.length });
+    return graph.diagram.edges.find((item) => item.source === source && item.target === target);
+  }
+  const notTypes = expect.not.stringContaining("types");
+  const schema = 'import { TaskSchema } from "../schemas/task.schema";\n';
+  const run = 'import { run } from "./lib/run";\n';
+  const typed = run + "export type R = typeof run;\n"; // A missed runtime read shows up as "uses types from".
+  const model = 'import { T } from "./lib/run";\n';
+  const service = (name: string, from: string, code: string) => ["src/services/task.service.ts", `import { ${name} } from "${from}";\n${code}`] as const;
+
+  it.each([
+    ["a schema passed to validateBody", "src/routes/tasks.routes.ts", schema + 'router.post("/", validateBody(TaskSchema), create);', "src/schemas/task.schema.ts", "validates with", "direct"],
+    ["parse on a schema", "src/controllers/tasks.controller.ts", schema + "export const create = (body: unknown) => TaskSchema.parse(body);", "src/schemas/task.schema.ts", "validates with", "direct"],
+    ["parse on a module that is not a schema", "src/controllers/tasks.controller.ts", 'import { dates } from "../lib/dates";\ndates.parse("2026-01-01");', "src/lib/dates.ts", "calls", "direct"],
+    ["add on a queue", "src/services/mail.service.ts", 'import { mailQueue } from "../queues/mail";\nmailQueue.add("send", {});', "src/queues/mail.ts", "enqueues", "async"],
+    ["an enqueue function", "src/services/invite.service.ts", 'import { enqueueInvite } from "../lib/mailer";\nenqueueInvite();', "src/lib/mailer.ts", "enqueues", "async"],
+    ["a publish...Event function", "src/services/task.service.ts", 'import { publishTaskEvent } from "../lib/feed";\npublishTaskEvent();', "src/lib/feed.ts", "publishes events", "async"],
+    ["a publish function that is not an event", "src/services/task.service.ts", 'import { publishPost } from "../lib/feed";\npublishPost();', "src/lib/feed.ts", "calls", "direct"],
+    ["on() of an event module", "src/services/task.service.ts", 'import { bus } from "../lib/events";\nbus.on("saved", () => {});', "src/lib/events.ts", "subscribes to", "async"],
+    ["on() of another module", "src/services/task.service.ts", 'import { stream } from "../lib/stream";\nstream.on("data", () => {});', "src/lib/stream.ts", "calls", "direct"],
+    ["a hook from context/", "client/src/pages/Home.tsx", 'import { useWorkspace } from "../context/WorkspaceContext";\nexport const Home = () => useWorkspace();', "client/src/context/WorkspaceContext.tsx", "uses hook", "direct"],
+    ["a plain call argument", "src/main.ts", 'import { options } from "./lib/options";\nstart(options);', "src/lib/options.ts", "uses", "direct"],
+    ["a condition", "src/main.ts", 'import { flags } from "./lib/flags";\nif (flags) start();', "src/lib/flags.ts", "uses", "direct"],
+    ["a template", "src/main.ts", 'import { base } from "./lib/urls";\nexport const url = `${base}/tasks`;', "src/lib/urls.ts", "uses", "direct"],
+    ["createServer(app)", "src/index.ts", 'import app from "./app";\ncreateServer(app);', "src/app.ts", "serves", "direct"],
+    ["a call", "src/main.ts", run + "run();", "src/lib/run.ts", "calls", "direct"],
+    ["a dynamic import", "src/main.ts", 'export const load = () => import("./lib/run");', "src/lib/run.ts", "loads", "async"],
+    ["import type", "src/main.ts", 'import type { T } from "./lib/run";\nexport const item: T = "";', "src/lib/run.ts", "uses types from", "type-only"],
+    ["export type from", "src/main.ts", 'export type { T } from "./lib/run";', "src/lib/run.ts", "re-exports", "type-only"],
+    ["a value re-export", "src/main.ts", 'export { run } from "./lib/run";', "src/lib/run.ts", "re-exports", "direct"],
+    ["a value import used only as a type", "src/main.ts", 'import { T } from "./lib/run";\nexport const item: T = "";', "src/lib/run.ts", "uses types from", "type-only"],
+    ["an import() type annotation", "src/main.ts", 'export const item: import("./lib/run").T = "";', "src/lib/run.ts", "uses types from", "type-only"],
+    ["an inline type beside a value passed to a call", "src/main.ts", 'import { type T, run } from "./lib/run";\nexport const go = (item: T) => start(run, item);', "src/lib/run.ts", "uses", "direct"],
+    ["an inline type beside a value in an array", "src/main.ts", 'import { type T, run } from "./lib/run";\nexport const list: T[] = [run];', "src/lib/run.ts", notTypes, "direct"],
+    ["import type beside a value import", "src/main.ts", 'import type { T } from "./lib/run";\n' + run + "export const list: T[] = [run];", "src/lib/run.ts", notTypes, "direct"],
+    ["import type before await import()", "src/main.ts", 'import type { T } from "./lib/run";\nexport const load = async (item: T) => (await import("./lib/run")).run(item);', "src/lib/run.ts", "loads", "async"],
+    ["await import() before import type", "src/main.ts", 'export const load = async () => (await import("./lib/run")).run();\nimport type { T } from "./lib/run";', "src/lib/run.ts", "loads", "async"],
+    ["a .js file with JSX that only the lexer reads", "src/view.js", run + "export const view = () => <br/>;\nrun();", "src/lib/run.ts", "imports", "direct"],
+    ["a value spread", "src/main.ts", typed + "export const list = [...run];", "src/lib/run.ts", "uses", "direct"],
+    ["a superclass", "src/main.ts", typed + "class A extends run {}", "src/lib/run.ts", "uses", "direct"],
+    ["an arrow body", "src/main.ts", typed + "export const get = () => run;", "src/lib/run.ts", "uses", "direct"],
+    ["a default parameter", "src/main.ts", typed + "function f(a = run) {}", "src/lib/run.ts", "uses", "direct"],
+    ["a computed key", "src/main.ts", typed + "export const map = { [run]: 1 };", "src/lib/run.ts", "uses", "direct"],
+    ["a shorthand property", "src/main.ts", typed + "export const map = { run };", "src/lib/run.ts", "uses", "direct"],
+    ["a decorator", "src/main.ts", typed + "@run\nclass A {}", "src/lib/run.ts", "uses", "direct"],
+    ["a local export", "src/main.ts", typed + "export { run };", "src/lib/run.ts", "uses", "direct"],
+    ["an as expression", "src/main.ts", typed + "export const a = run as any;", "src/lib/run.ts", "uses", "direct"],
+    ["a satisfies expression", "src/main.ts", typed + "start(run satisfies any);", "src/lib/run.ts", "uses", "direct"],
+    ["a non-null assertion", "src/main.ts", typed + "start(run!);", "src/lib/run.ts", "uses", "direct"],
+    ["an angle-bracket assertion", "src/main.ts", typed + "start(<any>run);", "src/lib/run.ts", "uses", "direct"],
+    ["a generic call argument", "src/main.ts", typed + "start<string>(run);", "src/lib/run.ts", "uses", "direct"],
+    ["typeof x", "src/main.ts", typed, "src/lib/run.ts", "uses types from", "type-only"],
+    ["implements", "src/main.ts", model + "class A implements T {}", "src/lib/run.ts", "uses types from", "type-only"],
+    ["interface extends", "src/main.ts", model + "export interface A extends T {}", "src/lib/run.ts", "uses types from", "type-only"],
+    ["a qualified type name", "src/main.ts", 'import * as ns from "./lib/run";\nexport let a: ns.T;', "src/lib/run.ts", "uses types from", "type-only"],
+    ["a type-level parameter name", "src/main.ts", run + "export type F = (run: string) => void;", "src/lib/run.ts", "imports", "direct"],
+    ["an overload parameter name", "src/main.ts", run + "export function f(run: string): void;\nexport function f() {}", "src/lib/run.ts", "imports", "direct"],
+    ["names that are not reads", "src/main.ts", run + 'export const map = { run: 1 };\nclass A { run() {} }\nother.run;\nexport { run as other } from "./other";\nexport type { run };', "src/lib/run.ts", "imports", "direct"],
+    ["a call after a plain read", "src/main.ts", run + "export const list = [run];\nrun();", "src/lib/run.ts", "calls", "direct"],
+    ["createServer(app) after a plain read", "src/index.ts", 'import app from "./app";\nexport const list = [app];\ncreateServer(app);', "src/app.ts", "serves", "direct"],
+    ["a shadowed runtime name beside a type use", "src/main.ts", 'import { T, run } from "./lib/run";\nfunction f(run: () => void) { run(); }\nrun();\nexport let t: T;', "src/lib/run.ts", "imports", "direct"],
+    ["a side-effect import beside a type use", "src/main.ts", 'import "./lib/run";\n' + model + "export let t: T;", "src/lib/run.ts", "imports", "direct"],
+    ["a constructor type in a decorated class", "src/main.ts", model + "@Injectable()\nclass A { constructor(a: T) {} }", "src/lib/run.ts", "imports", "direct"],
+    ["a validate function", ...service("validateTask", "../validators/task", "validateTask(input);"), "src/validators/task.ts", "validates with", "direct"],
+    ["a schema passed to a near-miss name", "src/main.ts", 'import { TaskSchema } from "./schemas/task.schema";\nvalidated(TaskSchema);', "src/schemas/task.schema.ts", "uses", "direct"],
+    ["add-like names on a queue", ...service("addition", "../queues/math", "addition();"), "src/queues/math.ts", "calls", "direct"],
+    ["an emit function", ...service("emitTaskSaved", "../lib/feed", "emitTaskSaved();"), "src/lib/feed.ts", "publishes events", "async"],
+    ["a send...Event function", ...service("sendAuditEvent", "../lib/feed", "sendAuditEvent();"), "src/lib/feed.ts", "publishes events", "async"],
+    ["a name that only starts like emit", ...service("emitter", "../lib/feed", "emitter();"), "src/lib/feed.ts", "calls", "direct"],
+    ["once() in an event directory", ...service("io", "../realtime/server", 'io.once("x", f);'), "src/realtime/server.ts", "subscribes to", "async"],
+    ["on() of a camel-case event module", ...service("bus", "../lib/pubSub", 'bus.on("x", f);'), "src/lib/pubSub.ts", "subscribes to", "async"],
+    ["on() of a module that only contains 'event'", ...service("guard", "../lib/prevents", 'guard.on("x", f);'), "src/lib/prevents.ts", "calls", "direct"],
+    ["a name that only starts like a hook", ...service("user", "../lib/people", "user();"), "src/lib/people.ts", "calls", "direct"],
+    ["load on a repository", ...service("loadTasks", "../repositories/tasks", "loadTasks();"), "src/repositories/tasks.ts", "reads from", "direct"],
+    ["a name that only starts like load", ...service("loader", "../repositories/tasks", "loader();"), "src/repositories/tasks.ts", "calls", "direct"],
+  ])("labels %s", async (_name, source, content, target, label, kind) => {
+    expect(await connection(source, content, target)).toMatchObject({ label, kind });
+  });
+
+  it("keeps a type import in a .tsx file with a JSX closing tag", async () => {
+    const content = '// view\n\nimport type { T } from "./lib/run";\nexport const View = ({ item }: { item: T }) => <p>{item}</p>;';
+    expect(await connection("src/View.tsx", content, "src/lib/run.ts")).toMatchObject({ label: "uses types from", kind: "type-only", evidence: { kind: "static-import", line: 3 } });
+  });
+
+  it("reads every module reference form in a .tsx file that the lexer rejects", async () => {
+    const content = [
+      'import "./lib/effect";',
+      'import { type T } from "./lib/inline";',
+      'export * from "./lib/star";',
+      'export type { T } from "./lib/typed";',
+      'export const load = () => import(`./lib/lazy`);',
+      'export const item: import("./lib/query").T = "";',
+      "export const View = () => <p></p>;",
+    ].join("\n");
+    const targets = ["effect", "inline", "star", "typed", "lazy", "query"].map((name) => ({ path: `src/lib/${name}.ts`, content: "export const value = 1;" }));
+    const graph = await analyzeRepository({ files: [{ path: "src/View.tsx", content }, ...targets], totalTreeEntries: 7 });
+    expect(graph.diagram.edges.map(({ target, label, kind, evidence }) => [target, label, kind, evidence?.kind, evidence?.line])).toEqual([
+      ["src/lib/effect.ts", "imports", "direct", "static-import", 1],
+      ["src/lib/inline.ts", "uses types from", "type-only", "static-import", 2],
+      ["src/lib/star.ts", "re-exports", "direct", "re-export", 3],
+      ["src/lib/typed.ts", "re-exports", "type-only", "re-export", 4],
+      ["src/lib/lazy.ts", "loads", "async", "dynamic-import", 5],
+      ["src/lib/query.ts", "uses types from", "type-only", "dynamic-import", 6],
+    ]);
+  });
+
+  it("falls back to esbuild when a file the lexer rejects also fails in Babel", async () => {
+    // Babel rejects the undeclared export, so no usage is read and the call is labelled "imports".
+    const content = 'export { Missing };\n\nimport { run } from "./lib/run";\nexport const View = () => <p>{run()}</p>;';
+    expect(await connection("src/View.tsx", content, "src/lib/run.ts")).toMatchObject({ label: "imports", kind: "direct", evidence: { kind: "static-import", line: 3 } });
+  });
+
+  it("keeps the strongest kind of a repeated pair, in first-seen order", () => {
+    const link = (target: string, kind: "direct" | "indirect" | "async" | "type-only") => ({ source: "src/a.ts", target, kind, label: kind });
+    const diagram = buildArchitectureDiagram(["src/a.ts", "src/b.ts", "src/c.ts", "src/d.ts"], [
+      link("src/b.ts", "type-only"), link("src/c.ts", "async"), link("src/d.ts", "indirect"),
+      link("src/b.ts", "async"), link("src/c.ts", "indirect"), link("src/d.ts", "direct"),
+      link("src/d.ts", "type-only"),
+    ]);
+    expect(diagram.edges.map(({ target, kind, label }) => [target, kind, label])).toEqual([
+      ["src/b.ts", "async", "async"], ["src/c.ts", "indirect", "indirect"], ["src/d.ts", "direct", "direct"],
+    ]);
+    expect(diagram.nodes.find((node) => node.id === "src/a.ts")?.metrics).toEqual({ incoming: 0, outgoing: 3 });
   });
 });

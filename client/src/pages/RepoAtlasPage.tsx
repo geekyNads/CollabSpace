@@ -3,10 +3,12 @@ import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ChevronDown, Code2, Copy, Download, ExternalLink, FileDown, Info, Loader2, RefreshCw, X } from "lucide-react";
 import { useWorkspace } from "../context/WorkspaceContext";
-import { advancePublicRepoAtlas, advanceRepoAtlas, exportRepositoryContext, generatePublicRepoAtlas, generateRepoAtlas, getPublicRepoAtlas, getRepoAtlas, type RepoAtlasGraph, type RepoAtlasResponse } from "../api/repoAtlas";
+import { advancePublicRepoAtlas, advanceRepoAtlas, exportRepositoryContext, generatePublicRepoAtlas, generateRepoAtlas, getPublicRepoAtlas, getRepoAtlas, type RepoAtlasResponse } from "../api/repoAtlas";
 import { ApiError } from "../lib/api";
 import RepoAtlasDiagramView from "../components/repo-atlas/RepoAtlasDiagram";
 import ContextExportPanel from "../components/repo-atlas/ContextExportPanel";
+import { mermaidSource } from "../components/repo-atlas/mermaid-export";
+import { withEdgeKind } from "../components/repo-atlas/edge-kind";
 
 const active = (status?: string | null) => status === "QUEUED" || status === "RUNNING";
 
@@ -21,15 +23,6 @@ function failedJobMessage(job: { stage?: string | null; error_message?: string |
     return job.error_message || "Architecture map worker did not pick up this job in time. Ensure Redis and the RepoAtlas worker are running, then retry.";
   }
   return "Map generation failed. " + (job.error_message || "Try again when the RepoAtlas worker is running.");
-}
-
-function mermaidSource(graph: RepoAtlasGraph) {
-  const diagram = graph.diagram;
-  if (!diagram) return "flowchart TD";
-  const ids = new Map(diagram.nodes.map((node, index) => [node.id, "n" + index]));
-  const clean = (value: string) => [...value].map((character) => '"[]<>\r\n'.includes(character) ? " " : character).join("");
-  return ["flowchart TD", ...diagram.nodes.map((node) => '  ' + ids.get(node.id) + '["' + clean(node.title) + '<br/>' + clean(node.path) + '"]'),
-    ...diagram.edges.map((edge) => "  " + ids.get(edge.source) + " -->|" + clean(edge.label) + "| " + ids.get(edge.target))].join("\n");
 }
 
 function downloadText(content: string, filename: string, type: string) {
@@ -247,8 +240,8 @@ export default function RepoAtlasPage() {
     {snapshot && snapshot.analysis_mode === "STATIC_FALLBACK" && <p role="status" className="atlas-notice">Static fallback Architecture is ready; Gemini enhancement was unavailable. This result is not AI-enhanced.</p>}
     {snapshot && snapshot.analysis_mode !== "AI_ENHANCED" && snapshot.analysis_mode !== "STATIC_FALLBACK" && <p role="status" className="atlas-notice">Static Architecture is ready without AI enhancement.{response.repository.visibility === "private" && !geminiConsent ? " No private repository content was sent to Gemini." : ""}</p>}
     {message && <div role="status" className="atlas-notice flex items-center justify-between gap-3">{message}<button onClick={() => setMessage("")} aria-label="Dismiss message"><X size={15}/></button></div>}
-    {graph && graph.schemaVersion < 6 && <div className="atlas-notice flex flex-wrap items-center justify-between gap-3">
-      <span>This map uses an older snapshot. Regenerate it for detailed connection labels.</span>
+    {graph && graph.schemaVersion < 7 && <div className="atlas-notice flex flex-wrap items-center justify-between gap-3">
+      <span>This map uses an older snapshot. Regenerate it for detailed connection labels and line styles.</span>
       <button className="atlas-action" disabled={generate.isPending || active(job?.status) || waitSeconds > 0} onClick={() => generate.mutate()}>
         <RefreshCw size={15}/> {waitSeconds > 0 ? "Retry in " + waitSeconds + "s" : "Regenerate map"}
       </button>
@@ -267,7 +260,7 @@ export default function RepoAtlasPage() {
         <div className="atlas-component-group">{graph.diagram?.nodes.map((node) => <a key={node.id} href={sourceUrl(node.path)} target="_blank" rel="noreferrer"><strong>{node.title}</strong><code>{node.path}</code></a>)}</div>
       </details>
       <details className="atlas-accordion"><summary>Connections <span>{graph.diagram?.edges.length ?? 0}</span><ChevronDown size={16}/></summary>
-        <div className="atlas-component-group">{graph.diagram?.edges.map((edge) => <div className="atlas-connection" key={edge.id}><a href={sourceUrl(edge.source)} target="_blank" rel="noreferrer">{edge.source}</a><span>{edge.label}</span><a href={sourceUrl(edge.target)} target="_blank" rel="noreferrer">{edge.target}</a></div>)}</div>
+        <div className="atlas-component-group">{graph.diagram?.edges.map((edge) => <div className="atlas-connection" key={edge.id}><a href={sourceUrl(edge.source)} target="_blank" rel="noreferrer">{edge.source}</a><span>{withEdgeKind(edge.label, edge.kind)}</span><a href={sourceUrl(edge.target)} target="_blank" rel="noreferrer">{edge.target}</a></div>)}</div>
       </details>
       {graph.warnings.map((warning) => <p className="atlas-notice" key={warning}>{warning}</p>)}
       <nav className="atlas-related" aria-label="Repository sections">{[["Tasks", "/tasks"], ["Pull requests", "/pull-requests"], ["Contributors", "/contributors"], ["Activity", "/activity"]].map(([label, path]) => <Link key={label} to={path + repoQuery}>{label}</Link>)}</nav>

@@ -10,7 +10,7 @@ export function keyConnections(diagram: RepoAtlasDiagram, mapped = false): Diagr
   const score = (edge: DiagramEdge, source: DiagramNode, target: DiagramNode) => {
     const label = edge.label.toLowerCase();
     if (["mounts routes", "routes to", "delegates to", "requests data", "calls api", "serves",
-      "reads from", "writes to", "connects to data", "publishes events", "subscribes to"].includes(label)) return 10;
+      "reads from", "writes to", "connects to data", "publishes events", "subscribes to", "enqueues"].includes(label)) return 10;
     if (label === "connects to") return 8;
     if (label === "uses middleware") return 5;
     if (label === "renders") {

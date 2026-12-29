@@ -1,17 +1,18 @@
 import { apiFetch } from "../lib/api";
 
 export type RepoAtlasNode = { id: string; label: string; kind: "APP" | "MODULE"; description: string; filePaths: string[]; language: string | null; framework: string | null; entryPoint: boolean; circularDependency: boolean };
+export type RepoAtlasEdgeKind = "direct" | "indirect" | "async" | "type-only";
 export type RepoAtlasDiagram = {
   groups: Array<{ id: string; label: string }>;
   nodes: Array<{ id: string; title: string; path: string; groupId: string; entryPoint: boolean;
     role?: string; language?: string; description?: string; metrics?: { incoming: number; outgoing: number };
     classification?: { method: string; confidence: string; evidence: string[] } }>;
-  edges: Array<{ id: string; source: string; target: string; label: string;
+  edges: Array<{ id: string; source: string; target: string; label: string; kind?: RepoAtlasEdgeKind;
     evidence?: { kind: string; file: string; line?: number; usage?: { kind: string; line?: number; member?: string };
       contract?: { method: string; path: string; targetLine?: number } } }>;
   truncated: boolean;
 };
-export type RepoAtlasGraph = { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6; overview: string; nodes: RepoAtlasNode[]; edges: Array<{ id: string; source: string; target: string; label: string; kind: "IMPORT" }>; externalDependencies: string[]; warnings: string[]; stats: { filesAnalyzed: number; filesSkipped: number; importCount: number; truncated: boolean }; diagram?: RepoAtlasDiagram; contextFiles?: string[];
+export type RepoAtlasGraph = { schemaVersion: 1 | 2 | 3 | 4 | 5 | 6 | 7; overview: string; nodes: RepoAtlasNode[]; edges: Array<{ id: string; source: string; target: string; label: string; kind: "IMPORT" }>; externalDependencies: string[]; warnings: string[]; stats: { filesAnalyzed: number; filesSkipped: number; importCount: number; truncated: boolean }; diagram?: RepoAtlasDiagram; contextFiles?: string[];
   analysis?: { parserVersion: string; supportedLanguages: string[]; indexedFiles: number; unresolvedImports: Array<{ file: string; specifier: string }> } };
 export type RepoAtlasJob = { id: string; status: string; stage: string; error_message: string | null; commit_sha: string | null; created_at: string; finished_at: string | null; processing_mode?: "POSTGRES" | "LEGACY_REDIS"; gemini_consent?: boolean; next_retry_at?: string };
 export type RepoAtlasSnapshot = { id: string; owner_login: string; repository_name: string; branch_name?: string | null; commit_sha: string; graph: RepoAtlasGraph; analysis_mode: string; created_at: string };

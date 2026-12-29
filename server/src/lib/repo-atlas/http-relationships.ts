@@ -191,7 +191,7 @@ export function httpRelationships(files: Source[], resolve: (specifier: string, 
     const match = candidates[0];
     if (!match) continue;
     const id = request.file + "->" + match.route.file;
-    if (!links.has(id)) links.set(id, { source: request.file, target: match.route.file, label: "calls API",
+    if (!links.has(id)) links.set(id, { source: request.file, target: match.route.file, label: "calls API", kind: "indirect",
       evidence: { kind: "http-contract", file: request.file, line: request.line,
         contract: { method: request.method, path: match.path, targetLine: match.route.line } } });
   }

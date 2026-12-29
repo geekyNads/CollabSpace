@@ -15,9 +15,24 @@ RepoAtlas creates a commit-pinned architecture map for a GitHub repository. It r
 
 The analyzer excludes generated, vendored, build and binary paths, indexes up to 250 files and limits individual file bodies to 40 KB. Repository archives are limited to 25 MB compressed and 8 MB expanded. JavaScript and TypeScript references are resolved against the fetched files. Source usage supplies labels such as “routes to”, “requests data” and “reads from” where it can be inferred. Explicit local HTTP requests can also be matched to unambiguous mounted Express routes. These links include the request method, route pattern and source line. Unclear relationships retain their import labels.
 
+### Connection labels and line styles
+
+Labels come from what the source file does with the imported name, for example “renders”, “uses hook”, “validates with”, “enqueues” or “publishes events”. A value that is only read is labelled “uses”. “imports” remains for side-effect imports, unused names and names that a local variable may shadow.
+
+Each connection also has a kind, which sets its line style:
+
+| Kind | Line | Meaning |
+| --- | --- | --- |
+| `direct` | Solid | The source file uses or re-exports a runtime value, or runs the module for its side effects. |
+| `indirect` | Dashed | An HTTP request matched to a local route, with no import between the files. |
+| `async` | Dashed | A dynamic `import()`, a queued job, or a published or subscribed event. |
+| `type-only` | Dashed | Only types are used, so nothing is loaded at runtime. |
+
+When two files are connected in more than one way, the strongest kind is shown, in the order of the table. The diagram footer explains the line styles. The kind is also written next to the label in the file details, the selected connection and the Connections list, so it does not depend on seeing the dashes. The Mermaid export draws dashed kinds as `-.->`.
+
 The overview keeps its file selection when connection filtering changes. Both Overview and Mapped files emphasize useful relationships, with All links available for lower-level references. Mapped files keeps related files together across pages when possible. File details can open connected files on other pages. Selecting a line opens its source evidence. Other listed source languages are indexed by path, without language-specific reference parsing.
 
-Source links include the exact analyzed commit. Regenerate older snapshots to obtain the current labels. The graph is deterministic and usable without an AI provider.
+Source links include the exact analyzed commit. Snapshots made before schema version 7 have no connection kinds, so their lines are all solid. Regenerate them to obtain the current labels and line styles. The graph is deterministic and usable without an AI provider.
 
 The Codebase Guide links repositories to overview, task, pull-request, contributor, activity and architecture views. Connected issue detail can persist selected module/file links in PostgreSQL. Context export retrieves explicitly selected connected-repository files at the analyzed commit; limits are 30 files, 32 KB per file, and 512 KB total. Secret-like paths, generated/dependency folders and non-text extensions are blocked. Private export requires a connected GitHub token and `INTEGRATION_ENCRYPTION_KEY`.
 
@@ -76,8 +91,7 @@ For a zero-cost Architecture deployment, run only the API with its PostgreSQL da
 
 ## Testing
 
-`server/tests/unit/repo-atlas.test.ts` covers filtering, framework recognition, local import resolution, aliases, cycles, grounded paths, Gemini routing, response validation, and deterministic fallback. `server/tests/unit/gemini.test.ts` covers shared credentials, embedding calls, quota exhaustion, transient retries, timeouts, and malformed responses. The three fixture directories under `server/tests/fixtures/repo-atlas/` contain sample files and expected module/edge/exclusion outputs. `server/tests/repo-atlas.test.ts` covers member access boundaries and public cached-snapshot reads. The Playwright journey mocks the generated diagram and requires login credentials plus `E2E_REPO_ATLAS_REPOSITORY_ID`.
-`server/tests/unit/repo-atlas.test.ts` covers filtering, framework recognition, local import resolution, aliases, cycles, grounded paths, Gemini routing, response validation, and deterministic fallback. `server/tests/unit/gemini.test.ts` covers shared credentials, embedding calls, quota exhaustion, transient retries, timeouts, and malformed responses. The three fixture directories under `server/tests/fixtures/repo-atlas/` contain sample files and expected module/edge/exclusion outputs. `server/tests/repo-atlas.test.ts` covers member access boundaries and public cached-snapshot reads. Playwright coverage and its current sign-in limitation are documented in [the testing guide](testing.md).
+`server/tests/unit/repo-atlas.test.ts` covers filtering, framework recognition, local import resolution, aliases, cycles, grounded paths, connection labels and kinds, Gemini routing, response validation, and deterministic fallback. `server/tests/unit/gemini.test.ts` covers shared credentials, embedding calls, quota exhaustion, transient retries, timeouts, and malformed responses. The three fixture directories under `server/tests/fixtures/repo-atlas/` contain sample files and expected module/edge/exclusion outputs. `server/tests/repo-atlas.test.ts` covers member access boundaries and public cached-snapshot reads. Playwright coverage and its current sign-in limitation are documented in [the testing guide](testing.md).
 
 Run the unit and API tests against the local isolated test database:
 
@@ -92,7 +106,7 @@ npm run build
 
 - Static import edges are currently resolved for JavaScript and TypeScript only. Other listed languages are grouped by structure and language, without language-specific import parsing.
 - Framework detection is based on recognized package manifest dependencies and is intentionally conservative.
-- The overview displays a bounded selection of files and key links. Source-usage labels are static inferences and cannot establish runtime behavior. SVG/PNG export and a mobile bottom-sheet detail panel are not implemented.
+- The overview displays a bounded selection of files and key links. Source-usage labels and connection kinds are static inferences and cannot establish runtime behavior. SVG/PNG export and a mobile bottom-sheet detail panel are not implemented.
 - Issue suggestions use deterministic path/module text matching. They are explicitly suggestions, not a verified change-impact analysis.
 - Suggestions on public repositories that are not connected to a CollabSpace workspace remain browser-local because no CollabSpace task record exists for shared links.
 - API integration tests do not yet exercise live worker generation, private-repository denial from the public endpoint, rate-limit exhaustion, or concurrent queue deduplication. The Playwright test covers the UI against a mocked API response, not a live GitHub worker.

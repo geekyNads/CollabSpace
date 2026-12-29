@@ -1,5 +1,5 @@
 export type ArchitectureNodeKind = "APP" | "MODULE";
-export const ARCHITECTURE_SCHEMA_VERSION = 6 as const;
+export const ARCHITECTURE_SCHEMA_VERSION = 7 as const;
 export type ArchitectureNode = {
   id: string;
   label: string;
@@ -26,7 +26,8 @@ export type DiagramNode = {
   classification?: { method: "path-and-structure"; confidence: "high" | "medium" | "low"; evidence: string[] };
 };
 export type DiagramGroup = { id: string; label: string };
-export type DiagramEdge = { id: string; source: string; target: string; label: string; evidence?: RelationEvidence };
+export type EdgeKind = "direct" | "indirect" | "async" | "type-only";
+export type DiagramEdge = { id: string; source: string; target: string; label: string; kind: EdgeKind; evidence?: RelationEvidence };
 export type ArchitectureDiagram = { groups: DiagramGroup[]; nodes: DiagramNode[]; edges: DiagramEdge[]; truncated: boolean };
 export type ArchitectureGraph = {
   schemaVersion: typeof ARCHITECTURE_SCHEMA_VERSION;

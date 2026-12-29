@@ -4,6 +4,7 @@ import type { RepoAtlasDiagram as DiagramData } from "../../api/repoAtlas";
 import { buildDiagramLayout, FILE_HEIGHT, FILE_WIDTH } from "./diagram-layout";
 import { mappedFilePages } from "./mapped-file-pages";
 import { getNodeRoleStyle } from "./node-role-style";
+import { getEdgeKindText, withEdgeKind } from "./edge-kind";
 import { searchDiagramFiles, changeDiagramZoom, nextNavigationIndex } from "./diagram-navigation";
 import "./repo-atlas-diagram.css";
 
@@ -53,11 +54,11 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
   const edgeInfo = diagram.edges.find((edge) => edge.id === selectedEdge);
   const outgoing = diagram.edges.filter((edge) => edge.source === selected).flatMap((edge) => {
     const file = fileIndex.get(edge.target);
-    return file ? [{ file, relation: edge.label }] : [];
+    return file ? [{ file, relation: withEdgeKind(edge.label, edge.kind) }] : [];
   });
   const incoming = diagram.edges.filter((edge) => edge.target === selected).flatMap((edge) => {
     const file = fileIndex.get(edge.source);
-    return file ? [{ file, relation: edge.label }] : [];
+    return file ? [{ file, relation: withEdgeKind(edge.label, edge.kind) }] : [];
   });
   const highlights = useMemo(() => {
     const ids = new Set<string>(active ? [active] : []), edges = new Set<string>();
@@ -174,7 +175,7 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
     </div>
     {edgeInfo && <div className="atlas-edge-detail">
       <button onClick={() => inspect(edgeInfo.source)}>{fileIndex.get(edgeInfo.source)?.title ?? edgeInfo.source}</button>
-      <span>→ {edgeInfo.label} →</span>
+      <span>→ {withEdgeKind(edgeInfo.label, edgeInfo.kind)} →</span>
       <button onClick={() => inspect(edgeInfo.target)}>{fileIndex.get(edgeInfo.target)?.title ?? edgeInfo.target}</button>
       {edgeInfo.evidence?.contract && <span>{edgeInfo.evidence.contract.method} {edgeInfo.evidence.contract.path}</span>}
       {edgeInfo.evidence && <a href={sourceUrl(edgeInfo.evidence.file) + (edgeInfo.evidence.usage?.line || edgeInfo.evidence.line ? "#L" + (edgeInfo.evidence.usage?.line ?? edgeInfo.evidence.line) : "")}
@@ -223,10 +224,10 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
             {wires.map((wire) => {
               const lit = isRelatedWire(wire.id);
               return <g key={wire.id}>
-                <title>{wire.source} {wire.label} {wire.target}</title>
+                <title>{wire.source + " " + withEdgeKind(wire.label, wire.kind) + " " + wire.target}</title>
                 <path className="atlas-wire-hit" d={wire.path} fill="none" stroke="transparent" strokeWidth={12} onClick={() => { setSelectedEdge(wire.id); setSelected(""); }}/>
                 <path className="atlas-wire-cut" d={wire.path}/>
-                <path className={"atlas-wire-line" + (lit ? " atlas-wire-active" : active ? " atlas-wire-muted" : "")} d={wire.path} markerEnd={"url(#" + markerId + (lit ? "-active)" : "-normal)")}/>
+                <path className={"atlas-wire-line" + (getEdgeKindText(wire.kind) ? " atlas-wire-dashed" : "") + (lit ? " atlas-wire-active" : active ? " atlas-wire-muted" : "")} d={wire.path} markerEnd={"url(#" + markerId + (lit ? "-active)" : "-normal)")}/>
               </g>;
             })}
             {wires.filter((wire) => wire.labelX >= 0).map((wire) => {
@@ -280,6 +281,11 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
         <button disabled={!currentLinkPage} onClick={() => { setLinkPage(currentLinkPage - 1); resetView(); }} aria-label="Previous link page"><ChevronLeft size={15}/></button>
         <button disabled={currentLinkPage + 1 >= linkPageCount} onClick={() => { setLinkPage(currentLinkPage + 1); resetView(); }} aria-label="Next link page"><ChevronRight size={15}/></button></>}
     </div>}
-    <div className="atlas-diagram-footer"><span className="atlas-legend-arrow">→</span> {allLinks ? "All source links" : "Key connections"} <span className="atlas-footer-divider">·</span> Tick a file to keep its connections highlighted</div>
+    <div className="atlas-diagram-footer"><span className="atlas-legend-arrow">→</span> {allLinks ? "All source links" : "Key connections"} <span className="atlas-footer-divider">·</span> Tick a file to keep its connections highlighted
+      {diagram.edges.some((edge) => edge.kind) && <>
+        <span className="atlas-line-key"><svg width="24" height="4" aria-hidden="true"><path className="atlas-wire-line" d="M0 2H24"/></svg>Solid: direct</span>
+        <span className="atlas-line-key"><svg width="24" height="4" aria-hidden="true"><path className="atlas-wire-line atlas-wire-dashed" d="M0 2H24"/></svg>Dashed: indirect, async or type-only</span>
+      </>}
+    </div>
   </section>;
 }
