@@ -11,7 +11,7 @@ export default function IssuesPage() {
       className="gc-issues-page"
       eyebrow="OPPORTUNITY STATION"
       title="Find your next contribution."
-      description="Discover potential open-source contribution opportunities through GitHub issues. Search, filter, save issues, and manage workspace tasks using the connected GitHub features."
+      description="Discover potential open-source contribution opportunities through GitHub issues. Search, filter, and save issues using the connected GitHub features."
     >
       <GithubOAuthGate
         title="Connect GitHub to discover issues"
