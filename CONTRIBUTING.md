@@ -49,7 +49,11 @@ npm ci
 npm run dev
 ~~~
 
+The current client routes are declared in `client/src/App.tsx`. The main public pages are `/`, `/architecture`, `/context`, `/:owner/:repo`, `/:owner/:repo/tree/:branch`, and `/:owner/:repo/issues/:number`. `/issues` and `/profile` are personalized pages. Older paths are compatibility redirects: `/tasks` goes to `/issues`; `/repositories`, `/codebase`, `/pull-requests`, `/contributors`, and `/activity` go to `/`; `/workspaces`, `/projects`, `/execution`, `/delivery-health`, and `/insights` also go to `/`. The route table is the source of truth when URLs change.
+
 For work involving Redis or the notification worker, start Redis from the repository root with docker compose up -d redis. The worker also needs SMTP settings; see server/.env.example.
+
+The Render container starts only the API after applying migrations. To run the API and the GitHub, recovery, integration, and RepoAtlas workers together for local/demo use, configure Redis and run `npm run start:demo` from `server`. The supervisor and individual worker scripts are listed in `server/package.json`. New RepoAtlas generation jobs advance through API requests; the RepoAtlas worker is for legacy Redis jobs.
 
 ## Make and verify a change
 
