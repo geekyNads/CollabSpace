@@ -10,6 +10,8 @@ export type DiscoveryTab =
   | "saved"
   | "workspace-tasks";
 
+export type IssueProgram = "gsoc" | "swoc";
+
 export interface DiscoveryIssue {
   id: number | string;
   number: number;
@@ -33,6 +35,7 @@ export interface DiscoveryIssue {
   estimatedDifficulty: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
   whyItMatches: string;
   technologiesInvolved: string[];
+  programs: IssueProgram[];
   learningValue: string;
   requirements: string[];
   blockers: string[];
@@ -119,6 +122,7 @@ export interface SearchIssuesParams {
   difficulty?: "BEGINNER" | "INTERMEDIATE" | "ADVANCED" | "ALL";
   assignment?: "unassigned" | "assigned-me" | "assigned-other" | "all";
   relationship?: "all" | "my-repos" | "contributing" | "contributed-previously" | "external";
+  program?: "all" | IssueProgram | "untagged";
   sort?: "best-match" | "updated" | "recent" | "oldest" | "comments" | "reactions" | "easiest" | "hardest" | "learning-value";
   page?: number;
   limit?: number;
@@ -133,6 +137,7 @@ export async function getDiscoveryIssues(params: SearchIssuesParams = {}): Promi
   if (params.difficulty && params.difficulty !== "ALL") query.set("difficulty", params.difficulty);
   if (params.assignment && params.assignment !== "all") query.set("assignment", params.assignment);
   if (params.relationship && params.relationship !== "all") query.set("relationship", params.relationship);
+  if (params.program && params.program !== "all") query.set("program", params.program);
   if (params.sort) query.set("sort", params.sort);
   if (params.page) query.set("page", String(params.page));
   if (params.limit) query.set("limit", String(params.limit));

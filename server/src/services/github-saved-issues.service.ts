@@ -1,4 +1,5 @@
 import { prisma } from "../db/prisma.js";
+import { matchesProgram, type ProgramFilter } from "../lib/issue-programs.js";
 
 export interface SaveIssueInput {
   issue_key: string;
@@ -21,7 +22,7 @@ export interface SaveIssueInput {
   match_reason?: string | null | undefined;
 }
 
-export async function listSavedIssues(userId: string, input: { search?: string | undefined; page?: number | undefined; limit?: number | undefined }) {
+export async function listSavedIssues(userId: string, input: { search?: string | undefined; page?: number | undefined; limit?: number | undefined; program?: ProgramFilter | undefined }) {
   const page = Math.max(1, input.page ?? 1);
   const limit = Math.min(100, Math.max(1, input.limit ?? 25));
   const search = input.search?.trim();
@@ -39,14 +40,21 @@ export async function listSavedIssues(userId: string, input: { search?: string |
       : {}),
   };
 
+  const program = input.program ?? "all";
+  let ids: string[] | null = null;
+  if (program !== "all") {
+    // Labels are JSON with free-form casing, so match them here, then page over the matches.
+    const saved = await prisma.github_saved_issues.findMany({ where, orderBy: { created_at: "desc" }, select: { id: true, labels: true } });
+    ids = saved.filter((item) => matchesProgram(item.labels as Array<{ name: string }> | null, program)).map((item) => item.id);
+  }
+
   const [items, total] = await Promise.all([
     prisma.github_saved_issues.findMany({
-      where,
+      where: ids ? { id: { in: ids.slice((page - 1) * limit, page * limit) }, user_id: userId } : where,
       orderBy: { created_at: "desc" },
-      skip: (page - 1) * limit,
-      take: limit,
+      ...(ids ? {} : { skip: (page - 1) * limit, take: limit }),
     }),
-    prisma.github_saved_issues.count({ where }),
+    ids ? ids.length : prisma.github_saved_issues.count({ where }),
   ]);
 
   return {

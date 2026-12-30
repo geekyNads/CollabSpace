@@ -16,9 +16,11 @@ import {
   BookOpen,
 } from "lucide-react";
 import type { DiscoveryIssue } from "../../api/githubDiscovery";
+import type { PlanMatch } from "../../lib/projectPlan";
 
 interface IssueCardProps {
   issue: DiscoveryIssue;
+  planMatch?: PlanMatch;
   onSelect: (issue: DiscoveryIssue) => void;
   onToggleSave: (issue: DiscoveryIssue) => void;
   onHide?: (issue: DiscoveryIssue) => void;
@@ -27,6 +29,7 @@ interface IssueCardProps {
 
 export function IssueCard({
   issue,
+  planMatch,
   onSelect,
   onToggleSave,
   onHide,
@@ -104,6 +107,12 @@ export function IssueCard({
             </span>
           )}
 
+          {issue.programs.map((program) => (
+            <span key={program} title={`Tagged with the "${program}" label`} className="rounded-full border border-violet-200 bg-violet-100 px-2 py-0.5 text-[10px] font-bold tracking-wide text-violet-900">
+              {program === "gsoc" ? "GSoC" : "SWoC"}
+            </span>
+          ))}
+
           {issue.language && (
             <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
               {issue.language}
@@ -178,6 +187,15 @@ export function IssueCard({
           </div>
         )}
       </div>
+
+      {planMatch && (
+        <div className="mt-2.5 rounded-xl border border-violet-200 bg-violet-50 p-3 text-xs text-slate-700">
+          <p className="font-semibold text-violet-900">{planMatch.score}% project plan match</p>
+          <p className="mt-1 leading-relaxed text-slate-600">
+            {planMatch.reasons.length ? `${planMatch.reasons.join(". ")}.` : "Nothing in this issue matches your plan."}
+          </p>
+        </div>
+      )}
 
       {/* Metadata Badges: Difficulty, Technologies, Labels, Assignment */}
       <div className="mt-4 flex flex-wrap items-center gap-1.5">
