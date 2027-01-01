@@ -9,6 +9,7 @@ import { completedArchitectureStage, isReusableAiEnhancedSnapshot } from "../../
 import { ARCHITECTURE_SCHEMA_VERSION } from "../../src/lib/repo-atlas/types.js";
 import { REPO_ATLAS_JOB_OPTIONS, REPO_ATLAS_QUEUE } from "../../src/queues/repo-atlas.queue.js";
 import { decryptIntegrationCredentials, encryptIntegrationCredentials } from "../../src/lib/integration-crypto.js";
+import { blockedPath } from "../../src/services/repo-atlas.service.js";
 
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
@@ -423,5 +424,33 @@ describe("RepoAtlas connection labels and kinds", () => {
       ["src/b.ts", "async", "async"], ["src/c.ts", "indirect", "indirect"], ["src/d.ts", "direct", "direct"],
     ]);
     expect(diagram.nodes.find((node) => node.id === "src/a.ts")?.metrics).toEqual({ incoming: 0, outgoing: 3 });
+  });
+});
+
+describe("RepoAtlas blockedPath", () => {
+  it.each([
+    "credentials.json",
+    "config/secrets.yaml",
+    "secrets.yml",
+    "secret.toml",
+    "credentials.ini",
+    "secrets.xml",
+    "credentials.txt",
+    "CREDENTIALS.JSON",
+    "config/credentials/data.json",
+    "config/secrets/foo.ts",
+    ".env.local",
+    "server.key",
+    "certs/client.pem",
+  ])("blocks sensitive path %s", (path) => {
+    expect(blockedPath(path)).toBe(true);
+  });
+
+  it.each([
+    "src/app.ts",
+    "src/credentials.ts",
+    "src/secrets.ts",
+  ])("allows safe source path %s", (path) => {
+    expect(blockedPath(path)).toBe(false);
   });
 });

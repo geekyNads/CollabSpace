@@ -1,11 +1,14 @@
 import { useState, type ReactNode } from "react";
-import { Loader2, ShieldCheck } from "lucide-react";
+import { Loader2, type LucideIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
+import { MascotLogo } from "../Logo";
 import { PixelWindow } from "../layout/PixelPage";
 
 interface GithubOAuthGateProps {
   title: string;
   description: string;
+  highlights: Array<{ icon: LucideIcon; title: string; detail: string }>;
   children: ReactNode;
 }
 
@@ -17,7 +20,7 @@ function GitHubMark() {
   );
 }
 
-export default function GithubOAuthGate({ title, description, children }: GithubOAuthGateProps) {
+export default function GithubOAuthGate({ title, description, highlights, children }: GithubOAuthGateProps) {
   const { isAuthenticated, isInitializing, loginWithGithub } = useAuth();
   const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState("");
@@ -48,31 +51,42 @@ export default function GithubOAuthGate({ title, description, children }: Github
   };
 
   return (
-    <div className="gc-oauth-gate mx-auto max-w-3xl py-5">
-      <PixelWindow title="GITHUB CONNECTION" className="text-center">
-        <h2 className="mx-auto mt-7 max-w-xl text-2xl font-bold tracking-tight text-[#17213F]">{title}</h2>
-        <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-[#626b80]">{description}</p>
+    <div className="gc-oauth-gate">
+      <PixelWindow title="GITHUB CONNECTION">
+        <div className="gc-oauth-layout">
+          <div className="gc-oauth-intro">
+            <MascotLogo size="lg" />
+            <h2>{title}</h2>
+            <p className="gc-oauth-description">{description}</p>
 
-        {error && (
-          <div role="alert" className="mx-auto mt-4 max-w-xl border-2 border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-700">
-            {error}
+            {error && <p role="alert" className="gc-oauth-error">{error}</p>}
+
+            <button
+              type="button"
+              onClick={() => void handleConnect()}
+              disabled={connecting}
+              className="gc-oauth-button disabled:opacity-50"
+            >
+              {connecting ? <Loader2 className="h-[18px] w-[18px] animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <GitHubMark />}
+              <span>{connecting ? "Connecting…" : "Continue with GitHub"}</span>
+            </button>
+
+            <p className="gc-oauth-public-note">
+              Not ready to sign in? <Link to="/architecture">Architecture</Link> and <Link to="/context">Context</Link> are open to everyone.
+            </p>
           </div>
-        )}
 
-        <div className="gc-oauth-actions">
-          <button
-            type="button"
-            onClick={() => void handleConnect()}
-            disabled={connecting}
-            className="gc-oauth-button disabled:opacity-50"
-          >
-            {connecting ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <GitHubMark />}
-            <span>{connecting ? "Connecting…" : "Continue with GitHub"}</span>
-          </button>
-          <p className="gc-oauth-public-note">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-            <span>Architecture and Context are available without signing in.</span>
-          </p>
+          <ul className="gc-oauth-highlights" aria-label="Available after signing in">
+            {highlights.map(({ icon: Icon, title: name, detail }) => (
+              <li key={name}>
+                <span aria-hidden="true"><Icon size={18} /></span>
+                <div>
+                  <h3>{name}</h3>
+                  <p>{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </PixelWindow>
     </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, Loader2, Plus, RefreshCw, Sparkles, X } from "lucide-react";
+import { Check, Code2, ListChecks, Loader2, Plus, RefreshCw, Sparkles, Target, X } from "lucide-react";
 import GithubOAuthGate from "../components/auth/GithubOAuthGate";
 import ContributionProgressPanel from "../components/github/ContributionProgressPanel";
 import {
@@ -214,10 +214,16 @@ function TokenEditor({ title, values, onChange, placeholder }: { title: string; 
   return <div className="gc-profile-token-editor"><h2>{title}</h2><div>{values.map((value) => <button type="button" key={value} aria-label={`Remove ${value}`} onClick={() => onChange(values.filter((item) => item !== value))}>{value} <X size={11} /></button>)}</div><div className="mt-3 flex gap-2"><input value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); add(); } }} placeholder={placeholder} className="w-full max-w-sm px-3 py-2 text-xs" /><button type="button" className="border px-3 py-2 text-xs font-semibold" onClick={add}><Plus size={13} /> Add</button></div></div>;
 }
 
+const HIGHLIGHTS = [
+  { icon: Code2, title: "Start with your technologies", detail: "GitCollab suggests them from your public GitHub metadata, and you can edit the list." },
+  { icon: Target, title: "Set your preferences", detail: "Choose topics, learning goals, and the contribution scope you are comfortable with." },
+  { icon: ListChecks, title: "Follow your progress", detail: "See your assigned issues, linked pull requests, and next step in connected repositories." },
+];
+
 export default function ProfilePage() {
   return (
     <PixelPage className="gc-profile-page" eyebrow="CONTRIBUTOR PROFILE" title="Make your next contribution count." description="Shape your GitHub profile and preferences so issue recommendations can better match the work you want to do.">
-      <GithubOAuthGate title="Connect GitHub for your profile" description="Sign in to infer your technologies, refine contribution preferences, and personalize issue recommendations.">
+      <GithubOAuthGate title="Connect GitHub for your profile" description="Sign in to build a contributor profile that shapes your issue recommendations." highlights={HIGHLIGHTS}>
         <ContributionProgressPanel />
         <ProfileEditor />
       </GithubOAuthGate>

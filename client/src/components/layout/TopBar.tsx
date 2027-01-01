@@ -154,7 +154,7 @@ const TopBar: React.FC<TopBarProps> = () => {
             rel="noreferrer"
             aria-label={`GitCollab repository on GitHub${starCount === null ? "" : `, ${starCount.toLocaleString()} stars`}`}
             title="Open GitCollab on GitHub"
-            className="inline-flex h-9 items-center gap-2 rounded-sm border-2 border-[#17213F] bg-white px-2.5 text-xs font-semibold tabular-nums text-[#17213F] shadow-[2px_2px_0_#17213F] transition hover:translate-x-px hover:translate-y-px hover:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9652D6] sm:px-3"
+            className={`${isAuthenticated ? "inline-flex" : "hidden min-[400px]:inline-flex"} h-9 items-center gap-2 rounded-sm border-2 border-[#17213F] bg-white px-2.5 text-xs font-semibold tabular-nums text-[#17213F] shadow-[2px_2px_0_#17213F] transition hover:translate-x-px hover:translate-y-px hover:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9652D6] sm:px-3`}
           >
             <GitHubMark className="h-4 w-4" />
             <Star className="h-3.5 w-3.5 fill-[#FF9B16] text-[#17213F]" aria-hidden="true" />
