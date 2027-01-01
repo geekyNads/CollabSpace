@@ -64,28 +64,24 @@ describe("plan order", () => {
 });
 
 describe("saved plan", () => {
-  const store = new Map<string, string>();
-  beforeEach(() => {
-    store.clear();
-    vi.stubGlobal("localStorage", { getItem: (key: string) => store.get(key) ?? null, setItem: (key: string, value: string) => store.set(key, value), removeItem: (key: string) => store.delete(key) });
-  });
-  afterEach(() => vi.unstubAllGlobals());
+  beforeEach(() => localStorage.clear());
+  afterEach(() => vi.restoreAllMocks());
 
   it("restores a plan only for the same account and forgets a removed one", () => {
     expect(savePlan("user-1", full)).toBe(true);
     expect(loadPlan("user-1")).toEqual(full);
     expect(loadPlan("user-2")).toEqual(EMPTY_PLAN);
     savePlan("user-1", EMPTY_PLAN);
-    expect(store.size).toBe(0);
+    expect(localStorage.getItem("gitcollab_project_plan:user-1")).toBeNull();
   });
 
   it.each(["not json", "[]", "null", '{"technologies":"React","difficulty":"HARD","labels":[1]}'])("falls back safely for damaged data %j", (value) => {
-    store.set("gitcollab_project_plan:user-1", value);
+    localStorage.setItem("gitcollab_project_plan:user-1", value);
     expect(loadPlan("user-1")).toEqual(EMPTY_PLAN);
   });
 
   it("reports when the browser blocks storage", () => {
-    vi.stubGlobal("localStorage", { setItem: () => { throw new Error("blocked"); } });
+    vi.spyOn(localStorage, "setItem").mockImplementation(() => { throw new Error("blocked"); });
     expect(savePlan("user-1", full)).toBe(false);
   });
 });
