@@ -24,4 +24,13 @@ describe("RepoAtlas edge kinds", () => {
       "  n0 -->|uses| n1",
     ]);
   });
+
+  it("exports a CommonJS connection with its label", () => {
+    const diagram: RepoAtlasDiagram = {
+      groups: [], truncated: false,
+      nodes: ["a.js", "b.js"].map((id) => ({ id, path: id, title: id, groupId: "g", entryPoint: false })),
+      edges: [{ id: "e", source: "a.js", target: "b.js", label: "requires", kind: "direct" }],
+    };
+    expect(mermaidSource({ diagram } as RepoAtlasGraph).split("\n").at(-1)).toBe("  n0 -->|requires| n1");
+  });
 });

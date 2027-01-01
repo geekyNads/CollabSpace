@@ -9,7 +9,7 @@ type Ast = {
   [key: string]: unknown;
 };
 type Usage = NonNullable<RelationEvidence["usage"]>;
-export type ModuleReference = { specifier: string; kind: Exclude<RelationEvidence["kind"], "require" | "http-contract">; start: number; line: number; typeOnly: boolean };
+export type ModuleReference = { specifier: string; kind: Exclude<RelationEvidence["kind"], "http-contract">; start: number; line: number; typeOnly: boolean };
 
 // Subtrees under these keys and nodes are erased by the compiler, so nothing in them is read.
 const typeKeys = /^(typeAnnotation|returnType|typeParameters|typeArguments|superTypeParameters|superTypeArguments|implements)$/;
@@ -65,6 +65,12 @@ function bindingNames(value: unknown): string[] {
   return [];
 }
 
+// createRequire() returns Node's own require, so a local variable holding it is still the real one.
+function isCreateRequire(value: unknown) {
+  const call = node(value), callee = node(call?.callee);
+  return call?.type === "CallExpression" && (nameOf(callee) === "createRequire" || nameOf(callee?.property) === "createRequire");
+}
+
 /** A module specifier written in the file, including the type-only forms a compiler erases. */
 function moduleReference(item: Ast): ModuleReference | undefined {
   let source = node(item.source), kind: ModuleReference["kind"] = "static-import", typeOnly = false;
@@ -75,6 +81,11 @@ function moduleReference(item: Ast): ModuleReference | undefined {
       || specifiers.length > 0 && specifiers.every((entry) => entry.importKind === "type" || entry.exportKind === "type");
   } else if (item.type === "CallExpression" && node(item.callee)?.type === "Import") {
     source = node((item.arguments as unknown[])[0]); kind = "dynamic-import";
+  } else if (item.type === "CallExpression" && nameOf(item.callee) === "require") {
+    // A computed path leaves no literal below, so it is skipped and never guessed.
+    source = node((item.arguments as unknown[])[0]); kind = "require";
+  } else if (item.type === "TSImportEqualsDeclaration" && node(item.moduleReference)?.type === "TSExternalModuleReference") {
+    source = node(node(item.moduleReference)?.expression); typeOnly = item.importKind === "type";
   } else if (item.type === "TSImportType") {
     source = node(item.argument); kind = "dynamic-import"; typeOnly = true;
   } else return undefined;
@@ -96,12 +107,15 @@ export function importedUsages(path: string, content: string): { usages: Map<str
   try {
     const plugins: Array<"typescript" | "jsx" | "decorators-legacy"> = ["decorators-legacy"];
     if (extension === "ts" || extension === "tsx") plugins.push("typescript");
-    if (extension === "tsx" || extension === "jsx") plugins.push("jsx");
-    program = node(parse(content, { sourceType: "unambiguous", plugins }).program);
+    // Plain JavaScript files often contain JSX. In .ts it would conflict with type assertions.
+    if (extension !== "ts") plugins.push("jsx");
+    program = node(parse(content, { sourceType: "unambiguous", allowReturnOutsideFunction: true, plugins }).program);
   } catch { return { usages: found }; }
   if (!program) return { usages: found };
   // Local name to specifier, for value bindings only.
   const bindings = new Map<string, string>();
+  // A file that declares its own "require" (bundles, AMD wrappers) may not be loading modules with it.
+  let ownRequire = false;
   for (const statement of (program.body as unknown[] | undefined) ?? []) {
     const item = node(statement);
     if (item?.type !== "ImportDeclaration") continue;
@@ -109,6 +123,7 @@ export function importedUsages(path: string, content: string): { usages: Map<str
     if (typeof specifier !== "string") continue;
     for (const entry of (item.specifiers as unknown[] | undefined) ?? []) {
       const spec = node(entry), local = nameOf(spec?.local);
+      if (local === "require") ownRequire = true;
       if (local && item.importKind !== "type" && spec?.importKind !== "type") bindings.set(local, specifier);
     }
   }
@@ -129,6 +144,7 @@ export function importedUsages(path: string, content: string): { usages: Map<str
         ? [...bindingNames(item.id), ...((item.params as unknown[] | undefined) ?? []).flatMap(bindingNames)]
         : item.type === "CatchClause" ? bindingNames(item.param) : [];
     for (const name of names) if (bindings.has(name)) shadowed.add(name);
+    if (names.includes("require") && !(item.type === "VariableDeclarator" && isCreateRequire(item.init))) ownRequire = true;
     const reexport = (item.type === "ExportNamedDeclaration" || item.type === "ExportAllDeclaration") && Boolean(item.source);
     const erased = inType || reexport || item.exportKind === "type" || typeNodes.test(item.type);
     for (const [key, child] of children(item)) {
@@ -141,6 +157,7 @@ export function importedUsages(path: string, content: string): { usages: Map<str
   }
   if (stack.length) return { usages: found };
   references.sort((a, b) => a.start - b.start);
+  const reachable = ownRequire ? references.filter((item) => item.kind !== "require") : references;
   const priority: Record<Usage["kind"], number> = { route: 6, middleware: 5, render: 4, call: 3, reference: 2, type: 1 };
   // A reference that names its consumer (createServer, validateBody) says more than a plain read.
   const rank = (usage: Usage) => priority[usage.kind] + (usage.kind === "reference" && usage.member ? 0.5 : 0);
@@ -190,7 +207,7 @@ export function importedUsages(path: string, content: string): { usages: Map<str
     if (statement.type === "ImportDeclaration" && !(statement.specifiers as unknown[]).length) runtime.push(String(node(statement.source)?.value));
   }
   for (const specifier of runtime) if (found.get(specifier)?.kind === "type") found.delete(specifier);
-  return { usages: found, references };
+  return { usages: found, references: reachable };
 }
 
 function isValidator(target: string) {

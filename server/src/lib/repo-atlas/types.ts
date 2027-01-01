@@ -1,5 +1,5 @@
 export type ArchitectureNodeKind = "APP" | "MODULE";
-export const ARCHITECTURE_SCHEMA_VERSION = 7 as const;
+export const ARCHITECTURE_SCHEMA_VERSION = 8 as const;
 export type ArchitectureNode = {
   id: string;
   label: string;

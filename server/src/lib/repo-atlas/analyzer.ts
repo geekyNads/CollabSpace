@@ -1,5 +1,5 @@
 import { init, parse } from "es-module-lexer";
-import { build, transform } from "esbuild";
+import { transform } from "esbuild";
 import { SourceMap } from "node:module";
 import type { FileImport } from "./diagram.js";
 import { validateDiagram } from "./graph-validation.js";
@@ -124,7 +124,11 @@ function resolveImport(importPath: string, sourcePath: string, knownPaths: Set<s
     : `${sourcePath.split("/").slice(0, -1).join("/")}/${importPath}`;
   const normalized: string[] = [];
   for (const part of base.split("/")) {
-    if (part === "..") normalized.pop();
+    if (part === "..") {
+      // The path leaves the repository, so it cannot name one of its files.
+      if (!normalized.length) return null;
+      normalized.pop();
+    }
     else if (part !== "." && part) normalized.push(part);
   }
   const candidate = normalized.join("/");
@@ -239,16 +243,9 @@ export async function analyzeRepository(input: { files: SourceFile[]; totalTreeE
       references.push({ specifier: imported.specifier, typeOnly: typeOnlyStarts.has(imported.importStart),
         evidence: { kind, file: file.path, ...(originalLine ? { line: originalLine } : {}) } });
     }
-    if (/\brequire\s*\(/.test(file.content)) {
-      const ext = file.path.slice(file.path.lastIndexOf(".")).toLowerCase();
-      const loader = ext === ".tsx" ? "tsx" : ext === ".ts" ? "ts" : ext === ".jsx" ? "jsx" : "js";
-      try {
-        const result = await build({ stdin: { contents: file.content, sourcefile: file.path, loader }, bundle: false,
-          write: false, metafile: true, logLevel: "silent" });
-        for (const input of Object.values(result.metafile?.inputs ?? {})) for (const item of input.imports) {
-          if (item.kind === "require-call") references.push({ specifier: item.path, evidence: { kind: "require", file: file.path } });
-        }
-      } catch { /* The ESM results remain available when a file cannot be parsed. */ }
+    // The lexer reads ES modules only, so require() calls always come from the Babel tree.
+    if (lexed) for (const { specifier, kind, line } of parsed ?? []) {
+      if (kind === "require") references.push({ specifier, evidence: { kind, file: file.path, line } });
     }
     for (const { specifier, evidence, typeOnly } of references) {
       if (typeof specifier !== "string") continue;
@@ -306,7 +303,7 @@ export async function analyzeRepository(input: { files: SourceFile[]; totalTreeE
     stats: { filesAnalyzed: usable.length, filesSkipped: Math.max(0, input.totalTreeEntries - usable.length), importCount, truncated: Boolean(input.treeTruncated || input.totalTreeEntries > MAX_ANALYZED_FILES) },
     diagram,
     contextFiles: codeFiles.map((file) => file.path).sort(),
-    analysis: { parserVersion: "esm-lexer-esbuild-babel-4", supportedLanguages: ["TypeScript", "JavaScript"], indexedFiles: codeFiles.length, unresolvedImports },
+    analysis: { parserVersion: "esm-lexer-esbuild-babel-5", supportedLanguages: ["TypeScript", "JavaScript"], indexedFiles: codeFiles.length, unresolvedImports },
   };
 }
 

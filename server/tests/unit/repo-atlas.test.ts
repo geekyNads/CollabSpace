@@ -66,7 +66,7 @@ describe("RepoAtlas deterministic analysis", () => {
       ["server/src/services/github", "server/src/repositories"],
       ["server/src/services/delivery", "server/src/repositories"],
     ]));
-    expect(graph.schemaVersion).toBe(7);
+    expect(graph.schemaVersion).toBe(8);
   });
 
   it("filters generated, vendored, lock and oversized files", () => {
@@ -338,7 +338,7 @@ describe("RepoAtlas connection labels and kinds", () => {
     ["import type beside a value import", "src/main.ts", 'import type { T } from "./lib/run";\n' + run + "export const list: T[] = [run];", "src/lib/run.ts", notTypes, "direct"],
     ["import type before await import()", "src/main.ts", 'import type { T } from "./lib/run";\nexport const load = async (item: T) => (await import("./lib/run")).run(item);', "src/lib/run.ts", "loads", "async"],
     ["await import() before import type", "src/main.ts", 'export const load = async () => (await import("./lib/run")).run();\nimport type { T } from "./lib/run";', "src/lib/run.ts", "loads", "async"],
-    ["a .js file with JSX that only the lexer reads", "src/view.js", run + "export const view = () => <br/>;\nrun();", "src/lib/run.ts", "imports", "direct"],
+    ["a .js file with JSX", "src/view.js", run + "export const view = () => <br/>;\nrun();", "src/lib/run.ts", "calls", "direct"],
     ["a value spread", "src/main.ts", typed + "export const list = [...run];", "src/lib/run.ts", "uses", "direct"],
     ["a superclass", "src/main.ts", typed + "class A extends run {}", "src/lib/run.ts", "uses", "direct"],
     ["an arrow body", "src/main.ts", typed + "export const get = () => run;", "src/lib/run.ts", "uses", "direct"],
@@ -424,6 +424,83 @@ describe("RepoAtlas connection labels and kinds", () => {
       ["src/b.ts", "async", "async"], ["src/c.ts", "indirect", "indirect"], ["src/d.ts", "direct", "direct"],
     ]);
     expect(diagram.nodes.find((node) => node.id === "src/a.ts")?.metrics).toEqual({ incoming: 0, outgoing: 3 });
+  });
+});
+
+describe("RepoAtlas CommonJS require()", () => {
+  const analyze = (content: string, path = "src/a.js") => {
+    const files = [{ path, content }, { path: "src/b.js", content: "exports.run = () => 1;" }, { path: "lib/index.js", content: "exports.y = 1;" }];
+    return analyzeRepository({ files, totalTreeEntries: files.length });
+  };
+  const links = async (content: string, path?: string) =>
+    (await analyze(content, path)).diagram.edges.map(({ target, label, kind, evidence }) => [target, label, kind, evidence?.kind, evidence?.line]);
+  const requiresB = (line = 1) => [["src/b.js", "requires", "direct", "require", line]];
+
+  it.each([
+    ["an assigned module", "const b = require('./b');"],
+    ["a destructured module", 'const { run } = require("./b");'],
+    ["a file extension", "const b = require('./b.js');"],
+    ["a template without values", "const b = require(`./b`);"],
+    ["a chained call", "require('./b').run();"],
+    ["a call inside a function", "function load() { return require('./b'); }"],
+    ["a top-level return", "if (!process.env.READY) return;\nrequire('./b');", 2],
+    ["a createRequire() variable", "import { createRequire } from 'node:module';\nconst require = createRequire(import.meta.url);\nconst b = require('./b');", 3],
+  ])("links %s", async (_name, content, line = 1) => {
+    expect(await links(content)).toEqual(requiresB(line));
+  });
+
+  it.each([
+    ["src/a.cjs", "const b = require('./b');"],
+    ["src/a.ts", "const b = require('./b') as unknown;"],
+    ["src/a.tsx", "const b = require('./b');\nexport const View = () => <p>{b.run()}</p>;"],
+    ["src/a.js", "const b = require('./b');\nmodule.exports = () => <p>{b.run()}</p>;"],
+  ])("links a call in %s: %s", async (path, content) => {
+    expect(await links(content, path)).toEqual(requiresB());
+  });
+
+  it.each([
+    ["a variable", "const name = './b'; require(name);"],
+    ["a joined path", "require('./' + name);"],
+    ["a template with a value", "require(`./${name}`);"],
+    ["a comment", "// require('./b')"],
+    ["a string", "const text = \"require('./b')\";"],
+    ["another object's method", "loader.require('./b');"],
+    ["require.resolve()", "require.resolve('./b');"],
+    ["a require parameter", "define(function (require) { require('./b'); });"],
+    ["a local require function", "function require(path) { return path; }\nrequire('./b');"],
+    ["an imported require", "import { require } from 'loader';\nrequire('./b');"],
+  ])("does not guess a link from %s", async (_name, content) => {
+    const graph = await analyze(content);
+    expect(graph.diagram.edges).toEqual([]);
+    expect(graph.analysis?.unresolvedImports).toEqual([]);
+  });
+
+  it("resolves folders, lists packages and reports missing files", async () => {
+    const graph = await analyze("require('../lib'); require('express'); require('@scope/tool/sub'); require('./missing');");
+    expect(graph.diagram.edges.map((edge) => edge.target)).toEqual(["lib/index.js"]);
+    expect(graph.edges).toEqual([expect.objectContaining({ source: "src", target: "lib" })]);
+    expect(graph.externalDependencies).toEqual(["@scope/tool", "express"]);
+    expect(graph.analysis?.unresolvedImports).toEqual([{ file: "src/a.js", specifier: "./missing" }]);
+  });
+
+  it("never links a path that leaves the repository to a file inside it", async () => {
+    expect(await links("require('../../lib');\nrequire('../../../src/b');")).toEqual([]);
+    expect(await links("import '../../lib';")).toEqual([]);
+  });
+
+  it("keeps ES module links in a file that also uses require()", async () => {
+    expect(await links("import { run } from './b';\nrun();\nconst lib = require('../lib');")).toEqual([
+      ["src/b.js", "calls", "direct", "static-import", 1],
+      ["lib/index.js", "requires", "direct", "require", 3],
+    ]);
+  });
+
+  it("reads TypeScript import assignments in a .tsx file that the lexer rejects", async () => {
+    const content = "import b = require('./b');\nimport type lib = require('../lib');\nexport const View = () => <p>{b.run()}</p>;";
+    expect((await links(content, "src/a.tsx")).map(([target, , kind, evidence]) => [target, kind, evidence])).toEqual([
+      ["src/b.js", "direct", "static-import"],
+      ["lib/index.js", "type-only", "static-import"],
+    ]);
   });
 });
 
