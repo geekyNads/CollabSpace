@@ -1,14 +1,22 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, Expand, ExternalLink, Minus, Plus, Search, Scan, X } from "lucide-react";
 import type { RepoAtlasDiagram as DiagramData } from "../../api/repoAtlas";
-import { buildDiagramLayout, FILE_HEIGHT, FILE_WIDTH } from "./diagram-layout";
+import { buildDiagramLayout, FILE_HEIGHT, FILE_WIDTH, type DiagramLayout } from "./diagram-layout";
 import { mappedFilePages } from "./mapped-file-pages";
 import { getNodeRoleStyle } from "./node-role-style";
 import { getEdgeKindText, withEdgeKind } from "./edge-kind";
 import { searchDiagramFiles, changeDiagramZoom, nextNavigationIndex } from "./diagram-navigation";
 import "./repo-atlas-diagram.css";
 
-export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: DiagramData; sourceUrl: (path: string) => string }) {
+export default function RepoAtlasDiagram({
+  diagram,
+  sourceUrl,
+  onLayoutChange,
+}: {
+  diagram: DiagramData;
+  sourceUrl: (path: string) => string;
+  onLayoutChange?: (layout: DiagramLayout) => void;
+}) {
   const viewer = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const focusFile = useRef("");
@@ -87,6 +95,9 @@ export default function RepoAtlasDiagram({ diagram, sourceUrl }: { diagram: Diag
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
+  useEffect(() => {
+    onLayoutChange?.(layout);
+  }, [layout, onLayoutChange]);
   useEffect(() => {
     if (!expanded) return;
     const close = (event: KeyboardEvent) => { if (event.key === "Escape") setExpanded(false); };

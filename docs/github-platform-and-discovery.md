@@ -54,6 +54,18 @@ Implemented across `server/src/routes/github-discovery.routes.ts`, `server/src/s
 7. **Saved** — Bookmarked issues persisted in `github_saved_issues`.
 8. **Workspace Tasks** *(UI tab)* — Preserves synced workspace repository tasks with claim/resolve controls.
 
+### Program Tags
+
+- An issue belongs to GSoC or SWoC only when it has the exact `gsoc` or `swoc` label. Case does not matter. Text in the title or body, and similar labels such as `gsoc-ideas`, never tag an issue.
+- The `program` query parameter accepts `all`, `gsoc`, `swoc`, or `untagged` and combines with the other filters. Every returned issue includes a `programs` array.
+- To support another program, add its label to `server/src/lib/issue-programs.ts` and to the client filter options.
+
+### Project Plan Matching
+
+- A contributor can describe a project plan on the Issues page: goals, required technologies, expected difficulty, and labels. It is stored per account in the browser's local storage and is never sent to the server.
+- `client/src/lib/projectPlan.ts` scores each returned issue against the filled-in parts of the plan and lists the reasons on the issue card.
+- With **Best Match**, the issues on each page are ordered by plan score. Other sorts keep their order and still show the reasons. Without a plan, or with matching turned off, discovery is unchanged.
+
 ### Scoring Engine & Contributor Profile
 
 - `github_user_contributor_profiles` stores inferred and user-editable technologies, topics, preferred difficulty (`BEGINNER`, `INTERMEDIATE`, `ADVANCED`), and learning goals (auto-inferred from `/user/repos` when GitHub is connected).

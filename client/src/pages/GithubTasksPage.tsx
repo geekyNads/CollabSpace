@@ -15,6 +15,9 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useWorkspace } from "../context/WorkspaceContext";
+import { useAuth } from "../hooks/useAuth";
+import { applyPlan, loadPlan, savePlan, type ProjectPlan } from "../lib/projectPlan";
+import { ProjectPlanPanel } from "../components/github/ProjectPlanPanel";
 import {
   createGithubTask,
   getConnectedGithubRepositories,
@@ -47,6 +50,8 @@ export default function GithubTasksPage() {
   const { currentWorkspace } = useWorkspace();
   const workspaceId = currentWorkspace?.id ?? "";
   const queryClient = useQueryClient();
+  const userId = useAuth().user?.id ?? "";
+  const [plan, setPlan] = useState(() => loadPlan(userId));
 
   // Navigation & View State, initialised from the URL so a refresh or a
   // shared link restores the same discovery view.
@@ -225,6 +230,13 @@ export default function GithubTasksPage() {
     },
   });
 
+  const handlePlanChange = (next: ProjectPlan) => {
+    setPlan(next);
+    if (!savePlan(userId, next)) setNotice("Your browser blocked saving the plan, so it will be lost when you leave this page.");
+  };
+
+  const programFiltered = Boolean(discoveryFilters.program && discoveryFilters.program !== "all");
+
   const handleTabChange = (tab: DiscoveryTab) => {
     setCurrentTab(tab);
     setDiscoveryFilters((prev) => ({ ...prev, tab, page: 1 }));
@@ -281,6 +293,8 @@ export default function GithubTasksPage() {
         onResetFilters={handleResetFilters}
         savedCount={savedIssuesCountQuery.data?.total}
       />
+
+      {currentTab !== "workspace-tasks" && <ProjectPlanPanel plan={plan} sort={discoveryFilters.sort} onChange={handlePlanChange} />}
 
       {/* Content Section: Workspace Tasks vs GitHub Discovery */}
       {currentTab === "workspace-tasks" ? (
@@ -569,10 +583,11 @@ export default function GithubTasksPage() {
               </div>
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {discoveryQuery.data.items.map((issue) => (
+                {applyPlan(discoveryQuery.data.items, plan, discoveryFilters.sort).map(({ issue, planMatch }) => (
                   <IssueCard
                     key={`${issue.repository_full_name}#${issue.number}`}
                     issue={issue}
+                    planMatch={planMatch}
                     onSelect={(i) => setSelectedIssue(i)}
                     onToggleSave={(i) => toggleSaveMutation.mutate(i)}
                     onHide={(i) => hideIssueMutation.mutate(i)}
@@ -623,7 +638,9 @@ export default function GithubTasksPage() {
             // Empty State
             <GithubEmpty
               title={
-                currentTab === "saved"
+                programFiltered
+                  ? "No issues match this program filter"
+                  : currentTab === "saved"
                   ? "No saved issues yet"
                   : currentTab === "my-repositories"
                   ? "No issues in your repositories"
@@ -632,14 +649,16 @@ export default function GithubTasksPage() {
                   : "No issues match these discovery criteria"
               }
               detail={
-                currentTab === "saved"
+                programFiltered
+                  ? "Programs come only from an issue's gsoc or swoc label. Try another program or fewer filters."
+                  : currentTab === "saved"
                   ? "Click the 'Save' button on any issue across the discovery tabs to bookmark it here."
                   : currentTab === "for-you"
                   ? "Try updating your AI Contributor Profile to broaden the technologies or difficulty level."
                   : "Try clearing filters or searching with different keywords."
               }
               action={
-                currentTab === "for-you" ? (
+                currentTab === "for-you" && !programFiltered ? (
                   <button
                     onClick={() => setIsProfileModalOpen(true)}
                     className={button}

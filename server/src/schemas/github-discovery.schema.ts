@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ISSUE_PROGRAMS } from "../lib/issue-programs.js";
 
 export const IssueSearchQuerySchema = z.object({
   tab: z.enum([
@@ -22,6 +23,7 @@ export const IssueSearchQuerySchema = z.object({
     "contributed-previously",
     "external",
   ]).optional().default("all"),
+  program: z.enum(["all", ...ISSUE_PROGRAMS, "untagged"]).optional().default("all"),
   sort: z.enum([
     "best-match",
     "updated",

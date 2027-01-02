@@ -64,7 +64,7 @@ Use a local or staging deployment with no production user data:
 
 1. Open `/` and enter a public repository such as `facebook/react`.
 2. Refresh the repository route directly and confirm the page still loads.
-3. Open a public issue route and confirm issue context appears.
+3. Open a public issue route and confirm issue context appears. Copy Context (Markdown) should announce success, separate snapshot file candidates from summaries, and offer selectable text if clipboard access is denied. Without a snapshot it should not invent files. The isolated browser spec `e2e/public-issue-context.spec.ts` uses a mocked public API and clipboard to test these states.
 4. Generate an architecture map and confirm it identifies the analyzed commit.
 5. Open `/issues` and `/profile`; confirm the GitHub sign-in path is available while signed out.
 6. With a dedicated test GitHub OAuth App, sign in and verify personalized issue/profile requests.

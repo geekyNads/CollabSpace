@@ -10,6 +10,7 @@ export const DEFAULT_ISSUE_FILTERS: SearchIssuesParams = {
   difficulty: "ALL",
   assignment: "all",
   relationship: "all",
+  program: "all",
   sort: "best-match",
   page: 1,
   limit: 20,
@@ -48,6 +49,8 @@ const RELATIONSHIPS: readonly NonNullable<SearchIssuesParams["relationship"]>[] 
   "external",
 ];
 
+const PROGRAMS: readonly NonNullable<SearchIssuesParams["program"]>[] = ["all", "gsoc", "swoc", "untagged"];
+
 const SORTS: readonly NonNullable<SearchIssuesParams["sort"]>[] = [
   "best-match",
   "updated",
@@ -69,6 +72,7 @@ export const ISSUE_FILTER_PARAM_KEYS = [
   "difficulty",
   "assignment",
   "relationship",
+  "program",
   "sort",
   "page",
   "limit",
@@ -109,6 +113,7 @@ export function parseIssueFilterParams(params: URLSearchParams): ParsedIssueFilt
     assignment: oneOf(params.get("assignment"), ASSIGNMENTS) ?? DEFAULT_ISSUE_FILTERS.assignment,
     relationship:
       oneOf(params.get("relationship"), RELATIONSHIPS) ?? DEFAULT_ISSUE_FILTERS.relationship,
+    program: oneOf(params.get("program"), PROGRAMS) ?? DEFAULT_ISSUE_FILTERS.program,
     sort: oneOf(params.get("sort"), SORTS) ?? DEFAULT_ISSUE_FILTERS.sort,
     page: positiveInt(params.get("page")) ?? DEFAULT_ISSUE_FILTERS.page,
     limit: positiveInt(params.get("limit")) ?? DEFAULT_ISSUE_FILTERS.limit,
@@ -140,6 +145,9 @@ export function serializeIssueFilterParams(
   }
   if (filters.relationship && filters.relationship !== DEFAULT_ISSUE_FILTERS.relationship) {
     params.set("relationship", filters.relationship);
+  }
+  if (filters.program && filters.program !== DEFAULT_ISSUE_FILTERS.program) {
+    params.set("program", filters.program);
   }
   if (filters.sort && filters.sort !== DEFAULT_ISSUE_FILTERS.sort) {
     params.set("sort", filters.sort);

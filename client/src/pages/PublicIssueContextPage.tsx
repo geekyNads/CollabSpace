@@ -1,7 +1,52 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ExternalLink, FileCode2, Info, Loader2, Network } from "lucide-react";
-import { getPublicIssueContext } from "../api/repoAtlas";
+import { ArrowLeft, Clipboard, ExternalLink, FileCode2, Info, Loader2, Network } from "lucide-react";
+import { getPublicIssueContext, type PublicIssueContextResponse } from "../api/repoAtlas";
+import { formatPublicIssueContextMarkdown } from "../lib/publicIssueContextExport";
+
+function CopyIssueContext({ context }: { context: PublicIssueContextResponse }) {
+  const [status, setStatus] = useState<"idle" | "copying" | "copied" | "failed">("idle");
+  const markdown = formatPublicIssueContextMarkdown(context);
+
+  const copy = async () => {
+    setStatus("copying");
+    try {
+      await navigator.clipboard.writeText(markdown);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+    }
+  };
+
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <button
+        type="button"
+        className="gc-button gc-button-light disabled:opacity-60"
+        onClick={() => void copy()}
+        disabled={status === "copying"}
+      >
+        <Clipboard className="h-3.5 w-3.5" aria-hidden="true" />
+        Copy Context (Markdown)
+      </button>
+      <p role="status" className="text-xs font-medium text-slate-700">
+        {status === "copying" ? "Copying…" : status === "copied" ? "Issue context copied to clipboard." :
+          status === "failed" ? "Clipboard access failed. Select and copy the Markdown below." : ""}
+      </p>
+      {status === "failed" && (
+        <textarea
+          aria-label="Issue context Markdown"
+          readOnly
+          value={markdown}
+          onFocus={(event) => event.currentTarget.select()}
+          className="w-full min-w-0 rounded border border-slate-300 bg-white p-2 text-xs text-slate-900 focus-visible:outline-2 focus-visible:outline-purple-600"
+          rows={5}
+        />
+      )}
+    </div>
+  );
+}
 
 export default function PublicIssueContextPage() {
   const { owner = "", repo = "", number = "" } = useParams();
@@ -33,16 +78,17 @@ export default function PublicIssueContextPage() {
 
   if (query.isError || !query.data) {
     return (
-      <div className="gc-context-result-page rounded-2xl border border-rose-200 bg-white p-6 shadow-sm dark:border-rose-900 dark:bg-slate-900">
-        <p className="text-sm font-medium text-rose-700 dark:text-rose-400">
+      <div className="gc-context-result-page rounded-2xl border border-[#EAE7F2] bg-white p-6 shadow-sm">
+        <p role="alert" className="text-sm font-medium text-rose-700">
           {query.error instanceof Error ? query.error.message : "Could not load issue context."}
         </p>
         <button
           type="button"
           onClick={() => void query.refetch()}
-          className="mt-4 rounded-xl bg-slate-950 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+          disabled={query.isFetching}
+          className="gc-button gc-button-light mt-4 disabled:opacity-60"
         >
-          Retry
+          {query.isFetching ? "Retrying…" : "Retry"}
         </button>
       </div>
     );
@@ -58,7 +104,7 @@ export default function PublicIssueContextPage() {
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to {repository.fullName} Architecture</span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             to={repoPath}
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
@@ -102,6 +148,9 @@ export default function PublicIssueContextPage() {
             ))}
           </div>
         )}
+        <div className="mt-4">
+          <CopyIssueContext key={repository.fullName + "#" + issue.number} context={query.data} />
+        </div>
         {issue.body ? (
           <pre className="mt-5 whitespace-pre-wrap rounded-xl bg-slate-50 p-4 font-sans text-sm leading-6 text-slate-700 dark:bg-slate-950 dark:text-slate-300">
             {issue.body}

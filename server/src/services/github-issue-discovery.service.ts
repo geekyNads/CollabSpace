@@ -12,6 +12,7 @@ import {
   type ScoredIssue,
 } from "./github-issue-matcher.service.js";
 import { serviceUnavailable } from "../lib/AppError.js";
+import { ISSUE_PROGRAMS, matchesProgram, type ProgramFilter } from "../lib/issue-programs.js";
 
 interface SearchIssuesInput {
   tab: "for-you" | "explore" | "unassigned" | "my-repositories" | "contributing" | "assigned-to-me" | "saved";
@@ -21,6 +22,7 @@ interface SearchIssuesInput {
   difficulty?: "BEGINNER" | "INTERMEDIATE" | "ADVANCED" | "ALL";
   assignment?: "unassigned" | "assigned-me" | "assigned-other" | "all";
   relationship?: "all" | "my-repos" | "contributing" | "contributed-previously" | "external";
+  program?: ProgramFilter;
   sort?: "best-match" | "updated" | "recent" | "oldest" | "comments" | "reactions" | "easiest" | "hardest" | "learning-value";
   page: number;
   limit: number;
@@ -35,6 +37,7 @@ export async function searchIssues(userId: string, input: SearchIssuesInput) {
   if (input.tab === "saved") {
     const saved = await listSavedIssues(userId, {
       ...(input.query ? { search: input.query } : {}),
+      program: input.program,
       page: input.page,
       limit: input.limit,
     });
@@ -164,6 +167,13 @@ export async function searchIssues(userId: string, input: SearchIssuesInput) {
     queryParts.push(`label:"${input.label}"`);
   }
 
+  // Program filter: explicit labels only
+  if (input.program === "untagged") {
+    queryParts.push(...ISSUE_PROGRAMS.map((program) => `-label:${program}`));
+  } else if (input.program && input.program !== "all") {
+    queryParts.push(`label:${input.program}`);
+  }
+
   // Text search query
   if (input.query?.trim()) {
     queryParts.push(input.query.trim());
@@ -192,7 +202,8 @@ export async function searchIssues(userId: string, input: SearchIssuesInput) {
   }
 
   // Check cache
-  const cacheKey = `${userId}:${q}:${githubSort}:${githubOrder}:${input.page}:${input.limit}`;
+  // The whole input is in the key because some filters and sorts are applied after the GitHub search.
+  const cacheKey = `${userId}:${q}:${JSON.stringify(input)}`;
   const cached = cache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) {
     return {
@@ -309,6 +320,10 @@ export async function searchIssues(userId: string, input: SearchIssuesInput) {
   // 9. Client-requested post-filters (difficulty & relationship filters)
   if (input.difficulty && input.difficulty !== "ALL") {
     scored = scored.filter((i) => i.estimatedDifficulty === input.difficulty);
+  }
+
+  if (input.program) {
+    scored = scored.filter((i) => matchesProgram(i.labels, input.program!));
   }
 
   if (input.relationship && input.relationship !== "all") {

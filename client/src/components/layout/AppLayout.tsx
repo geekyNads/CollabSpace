@@ -1,6 +1,7 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
+import ErrorBoundary from "./ErrorBoundary";
 import TopBar from "./TopBar";
 import { MascotLogo } from "../Logo";
 
@@ -11,16 +12,41 @@ const GitHubMark = () => (
 );
 
 export default function AppLayout({ children }: { children?: ReactNode }) {
+  const { key: locationKey } = useLocation();
+  const mainRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
     document.documentElement.classList.remove("dark");
     document.documentElement.style.colorScheme = "light";
   }, []);
 
+  const focusMain = () => mainRef.current?.focus();
+
+  const handleSkipToContent = (event: MouseEvent<HTMLAnchorElement>) => {
+    // Move focus directly so #main-content does not end up in shared URLs.
+    event.preventDefault();
+    focusMain();
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-[#FFE0CB] text-[#17213F]">
+      <a
+        href="#main-content"
+        onClick={handleSkipToContent}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:border-2 focus:border-[#17213F] focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#17213F] focus:shadow-[3px_3px_0_#17213F] focus:outline-3 focus:outline-offset-3 focus:outline-[#9652D6]"
+      >
+        Skip to main content
+      </a>
       <TopBar />
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8">
-        {children ?? <Outlet />}
+      <main
+        id="main-content"
+        ref={mainRef}
+        tabIndex={-1}
+        className="min-w-0 flex-1 scroll-mt-[66px] px-4 py-6 outline-none sm:px-6 sm:py-8"
+      >
+        <ErrorBoundary resetKey={locationKey} onRetry={focusMain}>
+          {children ?? <Outlet />}
+        </ErrorBoundary>
       </main>
       <footer className="gc-footer-wrap px-4 pb-5 sm:px-6 sm:pb-7">
         <div className="gc-footer mx-auto max-w-[1240px]">

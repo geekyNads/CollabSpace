@@ -38,6 +38,13 @@ const LABELS = [
   { value: "enhancement", label: "Enhancement" },
 ];
 
+const PROGRAMS: Array<{ value: NonNullable<SearchIssuesParams["program"]>; label: string }> = [
+  { value: "all", label: "All programs" },
+  { value: "gsoc", label: "GSoC" },
+  { value: "swoc", label: "SWoC" },
+  { value: "untagged", label: "No program" },
+];
+
 const SORTS = [
   { value: "best-match", label: "Best Match" },
   { value: "updated", label: "Recently Updated" },
@@ -73,6 +80,7 @@ export function IssueFiltersBar({
       (filters.difficulty && filters.difficulty !== "ALL") ||
       (filters.assignment && filters.assignment !== "all") ||
       (filters.relationship && filters.relationship !== "all") ||
+      (filters.program && filters.program !== "all") ||
       (filters.sort && filters.sort !== "best-match")
   );
 
@@ -132,7 +140,7 @@ export function IssueFiltersBar({
           {/* Top row: Search, Language, Difficulty, Sort */}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-12">
             {/* Search Input */}
-            <form onSubmit={handleSearchSubmit} className="relative lg:col-span-5">
+            <form onSubmit={handleSearchSubmit} className="relative sm:col-span-2 lg:col-span-3">
               <Search size={15} className="absolute left-3.5 top-3 text-slate-400" />
               <input
                 type="text"
@@ -168,6 +176,20 @@ export function IssueFiltersBar({
               <option value="BEGINNER">Beginner Friendly</option>
               <option value="INTERMEDIATE">Intermediate</option>
               <option value="ADVANCED">Advanced</option>
+            </select>
+
+            {/* Program Dropdown */}
+            <select
+              aria-label="Program"
+              value={filters.program || "all"}
+              onChange={(e) => onChangeFilters({ program: e.target.value as NonNullable<SearchIssuesParams["program"]>, page: 1 })}
+              className="rounded-xl border border-slate-200/90 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 focus:border-orange-700 focus:bg-white focus:outline-none lg:col-span-2 cursor-pointer"
+            >
+              {PROGRAMS.map((program) => (
+                <option key={program.value} value={program.value}>
+                  {program.label}
+                </option>
+              ))}
             </select>
 
             {/* Sort Dropdown */}
@@ -292,6 +314,15 @@ export function IssueFiltersBar({
                 <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
                   label: {filters.label}
                   <button onClick={() => onChangeFilters({ label: "", page: 1 })} className="hover:text-slate-900">
+                    <X size={11} />
+                  </button>
+                </span>
+              )}
+
+              {filters.program && filters.program !== "all" && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
+                  program: {PROGRAMS.find((program) => program.value === filters.program)?.label}
+                  <button aria-label="Clear program filter" onClick={() => onChangeFilters({ program: "all", page: 1 })} className="hover:text-slate-900">
                     <X size={11} />
                   </button>
                 </span>

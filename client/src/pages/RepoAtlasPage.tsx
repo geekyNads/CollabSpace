@@ -1,13 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, ChevronDown, Code2, Copy, Download, ExternalLink, FileDown, Info, Loader2, RefreshCw, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, Code2, Copy, Download, ExternalLink, FileDown, ImageDown, Info, Loader2, RefreshCw, X } from "lucide-react";
 import { useWorkspace } from "../context/WorkspaceContext";
 import { advancePublicRepoAtlas, advanceRepoAtlas, exportRepositoryContext, generatePublicRepoAtlas, generateRepoAtlas, getPublicRepoAtlas, getRepoAtlas, type RepoAtlasResponse } from "../api/repoAtlas";
 import { ApiError } from "../lib/api";
 import RepoAtlasDiagramView from "../components/repo-atlas/RepoAtlasDiagram";
+import type { DiagramLayout } from "../components/repo-atlas/diagram-layout";
+import {
+  buildExportFilename,
+  buildMermaidLiveUrl,
+  copyTextToClipboard,
+  detectDocumentTheme,
+  downloadBlob,
+  downloadText,
+  renderSvgToPngBlob,
+  serializeDiagramMermaid,
+  serializeDiagramSvg,
+} from "../components/repo-atlas/diagram-export";
 import ContextExportPanel from "../components/repo-atlas/ContextExportPanel";
-import { mermaidSource } from "../components/repo-atlas/mermaid-export";
 import { withEdgeKind } from "../components/repo-atlas/edge-kind";
 
 const active = (status?: string | null) => status === "QUEUED" || status === "RUNNING";
@@ -25,15 +36,6 @@ function failedJobMessage(job: { stage?: string | null; error_message?: string |
   return "Map generation failed. " + (job.error_message || "Try again when the RepoAtlas worker is running.");
 }
 
-function downloadText(content: string, filename: string, type: string) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.click();
-  URL.revokeObjectURL(url);
-}
-
 export default function RepoAtlasPage() {
   const { currentWorkspace } = useWorkspace();
   const { repositoryId = "", owner = "", name = "", repo = "", branch = "" } = useParams();
@@ -42,9 +44,12 @@ export default function RepoAtlasPage() {
   const workspaceId = currentWorkspace?.id ?? "";
   const queryClient = useQueryClient();
   const [exportOpen, setExportOpen] = useState(false);
+  const [exportingPng, setExportingPng] = useState(false);
+  const [currentLayout, setCurrentLayout] = useState<DiagramLayout | null>(null);
   const [contextOpen, setContextOpen] = useState(false);
   const closeContext = useCallback(() => setContextOpen(false), []);
   const [message, setMessage] = useState("");
+  const [messageIsError, setMessageIsError] = useState(false);
   const [cooldownUntil, setCooldownUntil] = useState(0);
   const [now, setNow] = useState(Date.now);
   const [geminiConsentChoice, setGeminiConsentChoice] = useState<{ scope: string; allowed: boolean } | null>(null);
@@ -58,6 +63,9 @@ export default function RepoAtlasPage() {
   const idempotencyKey = useRef<{ scope: string; key: string } | null>(null);
   const consentScope = `${workspaceId}:${repositoryId}:${owner}:${repoParam}:${branch}`;
   const geminiConsent = geminiConsentChoice?.scope === consentScope && geminiConsentChoice.allowed;
+  const exportRootRef = useRef<HTMLDivElement>(null);
+  const exportTriggerRef = useRef<HTMLButtonElement>(null);
+  const exportMenuRef = useRef<HTMLDivElement>(null);
   const queryKey = useMemo(() => isPublic ? ["repo-atlas-public", owner, repoParam, branch || "default"] : ["repo-atlas", workspaceId, repositoryId], [isPublic, owner, repoParam, branch, workspaceId, repositoryId]);
   const query = useQuery({
     queryKey,
@@ -144,18 +152,119 @@ export default function RepoAtlasPage() {
     return "https://github.com/" + encodeURIComponent(snapshot.owner_login) + "/" + encodeURIComponent(snapshot.repository_name) + "/blob/" + encodeURIComponent(snapshot.commit_sha) + "/" + path.split("/").map(encodeURIComponent).join("/");
   }, [snapshot]);
   const diagram = graph?.diagram ?? null;
-
-  const copyMermaid = async () => {
-    if (!graph) return;
-    try { await navigator.clipboard.writeText(mermaidSource(graph)); setMessage("Mermaid diagram copied."); }
-    catch { setMessage("Clipboard unavailable. Use Download Mermaid instead."); }
+  const hasDiagram = Boolean(diagram && diagram.nodes.length > 0);
+  const activeLayout = hasDiagram ? currentLayout : null;
+  const closeExportMenu = useCallback((returnFocus = false) => {
     setExportOpen(false);
+    if (returnFocus) exportTriggerRef.current?.focus();
+  }, []);
+  useEffect(() => {
+    if (!exportOpen) return;
+    const firstItem = exportMenuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)');
+    firstItem?.focus();
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (event.target instanceof Node && !exportRootRef.current?.contains(event.target)) {
+        closeExportMenu(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeExportMenu(true);
+        return;
+      }
+      const items = Array.from(
+        exportMenuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)') ?? [],
+      );
+      if (!items.length) return;
+      const currentIndex = items.indexOf(document.activeElement as HTMLButtonElement);
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        items[(currentIndex + 1 + items.length) % items.length]?.focus();
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        items[(currentIndex - 1 + items.length) % items.length]?.focus();
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        items[0]?.focus();
+      } else if (event.key === "End") {
+        event.preventDefault();
+        items[items.length - 1]?.focus();
+      }
+    };
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", closeOnOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [exportOpen, closeExportMenu]);
+
+  const showStatus = (text: string, isError = false) => {
+    setMessage(text);
+    setMessageIsError(isError);
+  };
+  const downloadSvg = (repoName: string) => {
+    if (!activeLayout) return;
+    try {
+      const svg = serializeDiagramSvg(activeLayout, {
+        theme: detectDocumentTheme(),
+        title: `${response?.repository.fullName ?? repoName} architecture diagram`,
+      });
+      const filename = buildExportFilename(repoName, snapshot?.commit_sha, "svg");
+      downloadText(svg, filename, "image/svg+xml;charset=utf-8");
+      showStatus(`Downloaded ${filename}.`);
+    } catch (error) {
+      showStatus(error instanceof Error ? error.message : "Could not export SVG diagram.", true);
+    } finally {
+      closeExportMenu(true);
+    }
+  };
+  const downloadPng = async (repoName: string) => {
+    if (!activeLayout || exportingPng) return;
+    setExportingPng(true);
+    try {
+      const svg = serializeDiagramSvg(activeLayout, {
+        theme: detectDocumentTheme(),
+        title: `${response?.repository.fullName ?? repoName} architecture diagram`,
+      });
+      const blob = await renderSvgToPngBlob(svg, activeLayout.width, activeLayout.height);
+      const filename = buildExportFilename(repoName, snapshot?.commit_sha, "png");
+      downloadBlob(blob, filename);
+      showStatus(`Downloaded ${filename}.`);
+    } catch (error) {
+      showStatus(error instanceof Error ? error.message : "Could not export PNG diagram.", true);
+    } finally {
+      setExportingPng(false);
+      closeExportMenu(true);
+    }
+  };
+  const downloadMermaid = (repoName: string) => {
+    if (!diagram) return;
+    try {
+      const filename = buildExportFilename(repoName, snapshot?.commit_sha, "mmd");
+      downloadText(serializeDiagramMermaid(diagram), filename, "text/plain;charset=utf-8");
+      showStatus(`Downloaded ${filename}.`);
+    } catch (error) {
+      showStatus(error instanceof Error ? error.message : "Could not download Mermaid file.", true);
+    } finally {
+      closeExportMenu(true);
+    }
+  };
+  const copyMermaid = async () => {
+    if (!diagram) return;
+    try {
+      await copyTextToClipboard(serializeDiagramMermaid(diagram));
+      showStatus("Mermaid diagram copied.");
+    } catch (error) {
+      showStatus(error instanceof Error ? error.message : "Clipboard unavailable. Use Download .mmd instead.", true);
+    } finally {
+      closeExportMenu(true);
+    }
   };
   const editMermaid = () => {
-    if (!graph) return;
-    const state = JSON.stringify({ code: mermaidSource(graph), mermaid: { theme: "default" }, autoSync: true, updateDiagram: true });
-    const encoded = btoa(Array.from(new TextEncoder().encode(state), (byte) => String.fromCharCode(byte)).join("")).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    window.open("https://mermaid.live/edit#base64:" + encoded, "_blank", "noopener,noreferrer");
+    if (!diagram) return;
+    window.open(buildMermaidLiveUrl(diagram, detectDocumentTheme()), "_blank", "noopener,noreferrer");
   };
   const loadContextFiles = async (paths: string[]): Promise<Array<{ path: string; content: string }>> => {
     if (!snapshot) throw new Error("Generate a map first.");
@@ -196,13 +305,31 @@ export default function RepoAtlasPage() {
       <div className="atlas-page-actions">
         <a className="atlas-action" href="#repository-overview"><Info size={16}/>Info</a>
         <button className="atlas-action" disabled={!graph || !snapshot} onClick={() => setContextOpen(true)}><FileDown size={16}/>Context</button>
-        <div className="relative"><button className="atlas-action" onClick={() => setExportOpen((value) => !value)} aria-expanded={exportOpen}><Download size={16}/>Export<ChevronDown size={14}/></button>
-          {exportOpen && <div className="atlas-menu">
-            <button onClick={() => { if (graph) downloadText(mermaidSource(graph), repoName + "-architecture.mmd", "text/plain"); setExportOpen(false); }}><Download size={15}/>Download Mermaid</button>
-            <button onClick={() => void copyMermaid()}><Copy size={15}/>Copy Mermaid</button>
+        <div ref={exportRootRef} className="relative">
+          <button
+            ref={exportTriggerRef}
+            type="button"
+            className="atlas-action"
+            disabled={!hasDiagram || exportingPng}
+            onClick={() => setExportOpen((value) => !value)}
+            aria-expanded={exportOpen}
+            aria-haspopup="menu"
+          >
+            {exportingPng ? <Loader2 size={16} className="animate-spin"/> : <Download size={16}/>}
+            Export
+            <ChevronDown size={14}/>
+          </button>
+          {exportOpen && <div ref={exportMenuRef} role="menu" aria-label="Export diagram" className="atlas-menu">
+            <div className="atlas-menu-group-label" role="presentation">Current view</div>
+            <button type="button" role="menuitem" disabled={!activeLayout || exportingPng} onClick={() => downloadSvg(repoName)}><Download size={15}/>Download SVG</button>
+            <button type="button" role="menuitem" disabled={!activeLayout || exportingPng} onClick={() => void downloadPng(repoName)}>{exportingPng ? <Loader2 size={15} className="animate-spin"/> : <ImageDown size={15}/>}{exportingPng ? "Exporting PNG…" : "Download PNG"}</button>
+            <div className="atlas-menu-divider" role="separator"/>
+            <div className="atlas-menu-group-label" role="presentation">Full diagram</div>
+            <button type="button" role="menuitem" onClick={() => void copyMermaid()}><Copy size={15}/>Copy Mermaid</button>
+            <button type="button" role="menuitem" onClick={() => downloadMermaid(repoName)}><Download size={15}/>Download .mmd</button>
           </div>}
         </div>
-        <button className="atlas-action" onClick={editMermaid} disabled={!graph?.diagram}><Code2 size={16}/>Edit in Mermaid<ExternalLink size={13}/></button>
+        <button className="atlas-action" onClick={editMermaid} disabled={!hasDiagram}><Code2 size={16}/>Edit in Mermaid<ExternalLink size={13}/></button>
         {snapshot && <button className="atlas-action atlas-primary" onClick={() => generate.mutate()} disabled={generate.isPending || active(job?.status) || waitSeconds > 0 || !canStartSelectedMode}>{generate.isPending || active(job?.status) ? <Loader2 size={16} className="animate-spin"/> : <RefreshCw size={16}/>} {waitSeconds > 0 ? "Retry in " + waitSeconds + "s" : "Regenerate"}</button>}
       </div>
     </header>
@@ -239,7 +366,7 @@ export default function RepoAtlasPage() {
     {snapshot && snapshot.analysis_mode === "AI_ENHANCED" && <p role="status" className="atlas-notice">AI-enhanced Architecture is ready.</p>}
     {snapshot && snapshot.analysis_mode === "STATIC_FALLBACK" && <p role="status" className="atlas-notice">Static fallback Architecture is ready; Gemini enhancement was unavailable. This result is not AI-enhanced.</p>}
     {snapshot && snapshot.analysis_mode !== "AI_ENHANCED" && snapshot.analysis_mode !== "STATIC_FALLBACK" && <p role="status" className="atlas-notice">Static Architecture is ready without AI enhancement.{response.repository.visibility === "private" && !geminiConsent ? " No private repository content was sent to Gemini." : ""}</p>}
-    {message && <div role="status" className="atlas-notice flex items-center justify-between gap-3">{message}<button onClick={() => setMessage("")} aria-label="Dismiss message"><X size={15}/></button></div>}
+    {message && <div role={messageIsError ? "alert" : "status"} className={"atlas-notice flex items-center justify-between gap-3" + (messageIsError ? " atlas-notice-error" : "")}>{message}<button onClick={() => { setMessage(""); setMessageIsError(false); }} aria-label="Dismiss message"><X size={15}/></button></div>}
     {graph && graph.schemaVersion < 7 && <div className="atlas-notice flex flex-wrap items-center justify-between gap-3">
       <span>This map uses an older snapshot. Regenerate it for detailed connection labels and line styles.</span>
       <button className="atlas-action" disabled={generate.isPending || active(job?.status) || waitSeconds > 0} onClick={() => generate.mutate()}>
@@ -247,7 +374,7 @@ export default function RepoAtlasPage() {
       </button>
     </div>}
     {diagram ? <>
-      {diagram.nodes.length ? <RepoAtlasDiagramView key={snapshot?.id} diagram={diagram} sourceUrl={sourceUrl}/> : <p className="atlas-notice">No source files were mapped.</p>}
+      {diagram.nodes.length ? <RepoAtlasDiagramView key={snapshot?.id} diagram={diagram} sourceUrl={sourceUrl} onLayoutChange={setCurrentLayout}/> : <p className="atlas-notice">No source files were mapped.</p>}
     </> : <div className="atlas-empty">
       {active(job?.status) || generate.isPending ? <><Loader2 size={24} className="animate-spin"/><h2>{job?.stage === "ENHANCING_AI" ? "Enhancing the architecture" : "Preparing the architecture map"}</h2><p>{job?.stage === "ENHANCING_AI" ? "Gemini is refining the static analysis." : job?.stage === "AI_RETRYING" ? "Retrying the Gemini request." : "The worker is reading the repository and its source connections."}</p></> : <><Code2 size={24}/><h2>{snapshot ? "Update the architecture map" : "Map this repository"}</h2><p>{snapshot ? "The saved map stays here until you regenerate it." : "Generate a map from the repository’s source files."}</p><button className="atlas-action atlas-primary" disabled={waitSeconds > 0 || !canStartSelectedMode} onClick={() => generate.mutate()}>{waitSeconds > 0 ? "Retry in " + waitSeconds + "s" : "Generate map"}</button></>}
     </div>}

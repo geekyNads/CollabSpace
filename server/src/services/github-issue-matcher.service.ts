@@ -1,3 +1,4 @@
+import { issuePrograms, type IssueProgram } from "../lib/issue-programs.js";
 import type { ContributorProfileData } from "./github-contributor-profile.service.js";
 
 export interface CandidateIssue {
@@ -27,6 +28,7 @@ export interface ScoredIssue extends CandidateIssue {
   estimatedDifficulty: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
   whyItMatches: string;
   technologiesInvolved: string[];
+  programs: IssueProgram[];
   learningValue: string;
   requirements: string[];
   blockers: string[];
@@ -199,6 +201,7 @@ export function scoreAndRankIssues(
       estimatedDifficulty,
       whyItMatches,
       technologiesInvolved: techList,
+      programs: issuePrograms(issue.labels),
       learningValue,
       requirements,
       blockers,
