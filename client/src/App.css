@@ -17,7 +17,7 @@ body { font-family:'Space Grotesk', ui-sans-serif,system-ui,sans-serif; }
 .gc-repo-search input::placeholder { color:#8991a5; }
 .gc-button { min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 17px;border:2px solid var(--navy);font-size:12px;font-weight:700;transition:transform .16s,box-shadow .16s,background .16s;box-shadow:3px 3px 0 var(--navy); }
 .gc-button:hover { transform:translate(2px,2px);box-shadow:1px 1px 0 var(--navy); }
-.gc-button:focus-visible,.gc-repo-chip:focus-visible,.gc-feature-card:focus-visible,.gc-text-link:focus-visible { outline:3px solid var(--purple);outline-offset:3px; }
+.gc-context-page .gc-architecture-examples a:focus-visible, .gc-button:focus-visible,.gc-repo-chip:focus-visible,.gc-feature-card:focus-visible,.gc-text-link:focus-visible { outline:3px solid var(--purple);outline-offset:3px; }
 .gc-button-orange { color:var(--navy);background:var(--orange); }
 .gc-button-navy { color:white;background:var(--navy); }
 .gc-button-light { color:var(--navy);background:#fff; }

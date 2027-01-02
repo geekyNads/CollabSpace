@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
-import { ArrowRight, Search } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, CircleDot, GitBranch, Search } from "lucide-react";
 import { PixelPage, PixelWindow } from "../components/layout/PixelPage";
 import { parseGithubInput, targetToAppPath } from "../lib/repoRoute";
+
+const examples = ["facebook/react", "vercel/next.js", "microsoft/vscode#10121"];
 
 export default function ContextPage() {
   const navigate = useNavigate();
@@ -43,6 +45,20 @@ export default function ContextPage() {
         </form>
         {error && <p className="gc-form-error" role="alert">{error}</p>}
         <p className="gc-input-help">Supported formats: <code>owner/repository#42</code>, <code>owner/repository</code>, or a public GitHub URL.</p>
+        <div className="gc-architecture-examples">
+          <span>TRY A REPOSITORY OR ISSUE</span>
+          {examples.map((example) => {
+            const target = parseGithubInput(example);
+            if (!target) return null;
+            const Icon = target.kind === "issue" ? CircleDot : GitBranch;
+            return (
+              <Link key={example} to={targetToAppPath(target)}>
+                <Icon size={13} aria-hidden="true" />
+                {example}
+              </Link>
+            );
+          })}
+        </div>
       </PixelWindow>
 
     </PixelPage>

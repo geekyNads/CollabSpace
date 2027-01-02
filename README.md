@@ -44,7 +44,7 @@ The repository also retains workspace delivery, knowledge, and provider-integrat
 
 ### Repository contribution flow
 
-1. A visitor opens a public repository's Architecture or Context page.
+1. A visitor opens a public repository's Architecture or Context page. On `/context`, select an example repository or issue to explore it without typing a URL or signing in.
 2. GitCollab analyzes public source files and pins the map to a specific commit.
 3. The visitor opens an issue to see its details and relevant code context. **Copy Context (Markdown)** exports the returned GitHub issue information, snapshot file candidates and separately labelled summaries (which may be AI-enhanced). The file candidates are heuristic starting points, not verified fixes.
 4. A contributor signs in with GitHub to access personalized issue discovery and profile features.
